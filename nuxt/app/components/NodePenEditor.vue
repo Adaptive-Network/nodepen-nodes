@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Document, DocumentPreferences, DocumentSolutionData, NodeTemplate } from '@nodepen/nodes/core'
+import type { Document, DocumentPreferences, DocumentSolutionData, NodeTemplate, PortMutationContext } from '@nodepen/nodes/core'
 
 withDefaults(
     defineProps<{
@@ -19,6 +19,9 @@ defineEmits<{
     /** The user asked to undo or redo. The app holds the history, so it answers by changing `document`. */
     undo: []
     redo: []
+    /** The user added or removed a port. A new port has no name yet: your compute server knows what to call it. */
+    'port-added': [port: PortMutationContext]
+    'port-removed': [port: PortMutationContext]
 }>()
 </script>
 
@@ -30,6 +33,8 @@ defineEmits<{
             @update:document="$emit('update:document', $event)"
             @undo="$emit('undo')"
             @redo="$emit('redo')"
+            @port-added="$emit('port-added', $event)"
+            @port-removed="$emit('port-removed', $event)"
         />
     </ClientOnly>
 </template>

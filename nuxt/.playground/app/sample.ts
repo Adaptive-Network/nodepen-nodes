@@ -2,7 +2,7 @@ import { createInstance } from '@nodepen/nodes/core'
 import type { DataTreeStructure, Document, NodeTemplate, PortFlag } from '@nodepen/nodes/core'
 import templateData from '../../../dev/templates.json'
 
-export const templates = templateData as unknown as NodeTemplate[]
+const templates = templateData as unknown as NodeTemplate[]
 
 const sources = templates.filter((template) => template.name === 'Series' || template.name === 'Range From Steps')
 const structures: DataTreeStructure[] = ['single', 'list', 'tree']

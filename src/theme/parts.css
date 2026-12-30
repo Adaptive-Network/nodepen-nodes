@@ -35,22 +35,40 @@
     stroke-width: var(--np-node-stroke-width, 2);
 }
 
+[data-node-id] {
+    --np-node-current-fill: var(--np-node-fill, var(--np-surface));
+}
+
+[data-node-id][data-hidden] {
+    --np-node-current-fill: var(--np-node-hidden-fill, var(--np-surface-muted));
+}
+
+[data-node-id][data-selected] {
+    --np-node-current-fill: var(--np-node-selected-fill, var(--np-accent));
+}
+
+[data-node-id][data-selected][data-hidden] {
+    --np-node-current-fill: var(--np-node-selected-hidden-fill, var(--np-accent-strong));
+}
+
 .np-node-body {
-    fill: var(--np-node-fill, var(--np-surface));
+    fill: var(--np-node-current-fill);
     stroke: var(--np-node-stroke, var(--np-ink));
     stroke-width: var(--np-node-stroke-width, 2);
 }
 
-[data-hidden] > .np-node-body {
-    fill: var(--np-node-hidden-fill, var(--np-surface-muted));
+/* The two lines on the right of a parameter, which only show while the pointer is on it. */
+.np-node-resize > * {
+    visibility: hidden;
 }
 
-[data-selected] > .np-node-body {
-    fill: var(--np-node-selected-fill, var(--np-accent));
+.np-node-resize > :last-child,
+[data-node-id]:hover > .np-node-resize > * {
+    visibility: visible;
 }
 
-[data-selected][data-hidden] > .np-node-body {
-    fill: var(--np-node-selected-hidden-fill, var(--np-accent-strong));
+.np-node-resize-backdrop {
+    fill: var(--np-node-current-fill);
 }
 
 .np-node-label {
@@ -60,11 +78,21 @@
 }
 
 .np-node-name,
+.np-node-text,
 .np-node-placeholder {
     fill: var(--np-node-text, var(--np-ink));
     font-family: var(--np-font-panel);
     font-weight: 800;
+}
+
+.np-node-name,
+.np-node-placeholder {
     text-anchor: middle;
+}
+
+/* Lets the pointer reach the part of the node behind the text. */
+.np-node-text {
+    pointer-events: none;
 }
 
 .np-node-placeholder,
@@ -120,6 +148,259 @@
     stroke-width: 3;
     stroke-linecap: round;
     stroke-linejoin: round;
+}
+
+.np-port-icon {
+    color: var(--np-port-icon-stroke, var(--np-surface));
+}
+
+.np-port-icon-shape {
+    fill: var(--np-port-icon-fill, var(--np-ink));
+}
+
+/* The buttons that add and remove a port */
+.np-port-chip {
+    cursor: pointer;
+}
+
+.np-port-chip-box {
+    fill: var(--np-port-fill, var(--np-surface));
+    stroke: var(--np-port-stroke, var(--np-ink));
+    stroke-width: var(--np-port-stroke-width, 2);
+}
+
+.np-port-chip:hover > .np-port-chip-box {
+    fill: var(--np-port-hover-fill, var(--np-surface-muted));
+}
+
+.np-port-chip-icon {
+    fill: none;
+    stroke: var(--np-port-stroke, var(--np-ink));
+    stroke-width: 1.5;
+}
+
+/* Controls: what is inside sliders, toggles, lists and graphs */
+.np-control-box,
+.np-control-grip {
+    fill: var(--np-control-fill, var(--np-surface));
+    stroke: var(--np-control-stroke, var(--np-ink));
+    stroke-width: var(--np-control-stroke-width, 2);
+}
+
+.np-control-line {
+    fill: none;
+    stroke: var(--np-control-stroke, var(--np-ink));
+    stroke-width: var(--np-control-stroke-width, 2);
+}
+
+/* A gap around a line or grip, in the colour behind it. */
+.np-control-gap {
+    fill: none;
+    stroke: var(--np-control-fill, var(--np-surface));
+    stroke-width: 6;
+}
+
+.np-control-grip-backdrop,
+.np-control-value-backdrop {
+    fill: var(--np-control-fill, var(--np-surface));
+}
+
+.np-control-value-backdrop {
+    stroke: var(--np-control-fill, var(--np-surface));
+    stroke-width: 2;
+}
+
+.np-control-value {
+    fill: var(--np-control-text, var(--np-ink));
+    font-family: var(--np-font-sans);
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+}
+
+.np-control-mark,
+.np-control-caret {
+    stroke: var(--np-control-stroke, var(--np-ink));
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.np-control-mark {
+    fill: none;
+}
+
+.np-control-caret {
+    fill: var(--np-control-stroke, var(--np-ink));
+    stroke-width: 2;
+}
+
+[data-clickable],
+[data-clickable] > .np-control-box {
+    cursor: pointer;
+}
+
+/* Panel */
+.np-panel-target {
+    fill: none;
+    pointer-events: all;
+}
+
+.np-panel-target[data-clickable]:hover {
+    fill: var(--np-panel-hover-fill, var(--np-surface-muted));
+}
+
+[data-selected] > .np-panel-target[data-clickable]:hover {
+    fill: var(--np-panel-selected-hover-fill, var(--np-accent-strong));
+}
+
+.np-panel-text-frame:not([data-typing]) {
+    pointer-events: none;
+}
+
+.np-panel-text {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    outline: 0;
+    resize: none;
+    background: transparent;
+    color: var(--np-panel-text, var(--np-ink));
+    font: 800 14px / 20px var(--np-font-panel);
+    text-align: center;
+}
+
+.np-panel-text:read-only {
+    pointer-events: none;
+}
+
+.np-panel-data {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+}
+
+/* Table of the values in a wire */
+.np-tree {
+    display: grid;
+    grid-template-columns: min-content min-content 1fr;
+    color: var(--np-tree-text, var(--np-ink));
+    font: 800 14px / 20px var(--np-font-panel);
+}
+
+.np-tree-row {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+}
+
+.np-tree-path,
+.np-tree-index,
+.np-tree-value {
+    box-sizing: border-box;
+    height: 32px;
+    padding: 0 8px;
+    border-left: 2px solid var(--np-tree-stroke, var(--np-ink));
+}
+
+.np-tree-path[data-first] {
+    position: sticky;
+    top: 0;
+    margin-top: 4px;
+    padding-top: 4px;
+}
+
+.np-tree-index,
+.np-tree-value {
+    display: flex;
+    align-items: center;
+    height: auto;
+    margin-top: 4px;
+}
+
+.np-tree-index {
+    font: 400 12px / 16px var(--np-font-mono);
+}
+
+.np-tree-value {
+    justify-content: flex-end;
+    border-left: 0;
+    border-right: 2px solid var(--np-tree-stroke, var(--np-ink));
+    white-space: nowrap;
+}
+
+.np-tree-row:hover > :is(.np-tree-index, .np-tree-value) {
+    background: var(--np-tree-hover-fill, var(--np-surface-muted));
+}
+
+/* Cluster */
+.np-cluster-label {
+    fill: var(--np-cluster-label-fill, var(--np-canvas));
+}
+
+.np-cluster-name {
+    fill: var(--np-cluster-text, var(--np-ink));
+    font-family: var(--np-font-sans);
+    dominant-baseline: middle;
+}
+
+.np-cluster-preview {
+    fill: var(--np-cluster-preview-fill, var(--np-canvas));
+}
+
+.np-cluster-preview,
+.np-cluster-preview-border {
+    stroke: var(--np-node-stroke, var(--np-ink));
+    stroke-width: 2;
+}
+
+.np-cluster-preview-border,
+.np-cluster-preview-inset {
+    fill: none;
+}
+
+.np-cluster-preview-inset {
+    stroke: var(--np-cluster-preview-fill, var(--np-canvas));
+    stroke-width: 6;
+}
+
+/* Message bubble above a node */
+.np-message[data-level='error'] {
+    --np-message-current-fill: var(--np-message-error-fill, var(--np-error));
+}
+
+.np-message[data-level='warning'] {
+    --np-message-current-fill: var(--np-message-warning-fill, var(--np-warn));
+}
+
+.np-message-bubble {
+    fill: var(--np-message-current-fill, var(--np-message-info-fill, var(--np-accent)));
+}
+
+.np-message-icon {
+    fill: none;
+    stroke: var(--np-message-stroke, var(--np-ink));
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .np-message-enter-active,
+    .np-message-leave-active {
+        transition: transform 0.3s ease-out;
+    }
+}
+
+/* Slides out from behind the node. */
+.np-message-enter-from,
+.np-message-leave-to {
+    transform: translateY(50px);
 }
 
 /* Wire */

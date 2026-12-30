@@ -11,14 +11,18 @@ const props = defineProps<{
     portId: string
     direction: 'input' | 'output'
     template: PortTemplate
+    /** Always shows the short name and no type icon, whatever the preferences say. */
+    plain?: boolean
 }>()
 
 const {
+    NODE_INTERNAL_PADDING: PADDING,
     NODE_PORT_FLAG_SIZE: FLAG_SIZE,
     NODE_PORT_LABEL_FONT_SIZE: FONT_SIZE,
     NODE_PORT_LABEL_OFFSET: OFFSET,
     NODE_PORT_MINIMUM_WIDTH: WIDTH,
     NODE_PORT_RADIUS: RADIUS,
+    NODE_PORT_TYPE_ICON_SIZE: ICON_SIZE,
 } = DIMENSIONS
 
 const FLAG_ICONS: Partial<Record<PortFlag, string>> = {
@@ -28,7 +32,9 @@ const FLAG_ICONS: Partial<Record<PortFlag, string>> = {
     reparameterize: 'M 19.5 12 A 7.5 7.5 0 1 1 4.5 12 A 7.5 7.5 0 1 1 19.5 12',
 }
 
-const useFullName = useNodesStore((state) => state.ui.preferences.parameterLabels === 'fullname')
+const preferences = useNodesStore((state) => state.ui.preferences)
+const useFullName = computed(() => !props.plain && preferences.value.parameterLabels === 'fullname')
+const showIcon = computed(() => !props.plain && !!preferences.value.parameterTypeIcons)
 
 const anchor = computed(() => props.node.anchors[props.portId])
 const configuration = computed(() => props.node.portConfigurations[props.portId])
@@ -40,13 +46,16 @@ const label = computed(
 /** 1 when the label reads away from the port to the right, -1 to the left. */
 const side = computed(() => (props.direction === 'input' ? 1 : -1))
 
+/** Where the label starts. */
+const labelX = computed(() => side.value * (OFFSET + (showIcon.value ? ICON_SIZE + PADDING : 0)))
+
 const flags = computed(() => {
     const isInput = props.direction === 'input'
 
     return [...(configuration.value?.flags ?? [])].sort().map((flag, i) => ({
         flag,
         icon: FLAG_ICONS[flag],
-        x: side.value * (OFFSET + label.value.length * 15 + (i + (isInput ? 0 : 1)) * (FLAG_SIZE + 3)) + (isInput ? 2 : 1),
+        x: labelX.value + side.value * (label.value.length * 15 + (i + (isInput ? 0 : 1)) * (FLAG_SIZE + 3)) + (isInput ? 2 : 1),
     }))
 })
 
@@ -78,7 +87,13 @@ const ui = useNodePenUi('port')
         v-on="listeners"
     >
         <circle :class="ui('handle')" :r="RADIUS" />
-        <text :class="ui('label')" :x="side * OFFSET" :y="labelY" :font-size="FONT_SIZE">{{ label }}</text>
+        <NodePenPortIcon
+            v-if="showIcon"
+            :type="template.typeName"
+            :x="direction === 'input' ? OFFSET : -OFFSET - ICON_SIZE"
+            :y="-ICON_SIZE / 2"
+        />
+        <text :class="ui('label')" :x="labelX" :y="labelY" :font-size="FONT_SIZE">{{ label }}</text>
         <g v-for="{ flag, icon, x } in flags" :key="flag" :data-flag="flag" :transform="`translate(${x} ${labelY - 15})`">
             <rect :class="ui('flag')" :width="FLAG_SIZE" :height="FLAG_SIZE" rx="2" />
             <path v-if="icon" :class="ui('flag-icon')" :d="icon" transform="translate(2 2) scale(0.5833)" />

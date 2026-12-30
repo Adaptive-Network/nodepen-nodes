@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onScopeDispose, toRaw, useTemplateRef, watch } from 'vue'
 import { getLanguageDocumentPreferences, initialState, store } from '@nodepen/nodes/core'
-import type { Document, DocumentPreferences, DocumentSolutionData, NodeTemplate } from '@nodepen/nodes/core'
+import type { Document, DocumentPreferences, DocumentSolutionData, NodeTemplate, PortMutationContext } from '@nodepen/nodes/core'
 import { useNodePenUi } from '../composables/useNodePenUi'
 import { useNodesCamera } from '../composables/useNodesCamera'
 import { useNodesHotkeys } from '../composables/useNodesHotkeys'
@@ -20,6 +20,8 @@ const emit = defineEmits<{
     'update:document': [document: Document]
     undo: []
     redo: []
+    'port-added': [port: PortMutationContext]
+    'port-removed': [port: PortMutationContext]
 }>()
 
 const { apply, loadDocument, loadPreferences, loadSolutionData, loadTemplates } = store.getState().dispatch
@@ -58,6 +60,14 @@ const save = (document: Document): void => {
 apply((state) => {
     state.callbacks = {
         onSaveDocument: ({ document }) => save(document),
+        onPortAdded: ({ document }, port) => {
+            save(document)
+            emit('port-added', port)
+        },
+        onPortRemoved: ({ document }, port) => {
+            save(document)
+            emit('port-removed', port)
+        },
         onUndo: () => emit('undo'),
         onRedo: () => emit('redo'),
     }
@@ -74,6 +84,7 @@ useNodesHotkeys()
 
 const nodeIds = useNodesStore((state) => state.registry.documentNodeIds)
 const groups = useNodesStore((state) => state.document.groups)
+const clusters = useNodesStore((state) => state.document.clusters)
 const region = useNodesStore((state) => state.registry.selection.region)
 
 const regionBox = computed(() => {
@@ -109,6 +120,9 @@ const regionBox = computed(() => {
             <NodePenGrid />
             <g>
                 <NodePenGroup v-for="(_, id) in groups" :id="String(id)" :key="id" />
+            </g>
+            <g>
+                <NodePenClusterLabel v-for="(cluster, id) in clusters" :key="id" :cluster />
             </g>
             <rect v-if="regionBox" :class="regionUi('fill')" v-bind="regionBox" />
             <g>
