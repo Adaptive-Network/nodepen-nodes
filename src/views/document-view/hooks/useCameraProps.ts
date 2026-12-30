@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useStore } from '$'
-import { getCameraOverdraw, getCameraTranslation } from '@/store/utils'
+import { getCameraFrame, getCameraTranslation } from '@/store/utils'
 
 type CameraProps = {
     width: string
@@ -22,20 +22,7 @@ type CameraProps = {
 export const useCameraProps = (): CameraProps => {
     const camera = useStore((state) => state.camera)
 
-    const { anchor, viewport, zoom } = camera
-
-    const overdraw = getCameraOverdraw(viewport)
-
-    const w = viewport.width + overdraw.x * 2
-    const h = viewport.height + overdraw.y * 2
-
-    // overdraw
-    const extents = {
-        x: w / 2 / -zoom + anchor.x,
-        y: h / 2 / -zoom - anchor.y,
-        width: w / zoom,
-        height: h / zoom,
-    }
+    const { width: w, height: h, overdraw, extents } = getCameraFrame(camera)
 
     // anchor-based transform
     const translation = getCameraTranslation(camera)

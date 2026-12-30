@@ -1,6 +1,6 @@
 # NodePen Nuxt layer
 
-A Vue version of the NodePen editor. It shares its store and its theme with the React version in `../src`. So far it draws each node as a plain box; pan, zoom, ports and wires come next.
+A Vue version of the NodePen editor. It shares its store and its theme with the React version in `../src`. So far it is read-only: it draws the grid, generic nodes and wires, with pan and zoom. Other node types are named boxes for now.
 
 ## Run the playground
 
@@ -24,7 +24,9 @@ export default defineNuxtConfig({ extends: ['../nodepen-nodes/nuxt'] })
 
 ## Theme it
 
-Change a base colour to restyle everything, or a part's own variable to restyle one thing:
+There are three ways, and each works without the others.
+
+**1. Variables.** Change a base colour to restyle everything, or a part's own variable to restyle one thing:
 
 ```css
 :root {
@@ -34,3 +36,14 @@ Change a base colour to restyle everything, or a part's own variable to restyle 
 ```
 
 The base variables are in [`tokens.css`](../src/theme/tokens.css) and the parts in [`parts.css`](../src/theme/parts.css). Both sit in the `nodes` CSS layer, so your normal CSS wins without `!important`. For the dark preset, add the class `np-theme-dark` to `<html>`.
+
+**2. Classes.** Every part has a fixed class, such as `np-node-body`. You can add your own next to it:
+
+```ts
+// app/app.config.ts
+export default defineAppConfig({
+    nodepen: { node: { body: 'my-node' }, wire: { line: 'my-wire' } },
+})
+```
+
+**3. Components.** A component in your app replaces the layer's one of the same name. For example, `app/components/NodePenNodeLabel.vue` replaces the name in the middle of each node.

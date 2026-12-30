@@ -53,3 +53,27 @@ export const handleOverdrawLimit = (state: NodesAppState): void => {
 
     commitCameraAnchor(state)
 }
+
+/**
+ * The size and `viewBox` of the canvas svgs for the current camera. The extents are in world space.
+ */
+export const getCameraFrame = (camera: Camera) => {
+    const { anchor, viewport, zoom } = camera
+
+    const overdraw = getCameraOverdraw(viewport)
+
+    const width = viewport.width + overdraw.x * 2
+    const height = viewport.height + overdraw.y * 2
+
+    return {
+        width,
+        height,
+        overdraw,
+        extents: {
+            x: width / 2 / -zoom + anchor.x,
+            y: height / 2 / -zoom - anchor.y,
+            width: width / zoom,
+            height: height / zoom,
+        },
+    }
+}

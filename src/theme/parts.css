@@ -1,13 +1,34 @@
 /*
  * One class per part of the editor, used by the Nuxt layer. Each property reads the part's own
  * variable first, then a base one: set `--np-node-fill` for nodes alone, `--np-surface` for everything.
+ *
+ * Sizes that the layout depends on, such as font sizes, are attributes set by the components instead.
  */
+
+/* Editor */
 .np-editor {
+    position: relative;
     width: 100%;
     height: 100%;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
     background: var(--np-canvas-fill, var(--np-canvas));
 }
 
+.np-editor-canvas {
+    position: absolute;
+    /* Keeps apps that make every svg responsive from shrinking the canvas. */
+    max-width: none;
+    will-change: transform;
+}
+
+.np-grid-line {
+    fill: none;
+    stroke: var(--np-grid-stroke, var(--np-accent));
+}
+
+/* Node */
 .np-node-shadow {
     fill: var(--np-node-shadow-fill, var(--np-ink));
     stroke: var(--np-node-shadow-fill, var(--np-ink));
@@ -20,11 +41,95 @@
     stroke-width: var(--np-node-stroke-width, 2);
 }
 
+[data-hidden] > .np-node-body {
+    fill: var(--np-node-hidden-fill, var(--np-surface-muted));
+}
+
+[data-selected] > .np-node-body {
+    fill: var(--np-node-selected-fill, var(--np-accent));
+}
+
+[data-selected][data-hidden] > .np-node-body {
+    fill: var(--np-node-selected-hidden-fill, var(--np-accent-strong));
+}
+
 .np-node-label {
-    fill: var(--np-node-label-color, var(--np-ink));
+    fill: var(--np-node-label-fill, var(--np-surface));
+    stroke: var(--np-node-stroke, var(--np-ink));
+    stroke-width: var(--np-node-stroke-width, 2);
+}
+
+.np-node-name,
+.np-node-placeholder {
+    fill: var(--np-node-text, var(--np-ink));
     font-family: var(--np-font-panel);
-    font-size: 12px;
     font-weight: 800;
     text-anchor: middle;
-    dominant-baseline: central;
+}
+
+.np-node-placeholder,
+.np-node-toggle {
+    font-size: 12px;
+    dominant-baseline: middle;
+}
+
+.np-node-toggle {
+    fill: var(--np-node-text, var(--np-ink));
+    font-family: var(--np-font-sans);
+    text-anchor: middle;
+}
+
+/* Port */
+.np-port-handle,
+.np-port-flag {
+    fill: var(--np-port-fill, var(--np-surface));
+    stroke: var(--np-port-stroke, var(--np-ink));
+    stroke-width: var(--np-port-stroke-width, 2);
+}
+
+.np-port-label {
+    fill: var(--np-port-text, var(--np-ink));
+    font-family: var(--np-font-mono);
+}
+
+[data-direction='output'] > .np-port-label {
+    text-anchor: end;
+}
+
+.np-port-flag-icon {
+    fill: none;
+    stroke: var(--np-port-stroke, var(--np-ink));
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Wire */
+.np-wire-line,
+.np-wire-core {
+    fill: none;
+    stroke-linecap: round;
+}
+
+.np-wire-line {
+    stroke: var(--np-wire-stroke, var(--np-ink));
+    stroke-width: 3;
+}
+
+.np-wire-core {
+    stroke: var(--np-wire-core-stroke, var(--np-surface));
+    stroke-width: 3;
+}
+
+:is([data-structure='list'], [data-structure='tree']) > .np-wire-line {
+    stroke-width: 7;
+}
+
+[data-structure='tree'] > path {
+    stroke-dasharray: 6 10;
+}
+
+:is([data-structure='empty'], [data-structure='single'])[data-selected] > .np-wire-line,
+[data-selected] > .np-wire-core {
+    stroke: var(--np-wire-selected-stroke, var(--np-accent));
 }
