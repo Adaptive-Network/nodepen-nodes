@@ -29,6 +29,9 @@ const share = shallowRef(0.5)
 const isExpanded = computed(() => isOpen.value || isPicking.value)
 const width = computed(() => (isPicking.value && !isOpen.value ? 1 : share.value))
 
+/** The left edge of the panel, in the panel's own widths. The toolbar uses it to stay clear of the libraries. */
+const offset = computed(() => (1 - width.value) / width.value)
+
 const scene = useTemplateRef<HTMLDivElement>('scene')
 const hasFailed = shallowRef(false)
 let dispose: (() => void) | undefined
@@ -90,7 +93,7 @@ const ui = useNodePenUi('model')
             :class="ui()"
             aria-label="3D model"
             :data-expanded="isExpanded || undefined"
-            :style="{ width: isExpanded ? `${width * 100}%` : undefined }"
+            :style="{ 'width': isExpanded ? `${width * 100}%` : undefined, '--np-model-offset': offset }"
             @pointerdown="popup = null"
             @contextmenu.prevent
         >

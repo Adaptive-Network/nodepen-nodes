@@ -26,6 +26,7 @@ const solution = computed(() =>
     example.value === 'node types' ? { ...createSolution(document.value), solutionModelUrl: modelUrl } : null
 )
 
+const runs = ref(0)
 const showPeople = ref(false)
 const people = usePeople(() => document.value)
 
@@ -45,6 +46,7 @@ useHead({ htmlAttrs: { class: () => (theme.value === 'dark' ? 'np-theme-dark' : 
             @update:document="save"
             @undo="undo"
             @redo="redo"
+            @run="runs++"
         />
         <form>
             <label>
@@ -66,6 +68,7 @@ useHead({ htmlAttrs: { class: () => (theme.value === 'dark' ? 'np-theme-dark' : 
             <label><input v-model="icons" type="checkbox"> Icons</label>
             <label><input v-model="editable" type="checkbox" name="editable"> Editable</label>
             <label><input v-model="showPeople" type="checkbox" name="people"> Other people</label>
+            <span v-if="runs > 0">Launched {{ runs }} times</span>
             <span>Drag with the right button to pan, scroll to zoom</span>
         </form>
     </main>
@@ -82,13 +85,13 @@ main {
 
 form {
     position: fixed;
-    bottom: 16px;
-    left: 16px;
+    top: 16px;
+    left: 340px;
     display: flex;
     flex-wrap: wrap;
     gap: 8px 16px;
     box-sizing: border-box;
-    max-width: calc(50vw - 64px);
+    max-width: calc(100vw - 540px);
     padding: 8px 12px;
     border-radius: 6px;
     background: var(--np-surface);

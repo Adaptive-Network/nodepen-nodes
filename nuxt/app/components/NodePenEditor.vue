@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed, getCurrentInstance } from 'vue'
 import type {
     ClusterEditContext,
     ClusterViewContext,
@@ -17,11 +18,12 @@ import type {
 import type { NodePenActivity } from '../composables/useActivity'
 import { useNodePenUi } from '../composables/useNodePenUi'
 import { provideNodesPopup } from '../composables/useNodesPopup'
+import type { NodePenPanelName } from './NodePenPanels.vue'
 
 // The editor also renders its menus, so classes from the app go on the frame around the canvas.
 defineOptions({ inheritAttrs: false })
 
-withDefaults(
+const props = withDefaults(
     defineProps<{
         document: Document
         templates: NodeTemplate[]
@@ -33,12 +35,21 @@ withDefaults(
         preferences?: Partial<DocumentPreferences>
         /** Turn off to only select, pan and zoom. */
         editable?: boolean
+        /** Whether people can change the values in the script controls. Without it, this follows `editable`. */
+        controlsEditable?: boolean
+        /** What floats over the canvas. An empty list leaves only the canvas. */
+        panels?: readonly NodePenPanelName[]
         /** Turn off to leave out the 3D view, and never load three.js. */
         modelView?: boolean
         /** Lets the user choose a file for a File Path parameter. Without it, the menu doesn't offer that. */
         pickFile?: (parameter: FilePickContext) => Promise<FilePickResult | null>
     }>(),
-    { editable: true, modelView: true }
+    {
+        editable: true,
+        controlsEditable: undefined,
+        modelView: true,
+        panels: () => ['info', 'controls', 'library', 'people'],
+    }
 )
 
 defineEmits<{
@@ -56,11 +67,27 @@ defineEmits<{
     'view-cluster': [cluster: ClusterViewContext]
     'select-locked-template': [template: LockedTemplateContext]
     'attach-models': []
+    /** The user pressed "Launch script" in the script controls. The button is only there if you listen to this. */
+    run: []
     /** What the user is doing, at most once per frame. Send it to other people, who pass it in as `presence`. */
     activity: [activity: NodePenActivity]
 }>()
 
+defineSlots<{
+    /** Your own panels, below the ones on the left. Use `<NodePenSidePanel>` to make them look the same. */
+    panels?: () => unknown
+}>()
+
 provideNodesPopup()
+
+const instance = getCurrentInstance()
+const isRunnable = !!instance?.vnode.props?.onRun
+
+const canvasProps = computed(() => {
+    const { panels: _, modelView: __, ...rest } = props
+
+    return rest
+})
 
 const ui = useNodePenUi('editor')
 </script>
@@ -70,7 +97,7 @@ const ui = useNodePenUi('editor')
     <ClientOnly>
         <div :class="ui()" v-bind="$attrs">
             <NodePenCanvas
-                v-bind="$props"
+                v-bind="canvasProps"
                 @update:document="$emit('update:document', $event)"
                 @undo="$emit('undo')"
                 @redo="$emit('redo')"
@@ -84,6 +111,7 @@ const ui = useNodePenUi('editor')
                 @activity="$emit('activity', $event)"
             />
             <NodePenModelView v-if="modelView" />
+            <NodePenPanels :panels :runnable="isRunnable" @run="$emit('run')"><slot name="panels" /></NodePenPanels>
         </div>
         <!-- Beside the canvas and not in it, so that the canvas doesn't pan or select when you use them. -->
         <NodePenPopups />

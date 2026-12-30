@@ -1,8 +1,8 @@
 # NodePen Nuxt layer
 
-A Vue version of the NodePen editor. It shares its store and its theme with the React version in `../src`. It draws the grid, groups, wires and all 14 node types, and you can add, move, copy, connect, edit and delete them. It also has the 3D view and shows what other people are doing.
+A Vue version of the NodePen editor. It shares its store and its theme with the React version in `../src`. It draws the grid, groups, wires and all 14 node types, and you can add, move, copy, connect, edit and delete them. It also has the side panels, the 3D view, and shows what other people are doing.
 
-The React version's side panels (component libraries, script controls, the list of people) are not in this layer.
+The React version's home bar, profile button, agent panel and tests panel are not in this layer. The document's name is in the Info panel, and you can add panels of your own.
 
 ## Run the playground
 
@@ -36,6 +36,23 @@ Every edit gives you a new document, so keep it in a `shallowRef`. Add `:editabl
 <NodePenEditor v-model:document="document" :templates :pick-file="chooseFile" @edit-script="openScript" />
 ```
 
+**The side panels.** `panels` says which ones to show. This is the default, and `:panels="[]"` leaves only the canvas:
+
+```vue
+<NodePenEditor v-model:document="document" :templates :panels="['info', 'controls', 'library', 'people']" @run="launch">
+    <template #panels>
+        <NodePenSidePanel v-model:open="isTestsOpen" label="Tests" :icon="iconPath">…</NodePenSidePanel>
+    </template>
+</NodePenEditor>
+```
+
+- `info` has the name and description of the document, or of the group you select.
+- `controls` lists the ports that people added to the inputs or outputs of the script. "Launch script" is only there if you listen to `run`. Set `:controls-editable="true"` beside `:editable="false"` to let people change these values and nothing else.
+- `library` has the components and parameters to add.
+- `people` shows who else is in `presence.sessions`.
+
+`icon` is the `d` of an SVG path that fits a 24 by 24 box.
+
 **The 3D view.** It draws `solution.solutionModelUrl` and the Rhino files in `attachments.reference_model`, which is an object with a url per name. People can pick geometry from those files for a parameter. The upload button emits `attach-models`: let people choose a file there, then add it to `attachments`. Three.js loads after the canvas, and `:model-view="false"` leaves it out. To read Rhino files, the browser downloads `rhino3dm` from `cdn.jsdelivr.net`, so allow that host if your app has a content security policy.
 
 **Other people.** The editor emits `activity` with the user's cursor, camera, selection, unfinished wires and drags, at most once per frame. Send it to your server, and pass what the others sent back in as `presence`, by session id:
@@ -64,6 +81,8 @@ Every edit gives you a new document, so keep it in a `shallowRef`. Add `:editabl
 | Right-click a node, a port, a group or the canvas | Open its menu |
 | Double-click the canvas | Search for a component to add. `0<5<10` adds a slider and `"text` adds a panel |
 | Double-click a slider, graph, expression or colour | Change its settings |
+| Drag a component out of a library, or click it | Add it where you let go, or in the middle. Escape cancels |
+| Right-click a port, Add to inputs or outputs | Put it in the script controls |
 | Click a value list | Choose an option |
 | Double-click a wire | Add a relay to it |
 | Hold the pointer over a port or a node's name | See what it is, and its data |
@@ -114,6 +133,8 @@ export default defineAppConfig({
 | --- | --- | --- |
 | `editor`, `region` | The canvas, the selection rectangle | `--np-canvas-fill` |
 | `node`, `wire` | Nodes and wires | `--np-node-fill`, `--np-wire-stroke` |
+| `panels`, `sidebar` | The side panels: where they are, and what is in them | `--np-sidebar-fill` |
+| `library`, `people` | The libraries and the list of people. They take the colours of `sidebar` | `--np-people-text` |
 | `presence` | Other people's cursors and selections | `--np-presence-cursor-stroke`, `--np-presence-strength` |
 | `model` | The 3D view | `--np-model-stroke`, `--np-model-radius`, `--np-model-inset` |
 

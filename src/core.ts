@@ -21,7 +21,7 @@ export { CAMERA, COMPONENTS, DEFAULT_DOCUMENT_PREFERENCES, DIMENSIONS, getLangua
 export { createEmptyCluster } from './utils/clusters/createEmptyCluster'
 export { getClusterByNodeInstanceId } from './utils/clusters/getClusterForNode'
 export * from './utils/color'
-export { getDataTreeSummary, getDataTreeValueString, tryGetSingleValue } from './utils/data-trees'
+export { getDataTreeSummary, getDataTreeValueString, tryCreateSingleValue, tryGetSingleValue } from './utils/data-trees'
 export { getNodeExtents } from './utils/node-dimensions'
 export { getGradientControlAreaExtents } from './utils/node-dimensions/getGradientDimensions'
 export * from './utils/nodes/getControlConfigs'

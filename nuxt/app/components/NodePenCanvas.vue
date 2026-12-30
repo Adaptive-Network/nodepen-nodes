@@ -34,7 +34,7 @@ const props = defineProps<{
     presence?: Partial<DocumentPresence>
     preferences?: Partial<DocumentPreferences>
     editable: boolean
-    modelView: boolean
+    controlsEditable?: boolean
     pickFile?: (parameter: FilePickContext) => Promise<FilePickResult | null>
 }>()
 
@@ -79,9 +79,10 @@ watch(() => props.presence, (presence) => apply((state) => syncPresence(state, p
     deep: true,
 })
 watch(
-    () => props.editable,
-    (isEditable) => apply((state) => {
+    () => [props.editable, props.controlsEditable ?? props.editable] as const,
+    ([isEditable, isControlsEditable]) => apply((state) => {
         state.app.flags.isEditable = isEditable
+        state.app.flags.isControlsEditable = isControlsEditable
     }),
     { immediate: true }
 )

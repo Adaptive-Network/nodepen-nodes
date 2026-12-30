@@ -1332,7 +1332,6 @@
 .np-model-toolbar,
 .np-model-prompt {
     position: absolute;
-    left: 24px;
     display: flex;
     align-items: center;
     gap: 4px;
@@ -1340,10 +1339,14 @@
 
 .np-model-toolbar {
     bottom: 24px;
+    left: max(24px, calc(var(--np-panels-gutter, 0px) - 100% * var(--np-model-offset)));
 }
 
 .np-model-prompt {
     top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
     padding: 4px 4px 4px 14px;
     border-radius: 9999px;
     background: var(--np-menu-fill, var(--np-surface));
@@ -1357,7 +1360,8 @@
 }
 
 /* A ring inside a disc. */
-.np-model-button {
+.np-model-button,
+.np-sidebar-button {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1374,11 +1378,13 @@
     cursor: pointer;
 }
 
-.np-model-button:hover {
+.np-model-button:hover,
+.np-sidebar-button:hover {
     background: var(--np-model-button-hover-fill, var(--np-surface-muted));
 }
 
-.np-model-button:focus-visible {
+.np-model-button:focus-visible,
+.np-sidebar-button:focus-visible {
     outline-color: var(--np-accent-strong);
 }
 
@@ -1420,5 +1426,452 @@
 
     .np-model-resize {
         display: none;
+    }
+}
+
+/* Panels over the canvas */
+.np-panels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.np-panels > *,
+.np-panels-side > * {
+    pointer-events: auto;
+}
+
+.np-panels .np-panels-side {
+    position: absolute;
+    top: 36px;
+    bottom: 100px;
+    left: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.np-sidebar-button {
+    flex: none;
+    box-shadow: 0 0 0 2px var(--np-surface), 0 6px 0 0 var(--np-shadow-color);
+}
+
+.np-sidebar {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: var(--np-sidebar-width, 272px);
+    min-height: 0;
+    border-radius: var(--np-sidebar-radius, 6px);
+    background: var(--np-sidebar-fill, var(--np-surface));
+    box-shadow: var(--np-sidebar-shadow, 0 4px 0 0 var(--np-shadow-color));
+    color: var(--np-sidebar-text, var(--np-ink));
+    font: 800 12px / 16px var(--np-font-panel);
+    user-select: none;
+}
+
+.np-panels-side > .np-sidebar {
+    margin-left: -8px;
+}
+
+.np-sidebar :is(button, input, textarea) {
+    color: inherit;
+    font: inherit;
+}
+
+.np-sidebar :is(button, input[type='radio'], input[type='range']) {
+    cursor: pointer;
+}
+
+.np-sidebar-header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 8px 0 10px;
+}
+
+.np-sidebar-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--np-sidebar-stroke, var(--np-ink));
+    border-radius: 9999px;
+}
+
+.np-sidebar-title {
+    flex: 1;
+    margin: 0;
+    font-size: 13px;
+    font-weight: inherit;
+}
+
+.np-sidebar-close,
+.np-sidebar-tool {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: none;
+}
+
+.np-sidebar-tool {
+    width: 20px;
+    height: 20px;
+}
+
+.np-sidebar-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 4px 8px 8px;
+    overflow-y: auto;
+}
+
+.np-sidebar-note {
+    margin: 0;
+    padding: 4px 6px;
+}
+
+.np-sidebar-empty {
+    margin: 0;
+    padding: 12px 24px;
+    text-align: center;
+}
+
+.np-sidebar-field {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 24px;
+    padding: 2px 6px 0;
+    border: 0;
+    border-radius: 2px;
+    outline: 0;
+    background: none;
+    resize: none;
+}
+
+.np-sidebar-field::placeholder {
+    color: var(--np-sidebar-muted-text, var(--np-ink-muted));
+    opacity: 1;
+}
+
+.np-sidebar-description {
+    height: 160px;
+    padding-top: 4px;
+}
+
+:is(.np-sidebar-close, .np-sidebar-tool, .np-sidebar-action, .np-sidebar-run):hover,
+.np-sidebar-field:is(:hover, :focus):not(:disabled) {
+    background: var(--np-sidebar-hover-fill, var(--np-surface-muted));
+}
+
+.np-sidebar :is(button, input, textarea):focus-visible {
+    outline: 2px solid var(--np-accent-strong);
+}
+
+.np-sidebar-divider {
+    width: 100%;
+    height: 2px;
+    margin: 0 0 8px;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--np-sidebar-stroke, var(--np-ink));
+}
+
+.np-sidebar-control {
+    display: flex;
+    flex-wrap: wrap;
+    flex: none;
+    align-items: center;
+    margin-bottom: 6px;
+    padding-left: 4px;
+}
+
+.np-sidebar-control .np-sidebar-field {
+    flex: 1;
+    width: 0;
+    height: 20px;
+}
+
+.np-sidebar-value {
+    display: flex;
+    flex: 0 0 100%;
+    align-items: center;
+    box-sizing: border-box;
+    height: 20px;
+    padding: 0 8px 0 20px;
+}
+
+.np-sidebar-value > .np-sidebar-number {
+    flex: 0 0 52px;
+    margin-right: 6px;
+}
+
+.np-sidebar-text {
+    flex: 1;
+    min-width: 0;
+    padding: 2px 6px 0;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    user-select: text;
+}
+
+.np-sidebar-text[data-empty] {
+    color: var(--np-sidebar-muted-text, var(--np-ink-muted));
+}
+
+.np-sidebar-action {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+    height: 20px;
+    padding: 0 4px 0 0;
+    border: 0;
+    border-radius: 2px;
+    background: none;
+}
+
+.np-sidebar-swatch {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    margin-left: 6px;
+    border-radius: 9999px;
+}
+
+.np-sidebar-choice {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0 10px 0 6px;
+    padding-top: 2px;
+    cursor: pointer;
+}
+
+.np-sidebar-choice > input {
+    box-sizing: border-box;
+    width: 12px;
+    height: 12px;
+    margin: 0;
+    border: 2px solid var(--np-sidebar-stroke, var(--np-ink));
+    border-radius: 9999px;
+    appearance: none;
+}
+
+.np-sidebar-choice > input:checked {
+    background: radial-gradient(var(--np-sidebar-stroke, var(--np-ink)) 2px, transparent 2.5px);
+}
+
+.np-sidebar-slider {
+    flex: 1;
+    min-width: 0;
+    height: 20px;
+    margin: 0;
+    background: linear-gradient(var(--np-sidebar-stroke, var(--np-ink)) 0 0) center / 100% 2px no-repeat;
+    appearance: none;
+}
+
+/* A browser drops the whole rule if it does not know one of the two, so these cannot be one. */
+.np-sidebar-slider::-webkit-slider-thumb {
+    box-sizing: border-box;
+    width: 8px;
+    height: 16px;
+    border: 2px solid var(--np-sidebar-stroke, var(--np-ink));
+    border-radius: 2px;
+    background: var(--np-sidebar-fill, var(--np-surface));
+    appearance: none;
+}
+
+.np-sidebar-slider::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 8px;
+    height: 16px;
+    border: 2px solid var(--np-sidebar-stroke, var(--np-ink));
+    border-radius: 2px;
+    background: var(--np-sidebar-fill, var(--np-surface));
+}
+
+.np-sidebar-run {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 32px;
+    border: 2px solid var(--np-sidebar-stroke, var(--np-ink));
+    border-radius: 6px;
+    background: none;
+}
+
+/* Component and parameter libraries */
+.np-library {
+    position: absolute;
+    bottom: 38px;
+    left: 36px;
+    min-height: 220px;
+    max-height: 320px;
+    padding: 2px;
+    overflow-y: auto;
+}
+
+.np-library-buttons {
+    position: absolute;
+    bottom: 42px;
+    left: 44px;
+    display: flex;
+    gap: 4px;
+}
+
+.np-library + .np-library-buttons {
+    left: calc(44px + var(--np-sidebar-width, 272px));
+}
+
+.np-library-tabs {
+    display: flex;
+    flex: none;
+    gap: 2px;
+    padding: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.np-library-tab {
+    flex: none;
+    height: 24px;
+    padding: 2px 8px 0;
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background: none;
+}
+
+.np-library-tab[aria-pressed='true'] {
+    border-color: var(--np-sidebar-stroke, var(--np-ink));
+}
+
+.np-library-heading {
+    margin: 4px 8px 2px;
+    font: inherit;
+}
+
+.np-library-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
+    gap: 4px;
+    padding: 2px 4px;
+}
+
+.np-library-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background: none;
+}
+
+.np-library-item > img {
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+}
+
+.np-library-lock {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+:is(.np-library-tab, .np-library-item):hover {
+    background: var(--np-sidebar-hover-fill, var(--np-surface-muted));
+}
+
+/* The 3D view keeps its buttons to the right of this. */
+.np-editor:has(.np-library-buttons) {
+    --np-panels-gutter: 128px;
+}
+
+.np-editor:has(.np-library) {
+    --np-panels-gutter: 400px;
+}
+
+/* Who is here */
+.np-people {
+    position: absolute;
+    top: 36px;
+    right: 36px;
+    display: flex;
+    margin: 0;
+    padding: 2px;
+    border-radius: 9999px;
+    background: var(--np-sidebar-fill, var(--np-surface));
+    box-shadow: var(--np-sidebar-shadow, 0 4px 0 0 var(--np-shadow-color));
+    color: var(--np-people-text, #414141);
+    font: 600 15px / 1 var(--np-font-mono);
+    list-style: none;
+    user-select: none;
+}
+
+.np-people-person,
+.np-people-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+}
+
+.np-people-person {
+    border: 2px solid var(--np-people-stroke, var(--np-ink));
+    outline: 2px solid var(--np-sidebar-fill, var(--np-surface));
+    background: var(--np-presence-color);
+}
+
+.np-people-person + .np-people-person {
+    margin-left: -10px;
+}
+
+.np-people-more {
+    color: var(--np-sidebar-text, var(--np-ink));
+    font-size: 12px;
+}
+
+.np-people-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+@media (max-width: 767px) {
+    .np-panels-side,
+    .np-library,
+    .np-library-buttons {
+        display: none !important;
+    }
+
+    .np-editor {
+        --np-panels-gutter: 0px !important;
     }
 }
