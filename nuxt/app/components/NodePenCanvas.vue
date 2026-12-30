@@ -1,48 +1,124 @@
 <script setup lang="ts">
-import { onScopeDispose, useTemplateRef, watch } from 'vue'
+import { computed, onScopeDispose, toRaw, useTemplateRef, watch } from 'vue'
 import { getLanguageDocumentPreferences, initialState, store } from '@nodepen/nodes/core'
 import type { Document, DocumentPreferences, DocumentSolutionData, NodeTemplate } from '@nodepen/nodes/core'
 import { useNodePenUi } from '../composables/useNodePenUi'
 import { useNodesCamera } from '../composables/useNodesCamera'
+import { useNodesHotkeys } from '../composables/useNodesHotkeys'
 import { useNodesStore } from '../composables/useNodesStore'
+import { useRegionSelection } from '../composables/useRegionSelection'
 
 const props = defineProps<{
     document: Document
     templates: NodeTemplate[]
     solution?: DocumentSolutionData | null
     preferences?: Partial<DocumentPreferences>
+    editable: boolean
 }>()
 
-const { loadDocument, loadPreferences, loadSolutionData, loadTemplates } = store.getState().dispatch
+const emit = defineEmits<{
+    'update:document': [document: Document]
+    undo: []
+    redo: []
+}>()
 
-watch(() => props.templates, loadTemplates, { immediate: true })
+const { apply, loadDocument, loadPreferences, loadSolutionData, loadTemplates } = store.getState().dispatch
+
+// `toRaw` because an app may keep these in a `ref`, and the store should not hold Vue's proxies.
+watch(() => toRaw(props.templates), loadTemplates, { immediate: true })
 watch(
     () => ({ ...getLanguageDocumentPreferences(props.document.meta?.language), ...props.preferences }),
     loadPreferences,
     { immediate: true }
 )
-watch(() => props.document, loadDocument, { immediate: true })
-watch(() => props.solution ?? null, loadSolutionData, { immediate: true })
+watch(() => toRaw(props.document), loadDocument, { immediate: true })
+watch(() => toRaw(props.solution) ?? null, loadSolutionData, { immediate: true })
+watch(
+    () => props.editable,
+    (isEditable) => apply((state) => {
+        state.app.flags.isEditable = isEditable
+    }),
+    { immediate: true }
+)
+
+// One edit can save several times, such as a paste. The app hears about it once, with the final result.
+let saved: Document | null = null
+
+const save = (document: Document): void => {
+    if (!saved) {
+        queueMicrotask(() => {
+            emit('update:document', saved!)
+            saved = null
+        })
+    }
+
+    saved = document
+}
+
+apply((state) => {
+    state.callbacks = {
+        onSaveDocument: ({ document }) => save(document),
+        onUndo: () => emit('undo'),
+        onRedo: () => emit('redo'),
+    }
+})
 
 onScopeDispose(() => store.setState(initialState))
 
 const ui = useNodePenUi('editor')
+const regionUi = useNodePenUi('region')
 
-const { svgProps, svgStyle, listeners } = useNodesCamera(useTemplateRef<HTMLElement>('root'))
+const { svgProps, svgStyle, listeners } = useNodesCamera(useTemplateRef<HTMLDivElement>('root'))
+const { onPointerdown, onPointermove, onPointerup, onPointercancel } = useRegionSelection()
+useNodesHotkeys()
 
 const nodeIds = useNodesStore((state) => state.registry.documentNodeIds)
+const groups = useNodesStore((state) => state.document.groups)
+const region = useNodesStore((state) => state.registry.selection.region)
+
+const regionBox = computed(() => {
+    if (!region.value.isActive) {
+        return null
+    }
+
+    const { from, to } = region.value
+
+    return {
+        x: Math.min(from.x, to.x),
+        y: Math.min(from.y, to.y),
+        width: Math.abs(to.x - from.x),
+        height: Math.abs(to.y - from.y),
+        rx: 6,
+        // Drawn from right to left, a region also selects the nodes that it only touches.
+        'data-mode': from.x < to.x ? 'contains' : 'intersects',
+    }
+})
 </script>
 
 <template>
-    <div ref="root" :class="ui()" v-on="listeners">
+    <div
+        ref="root"
+        :class="ui()"
+        v-on="listeners"
+        @pointerdown="onPointerdown"
+        @pointermove="onPointermove"
+        @pointerup="onPointerup"
+        @pointercancel="onPointercancel"
+    >
         <svg :class="ui('canvas')" v-bind="svgProps" :style="svgStyle">
             <NodePenGrid />
+            <g>
+                <NodePenGroup v-for="(_, id) in groups" :id="String(id)" :key="id" />
+            </g>
+            <rect v-if="regionBox" :class="regionUi('fill')" v-bind="regionBox" />
             <g>
                 <NodePenNodeWires v-for="id in nodeIds" :id :key="id" />
             </g>
             <g>
                 <NodePenNode v-for="id in nodeIds" :id :key="id" />
             </g>
+            <NodePenLiveWires />
+            <rect v-if="regionBox" :class="regionUi('border')" v-bind="regionBox" vector-effect="non-scaling-stroke" />
         </svg>
     </div>
 </template>

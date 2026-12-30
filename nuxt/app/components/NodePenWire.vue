@@ -3,12 +3,16 @@ import { computed } from 'vue'
 import { getWirePath } from '@nodepen/nodes/core'
 import type { NodePortReference } from '@nodepen/nodes/core'
 import { useNodePenUi } from '../composables/useNodePenUi'
+import { useNodePosition } from '../composables/useNodePosition'
 import { useNodesStore } from '../composables/useNodesStore'
 
 const props = defineProps<{ from: NodePortReference; to: NodePortReference }>()
 
-const fromNode = useNodesStore((state) => state.document.nodes[props.from.nodeInstanceId])
-const toNode = useNodesStore((state) => state.document.nodes[props.to.nodeInstanceId])
+const start = useNodePosition(() => props.from.nodeInstanceId)
+const end = useNodePosition(() => props.to.nodeInstanceId)
+
+const startAnchor = useNodesStore((state) => state.document.nodes[props.from.nodeInstanceId]?.anchors[props.from.portInstanceId])
+const endAnchor = useNodesStore((state) => state.document.nodes[props.to.nodeInstanceId]?.anchors[props.to.portInstanceId])
 
 const isSelected = useNodesStore(({ registry: { selection } }) =>
     selection.nodes.includes(props.from.nodeInstanceId) || selection.nodes.includes(props.to.nodeInstanceId)
@@ -23,16 +27,13 @@ const structure = useNodesStore((state) => {
 })
 
 const path = computed(() => {
-    const start = fromNode.value?.anchors[props.from.portInstanceId]
-    const end = toNode.value?.anchors[props.to.portInstanceId]
-
-    if (!fromNode.value || !toNode.value || !start || !end) {
+    if (!start.value || !end.value || !startAnchor.value || !endAnchor.value) {
         return null
     }
 
     return getWirePath(
-        { x: fromNode.value.position.x + start.dx, y: fromNode.value.position.y + start.dy },
-        { x: toNode.value.position.x + end.dx, y: toNode.value.position.y + end.dy }
+        { x: start.value.x + startAnchor.value.dx, y: start.value.y + startAnchor.value.dy },
+        { x: end.value.x + endAnchor.value.dx, y: end.value.y + endAnchor.value.dy }
     )
 })
 
