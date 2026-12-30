@@ -6,6 +6,7 @@ const dist = fileURLToPath(new URL('../dist', import.meta.url))
 export default defineNuxtConfig({
     alias: {
         '@nodepen/nodes/core': `${dist}/core.mjs`,
+        '@nodepen/nodes/model': `${dist}/model.mjs`,
         '@nodepen/nodes/theme.css': `${dist}/theme.css`,
     },
     // UI SDK's few styles go first, so that the theme's win.

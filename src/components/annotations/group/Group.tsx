@@ -1,3 +1,4 @@
+import { getPresenceDrag } from '@/utils/presence/getPresenceDrag'
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { rafBatcher, useDispatch, useStore, useStoreRef } from "$"
 import type { NodesAppStore } from "$"
@@ -65,33 +66,6 @@ const mergeRects = (rects: Rect[]): Rect => {
     return { x: minX, y: minY, width: maxX - minX, height: maxY - minY }
 }
 
-/** First session currently dragging a node via presence, if any. */
-const getPresenceDragPosition = (state: NodesAppStore, nodeInstanceId: string) => {
-    const drags = state.presence.drag[nodeInstanceId]
-
-    if (!drags) {
-        return null
-    }
-
-    // Has this sessions already handled this node's drag?
-    const reconciled = state.registry.remoteDrags[nodeInstanceId]
-
-    for (const sessionId of Object.keys(state.presence.sessions)) {
-        const drag = drags[sessionId]
-
-        const resolved = reconciled?.[sessionId]
-        if (drag && resolved && resolved.x === drag.x && resolved.y === drag.y) {
-            continue
-        }
-
-        if (drag) {
-            return drag
-        }
-    }
-
-    return null
-}
-
 type PresenceDragOverrideProps = {
     nodeInstanceId: string
     onChange: (nodeInstanceId: string, position: Point | null) => void
@@ -99,7 +73,7 @@ type PresenceDragOverrideProps = {
 
 const GroupPresenceDragOverride = React.memo(({ nodeInstanceId, onChange }: PresenceDragOverrideProps) => {
     const rawDrag = useStore((state) => {
-        const drag = getPresenceDragPosition(state, nodeInstanceId)
+        const drag = getPresenceDrag(state, nodeInstanceId)
         return drag ? { x: drag.x, y: drag.y } : null
     }, shallow)
 
@@ -440,7 +414,7 @@ const Group = ({ id }: GroupProps) => {
         const ids: string[] = []
 
         for (const nodeInstanceId of group.items.nodes) {
-            if (state.document.nodes[nodeInstanceId] && getPresenceDragPosition(state, nodeInstanceId)) {
+            if (state.document.nodes[nodeInstanceId] && getPresenceDrag(state, nodeInstanceId)) {
                 ids.push(nodeInstanceId)
             }
         }

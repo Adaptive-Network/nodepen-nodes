@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { modelUrl } from './model'
 import { createNodeTypes, createSolution, templates } from './nodeTypes'
+import { usePeople } from './people'
 import { createSample } from './sample'
 import { useHistory } from './useHistory'
 
@@ -20,7 +22,12 @@ const { document, save, reset, undo, redo } = useHistory(createDocument())
 watch(example, () => reset(createDocument()), { flush: 'sync' })
 
 // Your app would send the document to its compute server here. This only shows some messages.
-const solution = computed(() => (example.value === 'node types' ? createSolution(document.value) : null))
+const solution = computed(() =>
+    example.value === 'node types' ? { ...createSolution(document.value), solutionModelUrl: modelUrl } : null
+)
+
+const showPeople = ref(false)
+const people = usePeople(() => document.value)
 
 useHead({ htmlAttrs: { class: () => (theme.value === 'dark' ? 'np-theme-dark' : '') } })
 </script>
@@ -33,6 +40,7 @@ useHead({ htmlAttrs: { class: () => (theme.value === 'dark' ? 'np-theme-dark' : 
             :templates
             :solution
             :editable
+            :presence="showPeople ? people : undefined"
             :preferences="{ componentLabels: icons ? 'icons' : 'names' }"
             @update:document="save"
             @undo="undo"
@@ -57,6 +65,7 @@ useHead({ htmlAttrs: { class: () => (theme.value === 'dark' ? 'np-theme-dark' : 
             </label>
             <label><input v-model="icons" type="checkbox"> Icons</label>
             <label><input v-model="editable" type="checkbox" name="editable"> Editable</label>
+            <label><input v-model="showPeople" type="checkbox" name="people"> Other people</label>
             <span>Drag with the right button to pan, scroll to zoom</span>
         </form>
     </main>
@@ -76,7 +85,10 @@ form {
     bottom: 16px;
     left: 16px;
     display: flex;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    box-sizing: border-box;
+    max-width: calc(50vw - 64px);
     padding: 8px 12px;
     border-radius: 6px;
     background: var(--np-surface);

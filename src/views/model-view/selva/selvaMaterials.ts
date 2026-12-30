@@ -30,6 +30,9 @@ export const POINT = {
     UNSELECTABLE: pointsMaterial(HEX.DARKGREY),
 }
 
+/** Drawn in the theme's ink, which can change. */
+export const CONTEXT_COLOR_MATERIALS = [LINE.CONTEXT, LINE2.CONTEXT, POINT.CONTEXT]
+
 const STATE_MATERIALS = new Set<THREE.Material>([
     ...Object.values(LINE2),
     ...Object.values(CONTEXT_LINE),

@@ -3,6 +3,7 @@ import { computed, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { DIMENSIONS, getNodeExtents, store } from '@nodepen/nodes/core'
 import { useNodePenUi } from '../composables/useNodePenUi'
 import { useNodesStore } from '../composables/useNodesStore'
+import { useRemoteDrags } from '../composables/useRemoteDrags'
 import { useSelectionDrag } from '../composables/useSelectionDrag'
 
 const props = defineProps<{ id: string }>()
@@ -20,6 +21,8 @@ const {
 const group = useNodesStore((state) => state.document.groups[props.id])
 const isSelected = useNodesStore((state) => state.registry.selection.groups.includes(props.id))
 
+const remoteDrags = useRemoteDrags()
+
 /** The rectangle around the group's nodes, as `[x, y, width, height]`. */
 const box = useNodesStore(
     ({ document, registry: { drag } }) => {
@@ -33,7 +36,8 @@ const box = useNodesStore(
             }
 
             const isDragged = drag.isActive && !drag.isCopyActive && drag.includedNodeIds[id]
-            const { dx, dy } = isDragged ? drag : { dx: 0, dy: 0 }
+            const remote = remoteDrags.get(id) ?? node.position
+            const { dx, dy } = isDragged ? drag : { dx: remote.x - node.position.x, dy: remote.y - node.position.y }
             const { from, to } = getNodeExtents(node)
 
             left = Math.min(left, from.x + dx)

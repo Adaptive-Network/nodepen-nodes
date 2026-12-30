@@ -23,6 +23,10 @@
             "import": "./dist/core.mjs",
             "types": "./dist/core.d.mts"
         },
+        "./model": {
+            "import": "./dist/model.mjs",
+            "types": "./dist/model.d.mts"
+        },
         "./constants": {
             "import": "./dist/constants.mjs",
             "types": "./dist/constants.d.mts"

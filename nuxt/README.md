@@ -1,6 +1,8 @@
 # NodePen Nuxt layer
 
-A Vue version of the NodePen editor. It shares its store and its theme with the React version in `../src`. It draws the grid, groups, wires and all 14 node types, and you can add, move, copy, connect, edit and delete them. It does not have the 3D view or other people's cursors yet.
+A Vue version of the NodePen editor. It shares its store and its theme with the React version in `../src`. It draws the grid, groups, wires and all 14 node types, and you can add, move, copy, connect, edit and delete them. It also has the 3D view and shows what other people are doing.
+
+The React version's side panels (component libraries, script controls, the list of people) are not in this layer.
 
 ## Run the playground
 
@@ -34,6 +36,21 @@ Every edit gives you a new document, so keep it in a `shallowRef`. Add `:editabl
 <NodePenEditor v-model:document="document" :templates :pick-file="chooseFile" @edit-script="openScript" />
 ```
 
+**The 3D view.** It draws `solution.solutionModelUrl` and the Rhino files in `attachments.reference_model`, which is an object with a url per name. People can pick geometry from those files for a parameter. The upload button emits `attach-models`: let people choose a file there, then add it to `attachments`. Three.js loads after the canvas, and `:model-view="false"` leaves it out. To read Rhino files, the browser downloads `rhino3dm` from `cdn.jsdelivr.net`, so allow that host if your app has a content security policy.
+
+**Other people.** The editor emits `activity` with the user's cursor, camera, selection, unfinished wires and drags, at most once per frame. Send it to your server, and pass what the others sent back in as `presence`, by session id:
+
+```vue
+<NodePenEditor
+    v-model:document="document"
+    :templates
+    :presence="{ sessionId, sessions, cursors, cameras, selection, selectionRegions, wires, drag }"
+    @activity="send"
+/>
+```
+
+`presence.drag` is by node first and then by session. Every other field is by session. Leave out what you don't have. The playground makes up two people in [`people.ts`](.playground/app/people.ts).
+
 ## Controls
 
 | Do this | To |
@@ -58,6 +75,8 @@ Every edit gives you a new document, so keep it in a `shallowRef`. Add `:editabl
 | Ctrl+Q | Hide or show |
 | Delete, Escape | Delete, clear the selection |
 | Right button drag, scroll | Pan, zoom |
+| Click the small 3D view | Open it. Drag its left edge to resize it |
+| Right-click a geometry parameter, Pick geometry | Choose objects from the attached Rhino files |
 
 ## Theme it
 
@@ -88,6 +107,17 @@ export default defineAppConfig({
 ```
 
 **3. Components.** A component in your app replaces the layer's one of the same name. For example, `app/components/NodePenNodeLabel.vue` replaces the name in the middle of each node, and `NodePenPanel.vue` replaces every panel. A node type gets the props `node` and, where it needs one, `template`.
+
+**Which part is which.** The first word after `np-` is the part's group and the rest is the part, so `np-node-body` is `node: { body: '…' }`. A group's own class, such as `np-model`, is `root`.
+
+| Group | What it is | Some of its variables |
+| --- | --- | --- |
+| `editor`, `region` | The canvas, the selection rectangle | `--np-canvas-fill` |
+| `node`, `wire` | Nodes and wires | `--np-node-fill`, `--np-wire-stroke` |
+| `presence` | Other people's cursors and selections | `--np-presence-cursor-stroke`, `--np-presence-strength` |
+| `model` | The 3D view | `--np-model-stroke`, `--np-model-radius`, `--np-model-inset` |
+
+Each person's colour comes from `presence.sessions`. The 3D view takes its line colour from `--np-ink` and follows it when the class, style or `data-theme` of `<html>` changes.
 
 **Menus and dialogs.** These are built on [UI SDK](https://github.com/vercel-labs/ui), which handles focus, the arrow keys and Escape. They are themed in the same three ways, with the parts `menu`, `search`, `dialog`, `field`, `color`, `gradient` and `tooltip`. To open one from your own component inside the editor, set `useNodesPopup()`:
 

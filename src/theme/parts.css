@@ -11,9 +11,16 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
+    background: var(--np-canvas-fill, var(--np-canvas));
+}
+
+.np-editor-viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
     touch-action: none;
     user-select: none;
-    background: var(--np-canvas-fill, var(--np-canvas));
 }
 
 .np-editor-canvas {
@@ -49,6 +56,14 @@
 
 [data-node-id][data-selected][data-hidden] {
     --np-node-current-fill: var(--np-node-selected-hidden-fill, var(--np-accent-strong));
+}
+
+/* Someone else has it selected. Their colour comes from the app. */
+[data-node-id][data-presence] {
+    --np-node-current-fill: var(
+        --np-node-presence-fill,
+        color-mix(in srgb, var(--np-presence-color) var(--np-presence-strength), var(--np-surface))
+    );
 }
 
 .np-node-body {
@@ -1189,4 +1204,221 @@
     fill: none;
     stroke: transparent;
     stroke-width: 8;
+}
+
+/* Other people */
+.np-presence-cursor {
+    fill: var(--np-presence-cursor-fill, var(--np-presence-color));
+    stroke: var(--np-presence-cursor-stroke, var(--np-ink));
+    stroke-width: 2;
+}
+
+.np-presence-halo {
+    fill: none;
+    stroke: var(--np-presence-halo-stroke, var(--np-canvas));
+    stroke-width: 6;
+}
+
+.np-presence-region {
+    stroke: var(--np-presence-region-stroke, var(--np-presence-color));
+}
+
+.np-presence-message {
+    fill: var(--np-presence-message-fill, var(--np-canvas));
+}
+
+.np-presence-text {
+    fill: var(--np-presence-message-text, var(--np-accent-ink));
+    font: 800 12px / 16px var(--np-font-panel);
+    dominant-baseline: central;
+}
+
+.np-presence-sparkle {
+    fill: none;
+    stroke: var(--np-presence-sparkle-stroke, var(--np-ink));
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: var(--np-sparkle-size);
+    animation: np-sparkle ease-in both;
+}
+
+@keyframes np-sparkle {
+    from {
+        stroke-dashoffset: var(--np-sparkle-size);
+    }
+    50% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+    99% {
+        opacity: 1;
+    }
+    to {
+        stroke-dashoffset: calc(var(--np-sparkle-size) * -1);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .np-presence-sparkle {
+        display: none;
+    }
+}
+
+/* 3D view */
+.np-model-area {
+    position: absolute;
+    inset: var(--np-model-inset, 16px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.np-model-area:has(> [data-expanded]) {
+    justify-content: flex-end;
+}
+
+.np-model {
+    position: relative;
+    box-sizing: border-box;
+    width: 98px;
+    height: 76px;
+    margin-bottom: 10px;
+    padding: 2px;
+    border: 2px solid var(--np-model-stroke, var(--np-accent));
+    border-radius: var(--np-model-preview-radius, 8px);
+    outline: 2px solid var(--np-model-fill, var(--np-canvas));
+    background: var(--np-model-fill, var(--np-canvas));
+    pointer-events: auto;
+    user-select: none;
+}
+
+.np-model[data-expanded] {
+    height: 100%;
+    margin-bottom: 0;
+    border-radius: var(--np-model-radius, 32px);
+}
+
+.np-model-scene {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: inherit;
+}
+
+.np-model-open {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    cursor: pointer;
+}
+
+.np-model-open .np-model-button {
+    opacity: 0;
+}
+
+.np-model:hover .np-model-button,
+.np-model-open:focus-visible .np-model-button {
+    opacity: 1;
+}
+
+.np-model-toolbar,
+.np-model-prompt {
+    position: absolute;
+    left: 24px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.np-model-toolbar {
+    bottom: 24px;
+}
+
+.np-model-prompt {
+    top: 24px;
+    padding: 4px 4px 4px 14px;
+    border-radius: 9999px;
+    background: var(--np-menu-fill, var(--np-surface));
+    box-shadow: var(--np-menu-shadow, 0 4px 0 0 var(--np-shadow-color));
+    color: var(--np-menu-text, var(--np-ink));
+    font: 500 14px / 20px var(--np-font-sans);
+}
+
+.np-model-prompt > span {
+    margin-right: 8px;
+}
+
+/* A ring inside a disc. */
+.np-model-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    margin: 2px;
+    padding: 0;
+    border: 2px solid var(--np-model-button-stroke, var(--np-ink));
+    border-radius: 9999px;
+    outline: 2px solid var(--np-model-button-fill, var(--np-surface));
+    background: var(--np-model-button-fill, var(--np-surface));
+    color: var(--np-model-button-stroke, var(--np-ink));
+    cursor: pointer;
+}
+
+.np-model-button:hover {
+    background: var(--np-model-button-hover-fill, var(--np-surface-muted));
+}
+
+.np-model-button:focus-visible {
+    outline-color: var(--np-accent-strong);
+}
+
+.np-model-resize {
+    position: absolute;
+    top: 32px;
+    bottom: 32px;
+    left: -10px;
+    width: 16px;
+    outline: 0;
+    cursor: ew-resize;
+    touch-action: none;
+}
+
+.np-model-resize::before {
+    position: absolute;
+    top: calc(50% - 16px);
+    left: 3px;
+    box-sizing: border-box;
+    width: 11px;
+    height: 32px;
+    border: 2px solid var(--np-model-fill, var(--np-canvas));
+    border-radius: 2px;
+    background: var(--np-model-stroke, var(--np-accent));
+    content: '';
+    opacity: 0;
+}
+
+.np-model-resize:hover::before,
+.np-model-resize:active::before,
+.np-model-resize:focus-visible::before {
+    opacity: 1;
+}
+
+@media (max-width: 767px) {
+    .np-model[data-expanded] {
+        width: 100% !important;
+    }
+
+    .np-model-resize {
+        display: none;
+    }
 }

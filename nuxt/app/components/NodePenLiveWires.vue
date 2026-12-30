@@ -5,6 +5,7 @@ import { useNodePenUi } from '../composables/useNodePenUi'
 import { useNodesStore } from '../composables/useNodesStore'
 import { fromCentre, toWorld } from '../lib/canvas'
 import type { Point } from '../lib/canvas'
+import { getWireArrow } from '../lib/shapes'
 import { useDocumentEvent } from '../lib/useDocumentEvent'
 
 /** The wire that follows the pointer while you connect two ports. */
@@ -87,12 +88,11 @@ const wires = computed(() => {
         }
 
         const isOutput = portAnchorType === 'output'
-        const side = isOutput ? 1 : -1
 
         return [{
             key,
             path: isOutput ? getWirePath(from, to) : getWirePath(to, from),
-            arrow: end ? null : `M ${to.x} ${to.y - 6} l ${side * 12} 6 l ${side * -12} 6`,
+            arrow: end ? null : getWireArrow(to, isOutput),
         }]
     })
 })
