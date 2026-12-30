@@ -8,7 +8,8 @@ export default defineNuxtConfig({
         '@nodepen/nodes/core': `${dist}/core.mjs`,
         '@nodepen/nodes/theme.css': `${dist}/theme.css`,
     },
-    css: ['@nodepen/nodes/theme.css'],
+    // UI SDK's few styles go first, so that the theme's win.
+    css: ['@ui-sdk/core/layer.css', '@nodepen/nodes/theme.css'],
     vite: {
         server: { fs: { allow: [dist] } },
     },

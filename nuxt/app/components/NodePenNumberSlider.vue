@@ -13,7 +13,9 @@ import {
 import type { DataTree, DocumentNode } from '@nodepen/nodes/core'
 import { useIsEditable } from '../composables/useIsEditable'
 import { useNodePenUi } from '../composables/useNodePenUi'
+import { useNodesPopup } from '../composables/useNodesPopup'
 import { usePointerDrag } from '../composables/usePointerDrag'
+import { usePress } from '../composables/usePress'
 
 const props = defineProps<{ node: DocumentNode }>()
 
@@ -83,6 +85,12 @@ const listeners = usePointerDrag({
     },
 })
 
+const popup = useNodesPopup()
+
+const valueListeners = usePress(() => {
+    popup.value = { type: 'form', form: 'number-slider', id: props.node.instanceId }
+})
+
 const valueBox = computed(() => ({
     x: PADDING,
     width: VALUE_WIDTH,
@@ -107,7 +115,7 @@ const ui = useNodePenUi('control')
         v-on="listeners"
     />
     <NodePenPortHandle :node direction="output" />
-    <rect v-for="y in [0, 1]" :key="y" :class="ui('box')" v-bind="valueBox" :y="PADDING + y" />
+    <rect v-for="y in [0, 1]" :key="y" :class="ui('box')" v-bind="valueBox" :y="PADDING + y" :data-clickable="isEditable || undefined" v-on="valueListeners" />
     <NodePenNodeText
         :x="PADDING * 2"
         :y="PADDING + valueBox.height - PADDING * 1.5"

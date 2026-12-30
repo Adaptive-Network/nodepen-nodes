@@ -10,7 +10,7 @@ type Press = { x: number; y: number; time: number; count: number }
  * A listener for a click, or a double click with `count` 2, on part of a node that also drags the node.
  * `click` events don't work there: the drag captures the pointer, so the browser sends them to the node.
  */
-export function usePress(onPress: () => void, count: 1 | 2 = 1) {
+export function usePress(onPress: (e: PointerEvent) => void, count: 1 | 2 = 1) {
     let press: Press | null = null
 
     const isNear = (e: PointerEvent): boolean =>
@@ -21,7 +21,7 @@ export function usePress(onPress: () => void, count: 1 | 2 = 1) {
 
         if (e.type === 'pointerup' && press?.count === count && isNear(e)) {
             press = null
-            onPress()
+            onPress(e)
         }
     }
 

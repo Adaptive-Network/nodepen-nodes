@@ -20,7 +20,7 @@ const ui = useNodePenUi('node')
 <template>
     <NodePenNodeMessage :node />
     <NodePenNodeBody :node />
-    <g :transform="`translate(${node.anchors.labelDeltaX.dx} ${node.dimensions.height / 2})`">
+    <g data-node-label :transform="`translate(${node.anchors.labelDeltaX.dx} ${node.dimensions.height / 2})`">
         <rect :class="ui('label')" :x="-SIZE / 2" :y="-SIZE / 2" :width="SIZE" :height="SIZE" rx="7" />
         <text :class="ui('text')" :font-size="FONT_SIZE" text-anchor="middle" dominant-baseline="central">{{ label }}</text>
     </g>

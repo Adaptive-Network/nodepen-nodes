@@ -1,13 +1,14 @@
 import { handleHotkeyDown, handleHotkeyUp } from '@nodepen/nodes/core'
 import { useDocumentEvent } from '../lib/useDocumentEvent'
 
-const isTyping = ({ target }: KeyboardEvent): boolean =>
-    target instanceof HTMLElement && (target.isContentEditable || target.matches('input, textarea, select'))
+const isBusy = ({ target }: KeyboardEvent): boolean =>
+    target instanceof HTMLElement
+    && (target.isContentEditable || !!target.closest('input, textarea, select, [role="menu"], [role="dialog"]'))
 
-/** The same shortcuts as the React version, anywhere on the page except in a form field. */
+/** The same shortcuts as the React version, anywhere on the page except in a form field, menu or dialog. */
 export function useNodesHotkeys() {
     useDocumentEvent('keydown', (e) => {
-        if (isTyping(e)) {
+        if (isBusy(e)) {
             return
         }
 

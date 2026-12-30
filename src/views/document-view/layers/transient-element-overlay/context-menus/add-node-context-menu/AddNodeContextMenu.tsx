@@ -9,7 +9,7 @@ import { useTextSearch } from './hooks'
 import { useOverlaySpaceToWorldSpace } from '@/hooks'
 import { COLORS, COMPONENTS, KEYS } from '@/constants'
 import { expireSolution, addDocumentNode } from '@/store/utils'
-import { createSingleValue } from '@/utils/data-trees/createSingleValue'
+import { createShortcutInstance } from '@/utils/templates/createShortcutInstance'
 import { tryMatchTextSearch, type TemplateMatch } from '@/utils/templates/tryMatchTextSearch'
 import { AgentIcon } from '@/components/icons/AgentIcon'
 import { newGuid } from '@/utils/common'
@@ -112,63 +112,7 @@ export const AddNodeContextMenu = ({ position: eventPosition }: AddNodeContextMe
             return
         }
 
-        let node: NodePen.DocumentNode | null = null
-
-        switch (shortcutMatch.type) {
-            case 'panel': {
-                node = createInstance(template)
-                node.nodeConfiguration = shortcutMatch.config
-
-                if (shortcutMatch.config.textContent?.length && shortcutMatch.config.textContent.length < 8) {
-                    node.dimensions.width = 100
-                    node.dimensions.height = 40
-                    if ('input' in node.inputs) {
-                        node.anchors['input'] = {
-                            dx: 0,
-                            dy: node.dimensions.height / 2
-                        }
-                    }
-                    node.anchors['output'] = {
-                        dx: node.dimensions.width,
-                        dy: node.dimensions.height / 2
-                    }
-                }
-
-                break
-            }
-            case 'point': {
-                node = createInstance(template)
-                const [x, y, z] = shortcutMatch.value
-
-                node.values['input'] = createSingleValue(`${x},${y},${z}`, 'point')
-
-                break
-            }
-            case 'number-slider': {
-                node = createInstance(template)
-                node.values['input'] = createSingleValue(shortcutMatch.value, 'number')
-                node.nodeConfiguration = shortcutMatch.config
-
-                break
-            }
-            case 'addition':
-            case 'subtraction':
-            case 'multiplication':
-            case 'division': {
-                node = createInstance(template, preferences)
-
-                if (shortcutMatch.value) {
-                    const inputInstanceId = Object.entries(node.inputs).find(([, i]) => i === 1)?.[0]
-
-                    if (!inputInstanceId) {
-                        console.log('🐍 Could not find input param for math component!')
-                        break
-                    }
-
-                    node.values[inputInstanceId] = createSingleValue(shortcutMatch.value, 'number')
-                }
-            }
-        }
+        const node = createShortcutInstance(shortcutMatch, template, preferences)
 
         if (!node) {
             console.log(`Failed to create node from shortcut!`)

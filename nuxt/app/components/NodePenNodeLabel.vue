@@ -23,27 +23,29 @@ const ui = useNodePenUi('node')
 </script>
 
 <template>
-    <rect
-        :class="ui('label')"
-        :x="x - WIDTH / 2"
-        :y="PADDING"
-        :width="WIDTH"
-        :height="node.dimensions.height - PADDING * 2"
-        rx="7"
-    />
-    <image
-        v-if="showIcon"
-        :href="getIconAsImage(template)"
-        :x="x - ICON_SIZE / 2"
-        :y="middle - ICON_SIZE / 2"
-        :width="ICON_SIZE"
-        :height="ICON_SIZE"
-        @error="applyFallbackIcon($event as any)"
-    />
-    <text
-        v-else
-        :class="ui('name')"
-        :font-size="FONT_SIZE"
-        :transform="`translate(${x + FONT_SIZE / 2 - 2.5} ${middle}) rotate(-90)`"
-    >{{ template.nickName.toUpperCase() }}</text>
+    <g data-node-label>
+        <rect
+            :class="ui('label')"
+            :x="x - WIDTH / 2"
+            :y="PADDING"
+            :width="WIDTH"
+            :height="node.dimensions.height - PADDING * 2"
+            rx="7"
+        />
+        <image
+            v-if="showIcon"
+            :href="getIconAsImage(template)"
+            :x="x - ICON_SIZE / 2"
+            :y="middle - ICON_SIZE / 2"
+            :width="ICON_SIZE"
+            :height="ICON_SIZE"
+            @error="applyFallbackIcon($event as any)"
+        />
+        <text
+            v-else
+            :class="ui('name')"
+            :font-size="FONT_SIZE"
+            :transform="`translate(${x + FONT_SIZE / 2 - 2.5} ${middle}) rotate(-90)`"
+        >{{ template.nickName.toUpperCase() }}</text>
+    </g>
 </template>

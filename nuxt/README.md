@@ -1,6 +1,6 @@
 # NodePen Nuxt layer
 
-A Vue version of the NodePen editor. It shares its store and its theme with the React version in `../src`. It draws the grid, groups, wires and all 14 node types, and you can select, move, copy, connect and delete them. There are no menus or dialogs yet, so you can't change the options of a value list, the text of an expression, a colour or the range of a slider.
+A Vue version of the NodePen editor. It shares its store and its theme with the React version in `../src`. It draws the grid, groups, wires and all 14 node types, and you can add, move, copy, connect, edit and delete them. It does not have the 3D view or other people's cursors yet.
 
 ## Run the playground
 
@@ -28,6 +28,12 @@ Every edit gives you a new document, so keep it in a `shallowRef`. Add `:editabl
 
 **Added ports.** The editor emits `port-added` and `port-removed` with the node, the direction and the index. A new port has no name yet, so ask your compute server for it.
 
+**Things only your app can show.** The menus emit `edit-script`, `edit-cluster` and `view-cluster`, and the search box emits `select-locked-template` when someone picks a locked component. Pass a `pick-file` function to let people choose a file for a File Path parameter:
+
+```vue
+<NodePenEditor v-model:document="document" :templates :pick-file="chooseFile" @edit-script="openScript" />
+```
+
 ## Controls
 
 | Do this | To |
@@ -38,6 +44,12 @@ Every edit gives you a new document, so keep it in a `shallowRef`. Add `:editabl
 | Drag an edge of a panel, slider or parameter | Resize it |
 | Drag a slider handle, or a point in a graph | Change the value |
 | Click a toggle | Switch it |
+| Right-click a node, a port, a group or the canvas | Open its menu |
+| Double-click the canvas | Search for a component to add. `0<5<10` adds a slider and `"text` adds a panel |
+| Double-click a slider, graph, expression or colour | Change its settings |
+| Click a value list | Choose an option |
+| Double-click a wire | Add a relay to it |
+| Hold the pointer over a port or a node's name | See what it is, and its data |
 | Double-click a panel | Type in it. Enter or Escape saves, Shift+Enter starts a new line |
 | Click + or - beside a port, zoomed in | Add or remove a port, if the solution says you can |
 | Drag from port to port | Replace the wire. With Shift, add one. With Ctrl, remove it |
@@ -76,3 +88,10 @@ export default defineAppConfig({
 ```
 
 **3. Components.** A component in your app replaces the layer's one of the same name. For example, `app/components/NodePenNodeLabel.vue` replaces the name in the middle of each node, and `NodePenPanel.vue` replaces every panel. A node type gets the props `node` and, where it needs one, `template`.
+
+**Menus and dialogs.** These are built on [UI SDK](https://github.com/vercel-labs/ui), which handles focus, the arrow keys and Escape. They are themed in the same three ways, with the parts `menu`, `search`, `dialog`, `field`, `color`, `gradient` and `tooltip`. To open one from your own component inside the editor, set `useNodesPopup()`:
+
+```ts
+const popup = useNodesPopup()
+popup.value = { type: 'form', form: 'color', id: node.instanceId }
+```
