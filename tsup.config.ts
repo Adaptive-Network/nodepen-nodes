@@ -3,7 +3,7 @@ import { execSync } from 'child_process'
 import fs from "node:fs"
 
 export default defineConfig({
-    entry: ["src/index.ts", "src/constants.ts", "src/utils/index.ts"],
+    entry: ["src/index.ts", "src/core.ts", "src/constants.ts", "src/utils/index.ts"],
     format: ["esm"],
     dts: true,
     sourcemap: true,
