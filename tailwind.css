@@ -1,5 +1,6 @@
 @import './src/theme/fonts.css';
 @import './src/theme/tokens.css';
+@import './src/theme/popups.css';
 
 @tailwind base;
 @tailwind components;
@@ -46,10 +47,6 @@
     50% {
         transform: translate(var(--np-ray-dx), var(--np-ray-dy));
     }
-}
-
-:root {
-    --np-active-menu-height: 100%;
 }
 
 #np-app-root .no-scrollbar {

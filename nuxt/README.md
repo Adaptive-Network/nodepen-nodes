@@ -114,7 +114,7 @@ There are three ways, and each works without the others.
 }
 ```
 
-The base variables are in [`tokens.css`](../src/theme/tokens.css) and the parts in [`parts.css`](../src/theme/parts.css). Both sit in the `nodes` CSS layer, so your normal CSS wins without `!important`. For the dark preset, add the class `np-theme-dark` to `<html>`.
+The base variables are in [`tokens.css`](../src/theme/tokens.css) and the parts in [`parts.css`](../src/theme/parts.css) and [`popups.css`](../src/theme/popups.css). They sit in the `nodes` CSS layer, so your normal CSS wins without `!important`. For the dark preset, add the class `np-theme-dark` to `<html>`.
 
 **2. Classes.** Every part has a fixed class, such as `np-node-body`. You can add your own next to it:
 
@@ -140,7 +140,7 @@ export default defineAppConfig({
 
 Each person's colour comes from `presence.sessions`. The 3D view takes its line colour from `--np-ink` and follows it when the class, style or `data-theme` of `<html>` changes.
 
-**Menus and dialogs.** These are built on [UI SDK](https://github.com/vercel-labs/ui), which handles focus, the arrow keys and Escape. They are themed in the same three ways, with the parts `menu`, `search`, `dialog`, `field`, `color`, `gradient` and `tooltip`. To open one from your own component inside the editor, set `useNodesPopup()`:
+**Menus and dialogs.** These are built on [UI SDK](https://github.com/vercel-labs/ui), which handles focus, the arrow keys and Escape. The React version uses the same ones. They are themed in the same three ways, with the parts `menu`, `search`, `dialog`, `field`, `color`, `gradient` and `tooltip`. To open one from your own component inside the editor, set `useNodesPopup()`:
 
 ```ts
 const popup = useNodesPopup()

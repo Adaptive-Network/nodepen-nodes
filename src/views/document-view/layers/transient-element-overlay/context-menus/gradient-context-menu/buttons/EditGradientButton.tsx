@@ -7,7 +7,7 @@ type EditGradientButtonProps = {
 }
 
 export const EditGradientButton = ({ onClick }: EditGradientButtonProps) => {
-    const handleClick = useCallback((_e: React.PointerEvent<HTMLButtonElement>) => {
+    const handleClick = useCallback(() => {
         onClick()
     }, [onClick])
 

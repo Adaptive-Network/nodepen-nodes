@@ -12,7 +12,7 @@ export const ImportButton = ({ documentId }: Props) => {
     const { apply } = useDispatch()
     const { onClickImport } = useCallbacks()
 
-    const handleClick = useCallback((e: React.PointerEvent<HTMLButtonElement>) => {
+    const handleClick = useCallback(() => {
         onClickImport?.(useStore.getState())
 
         apply((state) => {

@@ -1,4 +1,4 @@
-import { MenuBody, MenuInput } from "../../common"
+import { MenuInput, MenuPopover } from "../../common"
 import type { ContextMenu } from "../../types"
 import type { PortLabelContextMenuContext } from "../../types/ContextMenuContext"
 import { useDispatch, useStore } from '$'
@@ -61,8 +61,8 @@ export const PortLabelContextMenu = ({ position, context }: PortLabelContextMenu
     }
 
     return (
-        <MenuBody position={position} animate={false}>
+        <MenuPopover position={position} label="Set label">
             <MenuInput valueType={'string'} initialValue={currentLabel} onSubmit={handleSubmit} />
-        </MenuBody>
+        </MenuPopover>
     )
 }

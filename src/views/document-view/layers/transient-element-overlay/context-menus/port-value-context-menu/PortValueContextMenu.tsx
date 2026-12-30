@@ -1,4 +1,4 @@
-import { MenuBody, MenuInput } from "../../common"
+import { MenuInput, MenuPopover } from "../../common"
 import type { ContextMenu } from "../../types"
 import type { PortValueContextMenuContext } from "../../types/ContextMenuContext"
 import { useDispatch, useStore } from '$'
@@ -44,8 +44,8 @@ export const PortValueContextMenu = ({ position, context }: PortValueContextMenu
     const initialValue = getDataTreeValueString(initialSingleValue)
 
     return (
-        <MenuBody position={position} animate={false}>
+        <MenuPopover position={position} label={`Set ${valueType} value`}>
             <MenuInput valueType={valueType} initialValue={initialValue} onSubmit={handleSubmit} />
-        </MenuBody>
+        </MenuPopover>
     )
 }

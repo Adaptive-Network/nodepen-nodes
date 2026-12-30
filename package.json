@@ -54,6 +54,8 @@
     },
     "dependencies": {
         "@selvajs/visualization": "^1.7.0",
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/react": "0.1.0-beta.26",
         "immer": "^10.1.1",
         "react-hook-form": "^7.94.0",
         "three": "^0.187.0",

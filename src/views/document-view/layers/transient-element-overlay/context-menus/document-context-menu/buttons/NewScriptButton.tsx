@@ -12,7 +12,7 @@ export const NewScriptButton = ({ documentId }: Props) => {
     const { apply } = useDispatch()
     const { onClickNewScript } = useCallbacks()
 
-    const handleClick = useCallback((e: React.PointerEvent<HTMLButtonElement>) => {
+    const handleClick = useCallback(() => {
         onClickNewScript?.(useStore.getState())
 
         apply((state) => {

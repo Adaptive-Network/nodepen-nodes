@@ -1,4 +1,5 @@
 import React, { useCallback } from 'react'
+import { MenuItem } from '@ui-sdk/react/menu'
 import { MenuBody, MenuButton } from '../../common'
 import type { ContextMenu } from '../../types'
 import type { PortDisconnectContextMenuContext } from '../../types/ContextMenuContext'
@@ -40,18 +41,16 @@ export const PortDisconnectContextMenu = ({ position, context }: PortDisconnectC
 
     if (connections.length === 0) {
         return (
-            <MenuBody position={position} animate={false}>
-                <div className="np-w-full np-h-8 np-pl-[6px] np-flex np-items-center np-cursor-default">
-                    <p className="np-font-sans np-font-medium np-text-dark np-text-sm -np-translate-y-px np-whitespace-nowrap">
-                        No connections
-                    </p>
-                </div>
+            <MenuBody position={position}>
+                <MenuItem className="np-menu-item" disabled>
+                    <span className="np-menu-label">No connections</span>
+                </MenuItem>
             </MenuBody>
         )
     }
 
     return (
-        <MenuBody position={position} animate={false}>
+        <MenuBody position={position}>
             {connections.map((connection) => {
                 const { nodeInstanceId, portInstanceId } = direction === 'input' ? connection.output : connection.input
                 return (

@@ -7,8 +7,8 @@ type DisconnectButtonProps = {
 }
 
 export const DisconnectButton = ({ onClick }: DisconnectButtonProps) => {
-    const handleClick = useCallback((e: React.PointerEvent<HTMLButtonElement>) => {
-        const { top } = e.currentTarget.getBoundingClientRect()
+    const handleClick = useCallback((element: HTMLElement) => {
+        const { top } = element.getBoundingClientRect()
         onClick(top)
     }, [onClick])
 

@@ -13,8 +13,8 @@ type SetValueButtonProps = {
 export const SetValueButton = ({ nodeInstanceId, portInstanceId, portTemplate, onClick }: SetValueButtonProps) => {
   const { typeName } = portTemplate
 
-  const handleSetValue = useCallback((e: React.PointerEvent<HTMLButtonElement>) => {
-    const { top } = e.currentTarget.getBoundingClientRect()
+  const handleSetValue = useCallback((element: HTMLElement) => {
+    const { top } = element.getBoundingClientRect()
     onClick(top)
   }, [])
 

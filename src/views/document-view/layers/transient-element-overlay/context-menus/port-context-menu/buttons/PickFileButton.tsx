@@ -7,7 +7,7 @@ type PickFileButtonProps = {
 }
 
 export const PickFileButton = ({ onClick }: PickFileButtonProps) => {
-    const handleClick = useCallback((_e: React.PointerEvent<HTMLButtonElement>) => {
+    const handleClick = useCallback(() => {
         onClick()
     }, [onClick])
 

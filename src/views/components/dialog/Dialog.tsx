@@ -1,6 +1,6 @@
-import React, { useCallback } from 'react'
-import { DialogPortal } from './DialogPortal'
-import { useDocumentRef, useImperativeEvent } from '@/hooks'
+import React from 'react'
+import { Dialog as DialogRoot, DialogBackdrop, DialogContent } from '@ui-sdk/react/dialog'
+import { useStore } from '$'
 
 type DialogProps = {
     title?: string
@@ -8,43 +8,26 @@ type DialogProps = {
     onClose: () => void
 }
 
-export const Dialog = ({ title, onClose, children }: DialogProps) => {
-    const handlePointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-        e.stopPropagation()
-        onClose()
-    }, [onClose])
+/** Holds the focus, and closes on Escape and on a press outside. */
+export const Dialog = ({ title = 'Settings', onClose, children }: DialogProps) => {
+    const container = useStore((state) => state.registry.dialogRoot).current ?? undefined
 
-    const handleKeyDown = useCallback((e: KeyboardEvent) => {
-        const captureKeys = ['escape', 'esc']
-
-        if (captureKeys.includes(e.key.toLowerCase())) {
-            onClose()
-        }
-    }, [onClose])
-
-    const documentRef = useDocumentRef()
-    useImperativeEvent(documentRef, 'keydown', handleKeyDown)
+    // Without this, the canvas would also react to what happens in the dialog, which React renders inside a node.
+    const stop = (e: React.SyntheticEvent): void => e.stopPropagation()
 
     return (
-        <DialogPortal>
-            <div className="np-relative np-w-full np-h-full np-pointer-events-auto">
-                <div
-                    className="np-absolute np-left-0 np-top-0 np-w-full np-h-full np-z-0 np-bg-dark np-bg-opacity-30 np-pointer-events-auto"
-                    onClick={onClose}
-                    onPointerDown={handlePointerDown}
-                ></div>
-                <div className="np-absolute np-left-0 np-top-0 np-w-full np-h-full np-z-10 np-pointer-events-none">
-                    <div className="np-w-full np-h-full np-flex np-justify-center np-items-center">
-                        <div
-                            className="np-bg-light np-rounded-lg np-shadow-modal np-pointer-events-auto"
-                            onPointerDown={(e) => e.stopPropagation()}
-                            onDoubleClick={(e) => e.stopPropagation()}
-                        >
-                            {children}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </DialogPortal>
+        <DialogRoot open onOpenChange={(isOpen) => isOpen || onClose()} container={container}>
+            <DialogBackdrop className="np-dialog-backdrop np-pointer-events-auto" onPointerDown={stop} onDoubleClick={stop} />
+            <DialogContent
+                className="np-dialog np-dialog-frame np-pointer-events-auto"
+                aria-label={title}
+                onPointerDown={stop}
+                onPointerUp={stop}
+                onDoubleClick={stop}
+                onContextMenu={stop}
+            >
+                {children}
+            </DialogContent>
+        </DialogRoot>
     )
 }

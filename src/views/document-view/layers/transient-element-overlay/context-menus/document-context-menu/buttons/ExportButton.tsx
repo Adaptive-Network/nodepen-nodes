@@ -12,7 +12,7 @@ export const ExportButton = ({ documentId }: Props) => {
     const { apply } = useDispatch()
     const { onClickExport } = useCallbacks()
 
-    const handleClick = useCallback((e: React.PointerEvent<HTMLButtonElement>) => {
+    const handleClick = useCallback(() => {
         onClickExport?.(useStore.getState())
 
         apply((state) => {
