@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { DocumentNode } from '@nodepen/nodes/core'
 import { useNodePenUi } from '../composables/useNodePenUi'
-import { getNodeOutline } from '../lib/shapes'
 
 defineProps<{ node: DocumentNode }>()
 
@@ -9,7 +8,7 @@ const ui = useNodePenUi('control')
 </script>
 
 <template>
-    <NodePenNodeBody :node :outline="getNodeOutline(node.dimensions.width, node.dimensions.height, 4)" />
+    <NodePenNodeBody :node />
     <!-- An arrow drawn on a 10 by 10 grid, as high as the node. -->
     <path
         :class="ui('mark')"

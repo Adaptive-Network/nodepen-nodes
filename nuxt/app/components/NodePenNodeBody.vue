@@ -3,23 +3,24 @@ import { computed } from 'vue'
 import { DIMENSIONS } from '@nodepen/nodes/core'
 import type { DocumentNode } from '@nodepen/nodes/core'
 import { useNodePenUi } from '../composables/useNodePenUi'
-import { getNodeOutline } from '../lib/shapes'
 
 const props = defineProps<{
     node: DocumentNode
     /** Svg path data. Leave it out for the usual rounded box. */
     outline?: string
+    /** Round the right side too when there are no outputs. */
+    rounded?: boolean
 }>()
 
 const ui = useNodePenUi('node')
 
 const PORT_R = DIMENSIONS.NODE_PORT_RADIUS
 
-const shape = computed(() => {
-    const { dimensions, outputs } = props.node
+/** A node with no outputs has a square right side. This covers the round corners there. */
+const squareSide = computed(() => {
+    const { dimensions: { width, height }, outputs } = props.node
 
-    // A node with no outputs has a square right side.
-    return props.outline ?? getNodeOutline(dimensions.width, dimensions.height, 7, Object.keys(outputs).length === 0)
+    return props.rounded || Object.keys(outputs).length > 0 ? null : `M ${width / 2} 0 H ${width} V ${height} H ${width / 2}`
 })
 
 const ports = computed(() =>
@@ -31,7 +32,11 @@ const ports = computed(() =>
 </script>
 
 <template>
-    <path :class="ui('shadow')" :d="shape" transform="translate(0 2)" />
+    <path v-if="outline" :class="ui('shadow')" :d="outline" transform="translate(0 2)" />
+    <template v-else>
+        <rect :class="[ui('shadow'), ui('box')]" v-bind="node.dimensions" rx="7" transform="translate(0 2)" />
+        <path v-if="squareSide" :class="ui('shadow')" :d="squareSide" transform="translate(0 2)" />
+    </template>
     <rect
         v-for="{ id, dx, dy } in ports"
         :key="id"
@@ -42,5 +47,9 @@ const ports = computed(() =>
         :height="PORT_R * 2 + 2"
         :rx="PORT_R"
     />
-    <path :class="ui('body')" :d="shape" />
+    <path v-if="outline" :class="ui('body')" :d="outline" />
+    <template v-else>
+        <rect :class="[ui('body'), ui('box')]" v-bind="node.dimensions" rx="7" />
+        <path v-if="squareSide" :class="ui('body')" :d="squareSide" />
+    </template>
 </template>
