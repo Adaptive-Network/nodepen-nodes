@@ -10,6 +10,7 @@ export { rafBatcher } from './store/rafBatcher'
 export { saveDocument } from './store/utils/saveDocument'
 export * from './store/utils'
 export * from './utils'
+export * from './theme/theme'
 
 export type { NodesAppStore } from './store/vanilla'
 export type { NodesAppDispatch } from './store/dispatch'

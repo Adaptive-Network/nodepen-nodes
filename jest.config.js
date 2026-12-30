@@ -16,7 +16,8 @@ module.exports = {
         '^\\$$': '<rootDir>/src/store'
     },
     modulePathIgnorePatterns: [
-        '<rootDir>/dist/'
+        '<rootDir>/dist/',
+        '<rootDir>/nuxt/'
     ],
     preset: 'ts-jest',
     testEnvironment: 'node',

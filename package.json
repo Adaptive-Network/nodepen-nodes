@@ -31,7 +31,8 @@
             "import": "./dist/utils/index.mjs",
             "types": "./dist/utils/index.d.mts"
         },
-        "./styles.css": "./dist/styles.css"
+        "./styles.css": "./dist/styles.css",
+        "./theme.css": "./dist/theme.css"
     },
     "overrides": {
         "esbuild": "^0.28.2"

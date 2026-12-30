@@ -4,7 +4,7 @@ import { initThree, type ThreeViewer } from '@selvajs/visualization/render'
 import type { Rhino3dmLoader } from 'three/addons/loaders/3DMLoader.js'
 import { internalCallbacksRef, useDispatch, useStore } from '@/store'
 import type { NodesAppState } from '@/store/state'
-import { COLORS } from '@/constants'
+import { resolveThemeColor } from '@/theme/theme'
 import { useFlag } from '@/hooks/useFlag'
 import { getNextSelection, getSelectionMode } from '@/utils/selection'
 import { useThumbnailShutter } from '../hooks/useThumbnailShutter'
@@ -223,7 +223,7 @@ const SelvaCanvas = ({ solutionModelUrl }: SelvaCanvasProps) => {
         const viewer = initThree(canvas, {
             look: 'technical',
             environment: {
-                backgroundColor: COLORS.PALE,
+                backgroundColor: resolveThemeColor('canvas', container),
                 // Do not set to true: attempts to fetch an unavailable hdr
                 enableEnvironmentLighting: false
             },
@@ -238,7 +238,7 @@ const SelvaCanvas = ({ solutionModelUrl }: SelvaCanvasProps) => {
                 majorEvery: 10,
                 fadeDistance: 250,
                 cellColor: 0xd6dbdb,
-                majorColor: COLORS.DARKGREY
+                majorColor: resolveThemeColor('ink-muted', container)
             },
             render: {
                 ambientOcclusion: false,

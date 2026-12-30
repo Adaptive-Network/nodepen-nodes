@@ -1,5 +1,6 @@
 import type { DocumentPreferences } from './types/settings/DocumentPreferences'
 import type { DocumentLanguage } from './types/Document'
+import { themeColor } from './theme/theme'
 
 export const DEFAULT_DOCUMENT_PREFERENCES: DocumentPreferences = {
     componentLabels: 'names',
@@ -29,24 +30,25 @@ export const CAMERA = {
     OVERDRAW: 0.5,
 } as const
 
+/** References to the css variables in `theme/tokens.css`. Use `DEFAULT_THEME` where a hex value is needed. */
 export const COLORS = {
     /* Grayscale */
-    DARK: '#414141',
-    DARKGREY: '#A8A8A8',
-    GREY: '#E7E7E7',
-    LIGHT: '#FFFFFF',
+    DARK: themeColor('ink'),
+    DARKGREY: themeColor('ink-muted'),
+    GREY: themeColor('surface-muted'),
+    LIGHT: themeColor('surface'),
     /* Neutrals */
-    PALE: '#EFF2F2',
+    PALE: themeColor('canvas'),
     /* Primary */
-    GREEN: '#98E2C6',
-    SWAMPGREEN: '#7BBFA5',
-    DARKGREEN: '#093824',
-    BLUE: '#3FCCDD',
+    GREEN: themeColor('accent'),
+    SWAMPGREEN: themeColor('accent-strong'),
+    DARKGREEN: themeColor('accent-ink'),
+    BLUE: themeColor('info'),
     /* Special */
-    ERROR: '#FF7171',
-    ERRORDARK: '#DD6363',
-    WARN: '#FFBE71',
-    WARNDARK: '#E3AF71',
+    ERROR: themeColor('error'),
+    ERRORDARK: themeColor('error-strong'),
+    WARN: themeColor('warn'),
+    WARNDARK: themeColor('warn-strong'),
 } as const
 
 export const DIMENSIONS = {
