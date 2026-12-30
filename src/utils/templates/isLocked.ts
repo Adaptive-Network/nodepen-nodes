@@ -1,5 +1,5 @@
-import { useStore } from '$'
+import { store } from '@/store/vanilla'
 
 export const isLocked = (templateId: string): boolean => {
-    return useStore.getState().templates[templateId]?.isLocked ?? false
+    return store.getState().templates[templateId]?.isLocked ?? false
 }

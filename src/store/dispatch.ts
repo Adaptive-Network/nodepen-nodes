@@ -1,7 +1,6 @@
 import type { NodesAppState, PortMutationContext } from './state'
 import { freeze, current } from 'immer'
 import type * as NodePen from '@/types'
-import { useStore } from '$'
 import { DIMENSIONS } from '@/constants'
 import { regionContainsRegion, regionIntersectsRegion } from '@/utils/intersection'
 import { getNodeDimensions, getNodeExtents } from '@/utils/node-dimensions'
@@ -1002,8 +1001,4 @@ export const createDispatch = (set: BaseSetter, get: BaseGetter) => {
     }
 
     return { dispatch }
-}
-
-export const useDispatch = () => {
-    return useStore((state) => state.dispatch)
 }

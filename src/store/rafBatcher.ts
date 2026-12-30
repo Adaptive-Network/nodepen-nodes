@@ -1,4 +1,4 @@
-import { useStore } from './store'
+import { store } from './vanilla'
 import type { NodesAppState } from './state'
 
 type Updater = (state: NodesAppState) => void
@@ -22,13 +22,13 @@ const flush = (): void => {
     const entries = [...pending.values()]
     pending.clear()
 
-    useStore.getState().dispatch.apply((state) => {
+    store.getState().dispatch.apply((state) => {
         for (const entry of entries) {
             entry.update(state)
         }
     })
 
-    const state = useStore.getState()
+    const state = store.getState()
 
     for (const entry of entries) {
         entry.after?.(state)

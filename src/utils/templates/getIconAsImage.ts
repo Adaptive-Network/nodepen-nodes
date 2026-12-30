@@ -1,4 +1,3 @@
-import type React from 'react'
 import type * as NodePen from '@/types'
 import { COLORS } from '@/constants'
 
@@ -30,7 +29,7 @@ export const getIconAsImage = (template: NodePen.NodeTemplate): string => {
     return TEMPLATE_ICON_FALLBACK
 }
 
-export const applyFallbackIcon = (e: React.SyntheticEvent<HTMLImageElement | SVGImageElement>): void => {
+export const applyFallbackIcon = (e: { currentTarget: HTMLImageElement | SVGImageElement }): void => {
     const target = e.currentTarget
     const attribute = target instanceof SVGImageElement ? 'href' : 'src'
 

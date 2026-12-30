@@ -1,5 +1,4 @@
-export { useDispatch } from './dispatch'
-export { useCallbacks, useStore } from './store'
+export { useCallbacks, useDispatch, useStore } from './store'
 export { useStoreRef } from './hooks'
 export { internalCallbacksRef } from './internalCallbacksRef'
 export { rafBatcher } from './rafBatcher'
