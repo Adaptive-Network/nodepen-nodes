@@ -1,0 +1,75 @@
+---
+lat:
+  require-code-mention: true
+---
+# Tests
+
+Behaviour that is easy to break without noticing. Each section is covered by one test, which names it in a comment. The other tests are not listed here.
+
+## Store
+
+How the shared state behaves, whichever framework reads it.
+
+### Unchanged nodes keep their identity
+
+A change replaces only the node that it touched. Both versions compare references to decide what to redraw, so this keeps large graphs fast.
+
+### Selection follows the document
+
+Loading a document deselects nodes that it no longer has, so that no action can reach a deleted node.
+
+### Placement survives a load
+
+A node that is still being placed stays when a new document arrives, so that other people can edit while you place it.
+
+### Saves leave out provisional nodes
+
+A saved document has no nodes that are still being placed, because the user can still cancel them.
+
+### Wire edits expire the solution
+
+Connecting ports marks the solution as expired and saves, because the results no longer match the graph.
+
+### Updates apply once per frame
+
+Only the last update for each key applies, once per frame, so that fast pointer moves do not queue up.
+
+### Read-only shortcuts
+
+With editing off, only shortcuts that leave the document alone work.
+
+## Theme
+
+That the copies of the theme stay equal.
+
+### Colours match between CSS and code
+
+The colours in the stylesheet and in the code are equal, in the default and dark themes, so that the 3D view matches the canvas.
+
+### Port icons match between versions
+
+Each port icon in the Nuxt layer has the same shapes as the React component, which is where upstream changes them.
+
+## Nuxt layer
+
+What the Vue bindings add on top of the shared store.
+
+### Store objects are not proxied
+
+Components get the store's own objects. A proxy would break the reference checks and slow down large documents.
+
+### Clicks do not save
+
+Pressing a node without moving it does not save, so that selecting does not add a step to the undo history.
+
+### Cancelled drags are undone
+
+When the browser cancels the pointer, the selection goes back to where it was.
+
+### Remote drags hold their place
+
+After someone else drops a node, it stays there until the document has the result, instead of jumping back.
+
+### Menus act on the current selection
+
+A menu entry uses the selection of the moment that you choose it, because the selection can change while the menu is open.

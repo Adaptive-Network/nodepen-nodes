@@ -9,6 +9,7 @@ type RemoteDrags = ReadonlyMap<string, Point>
 
 const KEY: InjectionKey<RemoteDrags> = Symbol('nodepen-remote-drags')
 
+// @lat: [[nuxt-layer#Presence#Remote drags]]
 /**
  * Where nodes are while someone else drags them. The document only changes when they let go, and it can
  * arrive before or after the message that says so.

@@ -39,6 +39,7 @@ export const commitCameraAnchor = (state: NodesAppState): void => {
     state.camera.anchor = { x, y }
 }
 
+// @lat: [[store#Camera]]
 /**
  * Commit the anchor only if the pan has travelled far enough that the overdrawn scene is about
  * to run out. Called on every frame of a pan; a no-op for all but a handful of them.

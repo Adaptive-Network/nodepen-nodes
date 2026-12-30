@@ -63,6 +63,7 @@ it('draws the node where someone else drags it', async () => {
     expect(drags.get('a')).toEqual({ x: 50, y: 0 })
 })
 
+// @lat: [[tests#Nuxt layer#Remote drags hold their place]]
 it('keeps it there after the drag, until the document has the result', async () => {
     drag(50, false)
     drag(80, true)

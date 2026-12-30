@@ -5,6 +5,7 @@ import type { ContextMenu } from '../types'
 /** The entry in `registry.contextMenus` that is being drawn, for whatever is inside it. */
 export const ActiveMenuContext = createContext<{ key: string; menu: ContextMenu } | null>(null)
 
+// @lat: [[popups#Menus in React]]
 /** Closes the menu around this, but not one that has already taken its place. */
 export const useCloseMenu = (): (() => void) => {
     const active = useContext(ActiveMenuContext)

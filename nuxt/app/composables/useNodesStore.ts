@@ -3,6 +3,7 @@ import type { ShallowRef } from 'vue'
 import { store } from '@nodepen/nodes/core'
 import type { NodesAppStore } from '@nodepen/nodes/core'
 
+// @lat: [[store#Subscriptions in Vue]]
 /**
  * Reads a slice of the document store, like `useStore` in the React version.
  *

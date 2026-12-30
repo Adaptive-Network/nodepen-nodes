@@ -3,6 +3,7 @@ import { removeDocumentCluster } from './clusters'
 import { getNodesIncludedInDrag } from './getNodesIncludedInDrag'
 import { resetNodePlacement } from './resetNodePlacement'
 
+// @lat: [[store#Loading]]
 /** Removes references in various local state to nodes that no longer exist. */
 export const pruneDocumentReferences = (state: NodesAppState): void => {
     const { nodes } = state.document

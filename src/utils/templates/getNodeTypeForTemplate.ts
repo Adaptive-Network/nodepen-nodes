@@ -19,6 +19,7 @@ export type NodePenNodeType =
     | 'script'
     | 'unknown'
 
+// @lat: [[document#Node types]]
 export const getNodeTypeForTemplate = (template?: NodePen.NodeTemplate): NodePenNodeType => {
     if (!template) {
         return 'unknown'

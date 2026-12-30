@@ -35,6 +35,7 @@ const flush = (): void => {
     }
 }
 
+// @lat: [[store#Frame batching]]
 // Batch operations by key, replacing calls within a frame
 export const rafBatcher = {
     schedule(key: string, update: Updater, after?: Updater): void {

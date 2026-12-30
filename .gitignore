@@ -14,3 +14,6 @@ coverage/
 
 appsettings.local.json
 appsettings.local.*.json
+.lat-build
+.claude
+.mcp.json

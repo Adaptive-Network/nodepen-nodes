@@ -1,3 +1,4 @@
+// @lat: [[theme#Port icons]]
 /**
  * The drawing on the icon of each value type, as svg on a 20 by 20 canvas. The hexagon behind it is not included.
  *

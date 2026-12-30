@@ -12,6 +12,7 @@ const readColors = (selector: string): Record<string, string> => {
 }
 
 describe('theme', () => {
+    // @lat: [[tests#Theme#Colours match between CSS and code]]
     it.each([
         [':root', DEFAULT_THEME],
         ['.np-theme-dark', DARK_THEME],

@@ -1,0 +1,35 @@
+# Document
+
+A document is plain JSON that describes a graph: nodes, groups, clusters and script controls, each by id. It borrows names from Grasshopper, but the format can describe other graphs.
+
+[[src/types/Document.ts#Document]] is the root type. The app owns the document; the editor works on a copy in the [[store]].
+
+## Nodes and templates
+
+A [[src/types/DocumentNode.ts#DocumentNode]] is one placed instance. What it is, with its name, inputs and outputs, comes from a template that the app passes in and that the node names by id.
+
+Position and size are in world units. Port anchors are offsets from the node's position, so moving a node moves its ports with it.
+
+## Wires
+
+There is no list of wires. Each node keeps the sources of its own inputs, so a wire is an entry that names an output port under the input that it feeds.
+
+[[src/utils/wires/getWirePath.ts#getWirePath]] works out the curve between two ports.
+
+## Node types
+
+How a node looks and behaves depends on its template. [[src/utils/templates/getNodeTypeForTemplate.ts#getNodeTypeForTemplate]] turns a template into a type, and each version has one component per type.
+
+It knows special components by the ids in [[src/constants.ts#COMPONENTS]], for both Grasshopper 1 (`GH`) and Grasshopper 2 (`GHZ`). A template that is missing gives `unknown`.
+
+## Provisional nodes
+
+A node that is still being placed or copied is marked as provisional. It is drawn, but saved documents leave it out, and loading a new document keeps it.
+
+This lets someone else's change arrive while you drag a new component out of the library. See [[store#Saving]].
+
+## Solution
+
+A solution is the result of running the document on a compute server: values per port and a model to show. The editor never computes one. It marks the current one as expired and lets the app fetch the next.
+
+[[src/store/utils/expireSolution.ts#expireSolution]] does both: it sets the flags at once and saves the document. Use it for edits that can change results, and a plain save for the rest, such as moving a node.

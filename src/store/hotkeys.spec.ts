@@ -55,6 +55,7 @@ describe('handleHotkeyDown', () => {
         expect(onSaveDocument).toHaveBeenCalledTimes(1)
     })
 
+    // @lat: [[tests#Store#Read-only shortcuts]]
     test('only shortcuts that leave the document alone work when editing is off', () => {
         dispatch.apply((draft) => {
             draft.app.flags.isEditable = false

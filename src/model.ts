@@ -1,3 +1,4 @@
+// @lat: [[model-view#Separate entry point]]
 /**
  * The 3D view, without a framework. It is separate from `core.ts` because it brings in three.js, which
  * an app only has to load when it shows a model.

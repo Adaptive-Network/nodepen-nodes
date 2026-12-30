@@ -11,6 +11,7 @@ export type NodesAppStore = NodesAppState & NodesAppDispatch
 
 setAutoFreeze(false)
 
+// @lat: [[store#Store]]
 /** The document store, with no framework attached. React reads it through `useStore` in `./store`. */
 export const store = createStore<NodesAppStore, [['zustand/immer', never]]>(
     immer((set, get) => ({

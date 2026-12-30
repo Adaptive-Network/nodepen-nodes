@@ -35,6 +35,7 @@ beforeEach(() => {
 })
 
 describe('subscriptions', () => {
+    // @lat: [[tests#Store#Unchanged nodes keep their identity]]
     test('a change replaces the node it touched and keeps the others', () => {
         const before = state().document.nodes
 
@@ -67,6 +68,7 @@ describe('loadDocument', () => {
         expect(state().registry.documentNodeIds).toEqual(['a', 'b', 'c'])
     })
 
+    // @lat: [[tests#Store#Selection follows the document]]
     test('deselects nodes that are no longer in the document', () => {
         dispatch.selectNodes(['a', 'b'], 'set')
         dispatch.loadDocument(createDocument(createNode('b')))
@@ -74,6 +76,7 @@ describe('loadDocument', () => {
         expect(state().registry.selection.nodes).toEqual(['b'])
     })
 
+    // @lat: [[tests#Store#Placement survives a load]]
     test('keeps nodes that have not been placed yet', () => {
         const status = { isEnabled: true, isVisible: true, isProvisional: true }
         dispatch.loadDocument(createDocument(createNode('a'), createNode('new', { status })))
@@ -154,6 +157,7 @@ describe('commitLiveWireEdit', () => {
         expect(sourcesOf('c')).toEqual(['a'])
     })
 
+    // @lat: [[tests#Store#Wire edits expire the solution]]
     test('expires the solution and saves', () => {
         const onSaveDocument = jest.fn()
         store.setState({ callbacks: { onSaveDocument } })
@@ -187,6 +191,7 @@ describe('controls', () => {
 })
 
 describe('saveDocument', () => {
+    // @lat: [[tests#Store#Saves leave out provisional nodes]]
     test('leaves out nodes that have not been placed yet', () => {
         const saved: string[][] = []
         store.setState({
@@ -216,6 +221,7 @@ describe('rafBatcher', () => {
         rafBatcher.flushSync()
     })
 
+    // @lat: [[tests#Store#Updates apply once per frame]]
     test('applies the last update for each key, once per frame', () => {
         const listener = jest.fn()
         const unsubscribe = store.subscribe(listener)

@@ -63,12 +63,14 @@ describe('useSelectionDrag', () => {
         expect(onSaveDocument).toHaveBeenCalledTimes(1)
     })
 
+    // @lat: [[tests#Nuxt layer#Clicks do not save]]
     it('does not save a click', () => {
         drag.pointerdown(pointer(0, 0))
         drag.pointerup(pointer(0, 0))
         expect(onSaveDocument).not.toHaveBeenCalled()
     })
 
+    // @lat: [[tests#Nuxt layer#Cancelled drags are undone]]
     it('puts everything back when the pointer is cancelled', () => {
         drag.pointerdown(pointer(0, 0))
         drag.pointermove(pointer(40, 20))

@@ -1,6 +1,7 @@
 import type { NodesAppState } from '../state'
 import { saveDocument } from './saveDocument'
 
+// @lat: [[document#Solution]]
 export const expireSolution = (state: NodesAppState): void => {
     // Flag solution as expired locally, optimistically
     state.solution.flags = {
