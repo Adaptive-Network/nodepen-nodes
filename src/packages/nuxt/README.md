@@ -170,3 +170,7 @@ Each person's colour comes from `presence.sessions`. The 3D view takes its line 
 const popup = useNodesPopup()
 popup.value = { type: 'form', form: 'color', id: node.instanceId }
 ```
+
+## Credit
+
+NodePen was created by [Chuck Driesler](https://github.com/cdriesler). This package is part of [an overhaul](https://github.com/Adaptive-Network/nodepen-nodes#where-this-comes-from) of the structure of the original, [nodepen/nodes](https://github.com/nodepen/nodes), and isn't intended to be merged into it any time soon. MIT licensed.

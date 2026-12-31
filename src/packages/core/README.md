@@ -12,3 +12,29 @@ You only need to install it yourself to work with documents in code, or to build
 | `@adaptive-network/nodepen-core/theme.css` | The theme's variables, parts and fonts |
 
 See [Install](../../../README.md#install) for the registry.
+
+## Work with a document in code
+
+This runs in the browser and on a server. `createInstance` gives a node the right size and ports for its template:
+
+```ts
+import { createInstance } from '@adaptive-network/nodepen-core'
+import type { Document, NodeTemplate } from '@adaptive-network/nodepen-core'
+
+const addNode = (document: Document, template: NodeTemplate, x: number, y: number): Document => {
+    const node = createInstance(template)
+    node.position = { x, y }
+
+    return { ...document, nodes: { ...document.nodes, [node.instanceId]: node } }
+}
+```
+
+The types are in [`types`](types), starting from [`Document.ts`](types/Document.ts).
+
+## Work on this package
+
+Run `npm run build` in the repo root after a change, because React and Nuxt use the built core. Nothing in here may import React or Vue. `npm run check:core` checks that for React.
+
+## Credit
+
+NodePen was created by [Chuck Driesler](https://github.com/cdriesler). This package is part of [an overhaul](https://github.com/Adaptive-Network/nodepen-nodes#where-this-comes-from) of the structure of the original, [nodepen/nodes](https://github.com/nodepen/nodes), and isn't intended to be merged into it any time soon. MIT licensed.

@@ -1,6 +1,12 @@
 <img src="np-banner.png" >
 
-NodePen is a web client for Grasshopper. This repo contains the open-source node viewer library.
+NodePen is a web client for Grasshopper. This repo contains its node editor, as a React package and a Nuxt layer that share one core.
+
+## Where this comes from
+
+NodePen was created by [Chuck Driesler](https://github.com/cdriesler), and this repo is a fork of the original, [nodepen/nodes](https://github.com/nodepen/nodes). The editor's design, the document format and most of the React code are the original's. Thank you, Chuck!
+
+This fork overhauls the structure of the original: it splits the code into a shared core, a React package and a new Nuxt layer, and makes the look themeable. It isn't intended to be merged into the original repo any time soon, so the two will differ. For the original NodePen, go to [nodepen/nodes](https://github.com/nodepen/nodes).
 
 ## Run locally
 
@@ -76,6 +82,8 @@ npx skills add ../nodepen-nodes
 They cover the Nuxt layer first, with a short guide for React.
 
 ## Attribution
+
+This section is from the original README, in Chuck's own words.
 
 NodePen was not built alone: it's built on years of iterations and conversations at the pub and daydreaming at conferences with friends and colleagues in the industry about what Grasshopper can be. Some of its best ideas came from people who have contributed no code, and I'd like to list some here:
 
