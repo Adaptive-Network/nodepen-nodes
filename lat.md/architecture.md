@@ -14,7 +14,13 @@ The folders are npm workspaces, and each is a package: `@adaptive-network/nodepe
 
 React and Nuxt depend on the core, so an app gets one copy of it. That matters because the store is a single object in the core: two copies would mean two stores.
 
-So all three always have the same version, and React and Nuxt ask for exactly that core. [[scripts/set-version.mjs]] sets it. The packages are private, on GitHub Packages, and only the `publish` workflow publishes them, when someone starts it.
+So all three always have the same version, and React and Nuxt ask for exactly that core. [[scripts/set-version.mjs]] sets it. The packages are private, on GitHub Packages.
+
+## Publishing
+
+Publishing a GitHub release starts the `publish` workflow, which publishes all three packages. The version lives in the packages and the release's tag has to match it, so what is on `main` always shows what was released.
+
+[[scripts/check-release.mjs]] stops the workflow before anything is published if they differ. It also keeps pre-releases off npm's `latest` tag, so apps don't get one by accident.
 
 ## Shared core
 
