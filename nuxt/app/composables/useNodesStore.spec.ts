@@ -35,6 +35,7 @@ describe('useNodesStore', () => {
         })
     })
 
+    // @lat: [[tests#Nuxt layer#Store objects are not proxied]]
     it('returns store objects as they are, without a proxy', () => {
         effectScope().run(() => {
             const document = useNodesStore((state) => state.document)

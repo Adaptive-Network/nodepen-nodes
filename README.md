@@ -20,6 +20,17 @@ A NodePen document is a JSON description of nodes, each with a reference to thei
 
 While the schema borrows some naming and conventions from Grasshopper, it is capable of describing (and, eventally, being converted to) any other graph format. Give it a try with yours. (:
 
+## Project notes
+
+The `lat.md` folder explains how the code works and why, with links into the source. It uses [lat.md](https://www.lat.md/), which you install once per machine:
+
+```
+npm i -g lat.md@0.13.14
+lat init
+```
+
+`lat init` sets up your coding agent. Those files stay on your machine. Run `lat check` after you change the notes or rename something they link to, and `lat search "how are edits saved"` to find a note.
+
 ## Attribution
 
 NodePen was not built alone: it's built on years of iterations and conversations at the pub and daydreaming at conferences with friends and colleagues in the industry about what Grasshopper can be. Some of its best ideas came from people who have contributed no code, and I'd like to list some here:

@@ -13,6 +13,7 @@ const render = (type: string): string =>
         .replace(/><\/(path|line|circle|ellipse)>/g, '/>')
 
 describe('port type glyphs', () => {
+    // @lat: [[tests#Theme#Port icons match between versions]]
     it.each(Object.keys(PORT_TYPE_GLYPHS))('%s is drawn the same in React and in the Nuxt layer', (type) => {
         expect(PORT_TYPE_GLYPHS[type]).toBe(render(type))
     })

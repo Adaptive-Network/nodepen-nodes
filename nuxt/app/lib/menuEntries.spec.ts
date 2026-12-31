@@ -71,6 +71,7 @@ describe('getMenuEntries', () => {
         expect(getDocument().groups.g!.items.nodes).toEqual(['a', 'b', 'c'])
     })
 
+    // @lat: [[tests#Nuxt layer#Menus act on the current selection]]
     it('uses the selection of the moment you choose, not of when the menu opened', () => {
         const entries = getGroup()
         selectNodes(['c'], 'set')

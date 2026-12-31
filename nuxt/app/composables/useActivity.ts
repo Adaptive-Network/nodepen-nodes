@@ -24,6 +24,7 @@ const getPositions = ({ document }: NodesAppStore, ids: string[], dx: number, dy
         })
     )
 
+// @lat: [[nuxt-layer#Presence]]
 /** Reports what the user does, at most once per frame, for the app to send to other people. */
 export function useActivity(canvas: Readonly<Ref<HTMLElement | null>>, report: (activity: NodePenActivity) => void) {
     let pointer: { clientX: number; clientY: number } | null = null

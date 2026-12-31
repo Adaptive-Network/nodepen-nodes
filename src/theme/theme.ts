@@ -1,3 +1,4 @@
+// @lat: [[theme#Tokens]]
 /**
  * The theme shared by the React version and the Nuxt layer.
  *

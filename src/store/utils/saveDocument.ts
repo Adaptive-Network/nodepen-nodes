@@ -2,6 +2,7 @@ import { current } from "immer";
 import type { NodesAppState } from "../state";
 import type { DocumentNode } from "@/types";
 
+// @lat: [[store#Saving]]
 export const saveDocument = (state: NodesAppState): void => {
     const snapshot = current(state)
 

@@ -2,6 +2,7 @@ import { useStore } from '$'
 
 type Position = { x: number; y: number }
 
+// @lat: [[popups#Where popups render]]
 /**
  * Popups are positioned in the window and the store positions them in the editor. They render inside
  * the editor, so that variables you set around it still reach them.

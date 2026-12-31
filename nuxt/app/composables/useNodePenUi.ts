@@ -9,6 +9,7 @@ declare module 'nuxt/schema' {
     }
 }
 
+// @lat: [[nuxt-layer#Styling by apps]]
 /**
  * Gives each part its fixed class, plus any that the app adds in `app.config.ts`:
  * `ui('body')` in the `node` component is `np-node-body` and `nodepen.node.body`.

@@ -24,6 +24,7 @@ type PopupRef = ShallowRef<NodesPopup | null>
 
 const KEY: InjectionKey<PopupRef> = Symbol('nodepen-popup')
 
+// @lat: [[popups#Popups in Vue]]
 /** Call once per editor. Only one popup is open at a time, so opening one closes the last. */
 export function provideNodesPopup(): PopupRef {
     const popup: PopupRef = shallowRef(null)

@@ -5,6 +5,7 @@
  * Nothing reachable from here may import React. `npm run check:core` checks this.
  */
 
+// @lat: [[architecture#Shared core]]
 export { store } from './store/vanilla'
 export { rafBatcher } from './store/rafBatcher'
 export { handleHotkeyDown, handleHotkeyUp } from './store/hotkeys'

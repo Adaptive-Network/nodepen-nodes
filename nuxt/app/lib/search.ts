@@ -4,6 +4,7 @@ import type { NodeTemplate, TemplateMatch } from '@nodepen/nodes/core'
 /** How different a name can be from what you typed, from 0 (the same) to 1. */
 const MAX_DISTANCE = 0.7
 
+// @lat: [[popups#Search]]
 /** The components that fit a search best: first those with exactly that keyword, then by name. */
 export const searchTemplates = (templates: NodeTemplate[], query: string, limit = 4): NodeTemplate[] => {
     const text = query.toLowerCase()
