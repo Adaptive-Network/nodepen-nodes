@@ -1,45 +1,48 @@
 <script setup lang="ts">
-import { computed, watch } from 'vue'
-import { store } from '@nodepen/nodes/core'
-import type { Document, NodeTemplate } from '@nodepen/nodes/core'
+import { onScopeDispose, useTemplateRef, watch } from 'vue'
+import { getLanguageDocumentPreferences, initialState, store } from '@nodepen/nodes/core'
+import type { Document, DocumentPreferences, DocumentSolutionData, NodeTemplate } from '@nodepen/nodes/core'
+import { useNodePenUi } from '../composables/useNodePenUi'
+import { useNodesCamera } from '../composables/useNodesCamera'
 import { useNodesStore } from '../composables/useNodesStore'
 
 const props = defineProps<{
     document: Document
     templates: NodeTemplate[]
+    solution?: DocumentSolutionData | null
+    preferences?: Partial<DocumentPreferences>
 }>()
 
-const { loadDocument, loadTemplates } = store.getState().dispatch
+const { loadDocument, loadPreferences, loadSolutionData, loadTemplates } = store.getState().dispatch
 
 watch(() => props.templates, loadTemplates, { immediate: true })
+watch(
+    () => ({ ...getLanguageDocumentPreferences(props.document.meta?.language), ...props.preferences }),
+    loadPreferences,
+    { immediate: true }
+)
 watch(() => props.document, loadDocument, { immediate: true })
+watch(() => props.solution ?? null, loadSolutionData, { immediate: true })
 
-const nodes = useNodesStore((state) => state.document.nodes)
-const nodeIds = computed(() => Object.keys(nodes.value))
+onScopeDispose(() => store.setState(initialState))
 
-// Fits the whole document in view. Pan and zoom replace this in the next phase.
-const PADDING = 80
+const ui = useNodePenUi('editor')
 
-const viewBox = computed(() => {
-    const boxes = Object.values(nodes.value).map(({ position: { x, y }, dimensions: { width, height } }) => ({
-        left: x, top: y, right: x + width, bottom: y + height,
-    }))
+const { svgProps, svgStyle, listeners } = useNodesCamera(useTemplateRef<HTMLElement>('root'))
 
-    if (boxes.length === 0) {
-        return '0 0 100 100'
-    }
-
-    const left = Math.min(...boxes.map((box) => box.left)) - PADDING
-    const top = Math.min(...boxes.map((box) => box.top)) - PADDING
-    const right = Math.max(...boxes.map((box) => box.right)) + PADDING
-    const bottom = Math.max(...boxes.map((box) => box.bottom)) + PADDING
-
-    return `${left} ${top} ${right - left} ${bottom - top}`
-})
+const nodeIds = useNodesStore((state) => state.registry.documentNodeIds)
 </script>
 
 <template>
-    <svg class="np-editor" :viewBox>
-        <NodePenNode v-for="id in nodeIds" :id :key="id" />
-    </svg>
+    <div ref="root" :class="ui()" v-on="listeners">
+        <svg :class="ui('canvas')" v-bind="svgProps" :style="svgStyle">
+            <NodePenGrid />
+            <g>
+                <NodePenNodeWires v-for="id in nodeIds" :id :key="id" />
+            </g>
+            <g>
+                <NodePenNode v-for="id in nodeIds" :id :key="id" />
+            </g>
+        </svg>
+    </div>
 </template>

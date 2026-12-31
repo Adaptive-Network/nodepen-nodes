@@ -1,18 +1,28 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { getNodeTypeForTemplate } from '@nodepen/nodes/core'
 import { useNodesStore } from '../composables/useNodesStore'
 
 const props = defineProps<{ id: string }>()
 
 const node = useNodesStore((state) => state.document.nodes[props.id])
-const template = useNodesStore((state) => state.templates[node.value?.templateId ?? ''])
+const template = useNodesStore((state) => state.templates[state.document.nodes[props.id]?.templateId ?? ''])
+const isSelected = useNodesStore((state) => state.registry.selection.nodes.includes(props.id))
+
+const type = computed(() => getNodeTypeForTemplate(template.value))
 </script>
 
 <template>
-    <g v-if="node" :data-node-id="id" :transform="`translate(${node.position.x} ${node.position.y})`">
-        <rect class="np-node-shadow" y="2" rx="7" :width="node.dimensions.width" :height="node.dimensions.height" />
-        <rect class="np-node-body" rx="7" :width="node.dimensions.width" :height="node.dimensions.height" />
-        <text class="np-node-label" :x="node.dimensions.width / 2" :y="node.dimensions.height / 2">
-            {{ template?.nickName ?? template?.name }}
-        </text>
+    <g
+        v-if="node && template"
+        :data-node-id="id"
+        :data-node-type="type"
+        :data-selected="isSelected || undefined"
+        :data-hidden="(type === 'generic-node' && !node.status.isVisible) || undefined"
+        :transform="`translate(${node.position.x} ${node.position.y})`"
+    >
+        <NodePenGenericNode v-if="type === 'generic-node'" :node :template />
+        <!-- Every other type is a named box until its own component is ported. -->
+        <NodePenPlaceholderNode v-else :node :template />
     </g>
 </template>

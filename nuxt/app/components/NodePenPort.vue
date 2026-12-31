@@ -1,0 +1,65 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { DIMENSIONS } from '@nodepen/nodes/core'
+import type { DocumentNode, PortFlag, PortTemplate } from '@nodepen/nodes/core'
+import { useNodePenUi } from '../composables/useNodePenUi'
+import { useNodesStore } from '../composables/useNodesStore'
+
+const props = defineProps<{
+    node: DocumentNode
+    portId: string
+    direction: 'input' | 'output'
+    template: PortTemplate
+}>()
+
+const {
+    NODE_PORT_FLAG_SIZE: FLAG_SIZE,
+    NODE_PORT_LABEL_FONT_SIZE: FONT_SIZE,
+    NODE_PORT_LABEL_OFFSET: OFFSET,
+    NODE_PORT_RADIUS: RADIUS,
+} = DIMENSIONS
+
+const FLAG_ICONS: Partial<Record<PortFlag, string>> = {
+    flatten: 'M12 4.5v15m0 0l6.75-6.75M12 19.5l-6.75-6.75',
+    graft: 'M12 19.5v-15m0 0l-6.75 6.75M12 4.5l6.75 6.75',
+    simplify: 'M 18 12 H 12 L 6 6 M 12 12 L 6 18',
+    reparameterize: 'M 19.5 12 A 7.5 7.5 0 1 1 4.5 12 A 7.5 7.5 0 1 1 19.5 12',
+}
+
+const useFullName = useNodesStore((state) => state.ui.preferences.parameterLabels === 'fullname')
+
+const anchor = computed(() => props.node.anchors[props.portId])
+const configuration = computed(() => props.node.portConfigurations[props.portId])
+
+const label = computed(
+    () => configuration.value?.label ?? (useFullName.value ? props.template.name : props.template.nickName)
+)
+
+/** 1 when the label reads away from the port to the right, -1 to the left. */
+const side = computed(() => (props.direction === 'input' ? 1 : -1))
+
+const flags = computed(() => {
+    const isInput = props.direction === 'input'
+
+    return [...(configuration.value?.flags ?? [])].sort().map((flag, i) => ({
+        flag,
+        icon: FLAG_ICONS[flag],
+        x: side.value * (OFFSET + label.value.length * 15 + (i + (isInput ? 0 : 1)) * (FLAG_SIZE + 3)) + (isInput ? 2 : 1),
+    }))
+})
+
+const labelY = 1.5 + FONT_SIZE / 4
+
+const ui = useNodePenUi('port')
+</script>
+
+<template>
+    <g v-if="anchor" :data-port-id="portId" :data-direction="direction" :transform="`translate(${anchor.dx} ${anchor.dy})`">
+        <circle :class="ui('handle')" :r="RADIUS" />
+        <text :class="ui('label')" :x="side * OFFSET" :y="labelY" :font-size="FONT_SIZE">{{ label }}</text>
+        <g v-for="{ flag, icon, x } in flags" :key="flag" :data-flag="flag" :transform="`translate(${x} ${labelY - 15})`">
+            <rect :class="ui('flag')" :width="FLAG_SIZE" :height="FLAG_SIZE" rx="2" />
+            <path v-if="icon" :class="ui('flag-icon')" :d="icon" transform="translate(2 2) scale(0.5833)" />
+        </g>
+    </g>
+</template>

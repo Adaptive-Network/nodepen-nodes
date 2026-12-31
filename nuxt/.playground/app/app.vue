@@ -1,25 +1,49 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import type { NodeTemplate } from '@nodepen/nodes/core'
+import { computed, ref } from 'vue'
 import { doc } from '../../../dev/document'
-import templates from '../../../dev/templates.json'
+import { createSample, templates } from './sample'
 
 const theme = ref<'default' | 'dark' | 'custom'>('default')
+const icons = ref(false)
+const example = ref<'sample' | 'large' | 'other nodes'>('sample')
+
+// Only the browser draws nodes, so the random ids in a sample never have to match the server's.
+const document = computed(() => {
+    if (example.value === 'other nodes') return doc
+    return example.value === 'large' ? createSample(25, 20) : createSample(4, 3)
+})
 
 useHead({ htmlAttrs: { class: () => (theme.value === 'dark' ? 'np-theme-dark' : '') } })
 </script>
 
 <template>
     <main :class="{ custom: theme === 'custom' }">
-        <NodePenEditor :document="doc" :templates="(templates as unknown as NodeTemplate[])" />
-        <label>
-            Theme
-            <select v-model="theme">
-                <option>default</option>
-                <option>dark</option>
-                <option>custom</option>
-            </select>
-        </label>
+        <NodePenEditor
+            :key="example"
+            :document
+            :templates
+            :preferences="{ componentLabels: icons ? 'icons' : 'names' }"
+        />
+        <form>
+            <label>
+                Theme
+                <select v-model="theme" name="theme">
+                    <option>default</option>
+                    <option>dark</option>
+                    <option>custom</option>
+                </select>
+            </label>
+            <label>
+                Document
+                <select v-model="example" name="document">
+                    <option>sample</option>
+                    <option>large</option>
+                    <option>other nodes</option>
+                </select>
+            </label>
+            <label><input v-model="icons" type="checkbox"> Icons</label>
+            <span>Drag with the right button to pan, scroll to zoom</span>
+        </form>
     </main>
 </template>
 
@@ -32,10 +56,15 @@ main {
     height: 100vh;
 }
 
-label {
+form {
     position: fixed;
-    top: 16px;
+    bottom: 16px;
     left: 16px;
+    display: flex;
+    gap: 16px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: var(--np-surface);
     color: var(--np-ink);
     font-family: var(--np-font-sans);
 }
@@ -44,6 +73,8 @@ label {
 .custom {
     --np-ink: #312e81;
     --np-canvas: #eef2ff;
+    --np-grid-stroke: #c7d2fe;
     --np-node-fill: #fde68a;
+    --np-wire-stroke: #db2777;
 }
 </style>
