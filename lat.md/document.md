@@ -10,6 +10,14 @@ A [[src/types/DocumentNode.ts#DocumentNode]] is one placed instance. What it is,
 
 Position and size are in world units. Port anchors are offsets from the node's position, so moving a node moves its ports with it.
 
+## Ports
+
+A node maps the id of each port to its order. At first, the order is also the port's place in the template, which gives its name and type.
+
+Adding or removing a port breaks that link, so just before the first such change [[src/utils/ports/getNodePortTemplate.ts#recordTemplateIndices]] writes a `templateIndex` into the configuration of each port on that side. A port that the user added gets `null`. Nodes that nobody changed this way have no index.
+
+Look up a port's template with [[src/utils/ports/getNodePortTemplate.ts#getNodePortTemplate]], never by its order. It describes an added port by its own configuration, which the app fills in.
+
 ## Wires
 
 There is no list of wires. Each node keeps the sources of its own inputs, so a wire is an entry that names an output port under the input that it feeds.

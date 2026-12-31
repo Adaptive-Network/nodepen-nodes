@@ -2,6 +2,7 @@ import { DIMENSIONS } from '@/constants'
 import type * as NodePen from '@/types'
 import { getNodeDimensions } from './getNodeDimensions'
 import { getLabelWidth } from './getLabelWidth'
+import { getNodePortTemplate } from '../ports/getNodePortTemplate'
 import { getFallbackPortTemplate } from '../templates/getGenericParameterDefinition'
 
 const {
@@ -39,7 +40,7 @@ export const getGradientInputColumnWidth = (
     template: NodePen.NodeTemplate
 ): number => {
     const labelWidths = Object.entries(node.inputs).map(([portInstanceId, order]) => {
-        const portTemplate = template.inputs[order] ?? getFallbackPortTemplate(template, 'input', order)
+        const portTemplate = getNodePortTemplate(node, template, portInstanceId, 'input') ?? getFallbackPortTemplate(template, 'input', order)
         const portConfiguration = node.portConfigurations[portInstanceId] ?? { label: null, flags: [] }
 
         return getLabelWidth(portTemplate, portConfiguration)

@@ -15,6 +15,7 @@ The full types are in [references/shapes.md](references/shapes.md), with what a 
 - **There is no list of wires.** A wire is an entry in the `sources` of the node that receives it, under its input port. It names the node and the output port that it comes from.
 - **`values`** holds what the user typed into an input. Results are not in the document. They are in the solution.
 - Ports have ids. `inputs` and `outputs` map each port id to its order. Special nodes such as sliders, panels and parameters use the fixed ids `input` and `output`. Every other node has random ids, so look them up by order.
+- **A port's order isn't always its place in the template**, because users can add and remove ports on some components. To get a port's name and type, call `getNodePortTemplate(node, template, portId, 'input')`. In another language, use `templateIndex` as [references/shapes.md](references/shapes.md) explains.
 - Positions are the top left corner of a node, in units that equal pixels at zoom 1. A document opens with (0, 0) near the top left of the editor, and the side panels cover about the first 320 units. Start at about x 400, y 200, and leave about 300 between columns.
 
 ## Create nodes with `createInstance`
@@ -153,6 +154,8 @@ export const removeNode = (document: Document, id: string): Document => {
 ```
 
 **Adding a port or renaming one** changes the node's size. Work it out again with `getNodeDimensions(node, template)`, and merge the result into the node.
+
+**Adding or removing a port** also needs a `templateIndex` in the `portConfigurations` of every port on that side, so that the others stay matched to the template. Give the port that you add `null`. In the editor, `dispatch.addParameter` and `dispatch.removeParameter` do all of this.
 
 ## On a server
 

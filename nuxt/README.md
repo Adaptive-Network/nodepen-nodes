@@ -30,7 +30,7 @@ If a coding agent does this for you, give it the [skills](../README.md#skills-fo
 
 **Undo and redo.** Your app holds the history. The editor emits `undo` and `redo` for Ctrl+Z and Ctrl+Y, and you answer by changing `document`. The playground does this in [`useHistory.ts`](.playground/app/useHistory.ts).
 
-**Added ports.** The editor emits `port-added` and `port-removed` with the node, the direction and the index. A new port has no name yet, so ask your compute server for it.
+**Added ports.** The editor emits `port-added` and `port-removed` with the node, the direction and the index. A new port has no name yet, so ask your compute server for it. Set `label`, `description` and `typeName` in its `portConfigurations` entry, and leave `templateIndex` as it is.
 
 **Things only your app can show.** The menus emit `edit-script`, `edit-cluster` and `view-cluster`, and the search box emits `select-locked-template` when someone picks a locked component. Pass a `pick-file` function to let people choose a file for a File Path parameter:
 

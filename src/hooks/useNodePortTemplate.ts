@@ -1,6 +1,7 @@
 import type * as NodePen from '@/types'
 import { shallow } from 'zustand/shallow'
 import { useStore } from '$'
+import { getNodePortTemplate } from '@/utils/ports/getNodePortTemplate'
 import { getPortTemplateFromConfiguration } from '@/utils/ports/getPortTemplateFromConfiguration'
 
 export const useNodePortTemplate = (nodeInstanceId: string, portInstanceId: string): NodePen.PortTemplate | null => {
@@ -33,16 +34,7 @@ export const useNodePortTemplate = (nodeInstanceId: string, portInstanceId: stri
             return null
         }
 
-        const portTemplate =
-            direction === 'input'
-                ? nodeTemplate.inputs[node.inputs[portInstanceId]]
-                : nodeTemplate.outputs[node.outputs[portInstanceId]]
-
-        if (!portTemplate) {
-            return null
-        }
-
-        return portTemplate
+        return getNodePortTemplate(node, nodeTemplate, portInstanceId, direction)
     }, shallow)
 
     return template

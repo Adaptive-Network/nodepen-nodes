@@ -1,6 +1,7 @@
 import type * as NodePen from '@/types'
 import { DIMENSIONS } from '@/constants'
 import { getLabelWidth } from './getLabelWidth'
+import { getNodePortTemplate } from '../ports/getNodePortTemplate'
 import { getFallbackPortTemplate } from '../templates/getGenericParameterDefinition'
 import { getNodeTypeForTemplate } from '../templates/getNodeTypeForTemplate'
 
@@ -30,7 +31,7 @@ export const getNodeWidth = (
                 : DIMENSIONS.NODE_LABEL_WIDTH
 
     for (const [instanceId, orderIndex] of inputs) {
-        const portTemplate = nodeTemplate.inputs[orderIndex] ?? getFallbackPortTemplate(nodeTemplate, 'input', orderIndex)
+        const portTemplate = getNodePortTemplate(node, nodeTemplate, instanceId, 'input') ?? getFallbackPortTemplate(nodeTemplate, 'input', orderIndex)
         const portConfiguration = node.portConfigurations[instanceId] ?? { label: null, flags: [] }
 
         const labelWidth = getLabelWidth(portTemplate, portConfiguration, useFullNames, useTypeIcons)
@@ -44,7 +45,7 @@ export const getNodeWidth = (
     const outputLabelWidths: Record<string, number> = {}
 
     for (const [instanceId, orderIndex] of outputs) {
-        const portTemplate = nodeTemplate.outputs[orderIndex] ?? getFallbackPortTemplate(nodeTemplate, 'output', orderIndex)
+        const portTemplate = getNodePortTemplate(node, nodeTemplate, instanceId, 'output') ?? getFallbackPortTemplate(nodeTemplate, 'output', orderIndex)
         const portConfiguration = node.portConfigurations[instanceId] ?? { label: null, flags: [] }
 
         const labelWidth = getLabelWidth(portTemplate, portConfiguration, useFullNames, useTypeIcons)

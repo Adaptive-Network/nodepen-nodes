@@ -30,11 +30,17 @@ type DocumentNode = {
     outputs: { [portId: string]: number }
     sources: { [inputPortId: string]: { nodeInstanceId: string; portInstanceId: string }[] }
     values: { [portId: string]: DataTree }
-    portConfigurations: { [portId: string]: { label: string | null; description?: string; typeName?: string; flags: PortFlag[]; access?: 'item' | 'list' | 'tree' } }
+    portConfigurations: { [portId: string]: { label: string | null; description?: string; typeName?: string; flags: PortFlag[]; access?: 'item' | 'list' | 'tree'; templateIndex?: number | null } }
     nodeConfiguration?: object // depends on the type of node
 }
 
 type PortFlag = 'graft' | 'flatten' | 'simplify' | 'reparameterize'
+
+/**
+ * `templateIndex` says which of the template's inputs or outputs the port is, from 0, or `null` for a port that the user
+ * added. It is only there once a port was added to or removed from that side of the node. Without it on any port of that
+ * side, `order` is the index.
+ */
 
 type Controls = {
     [id: string]: { order: number; description?: string; ref: { nodeInstanceId: string; portInstanceId: string } }
