@@ -1,17 +1,23 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { ref, watch } from 'vue'
 import { doc } from '../../../dev/document'
 import { createSample, templates } from './sample'
+import { useHistory } from './useHistory'
 
 const theme = ref<'default' | 'dark' | 'custom'>('default')
 const icons = ref(false)
 const example = ref<'sample' | 'large' | 'other nodes'>('sample')
 
+const editable = ref(true)
+
 // Only the browser draws nodes, so the random ids in a sample never have to match the server's.
-const document = computed(() => {
+const createDocument = () => {
     if (example.value === 'other nodes') return doc
     return example.value === 'large' ? createSample(25, 20) : createSample(4, 3)
-})
+}
+
+const { document, save, reset, undo, redo } = useHistory(createDocument())
+watch(example, () => reset(createDocument()), { flush: 'sync' })
 
 useHead({ htmlAttrs: { class: () => (theme.value === 'dark' ? 'np-theme-dark' : '') } })
 </script>
@@ -22,7 +28,11 @@ useHead({ htmlAttrs: { class: () => (theme.value === 'dark' ? 'np-theme-dark' : 
             :key="example"
             :document
             :templates
+            :editable
             :preferences="{ componentLabels: icons ? 'icons' : 'names' }"
+            @update:document="save"
+            @undo="undo"
+            @redo="redo"
         />
         <form>
             <label>
@@ -42,6 +52,7 @@ useHead({ htmlAttrs: { class: () => (theme.value === 'dark' ? 'np-theme-dark' : 
                 </select>
             </label>
             <label><input v-model="icons" type="checkbox"> Icons</label>
+            <label><input v-model="editable" type="checkbox" name="editable"> Editable</label>
             <span>Drag with the right button to pan, scroll to zoom</span>
         </form>
     </main>

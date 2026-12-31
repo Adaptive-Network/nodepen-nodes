@@ -79,6 +79,24 @@
     text-anchor: middle;
 }
 
+.np-node-provisional {
+    fill: none;
+    stroke: var(--np-node-stroke, var(--np-ink));
+    stroke-width: var(--np-node-stroke-width, 2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .np-node-provisional {
+        animation: np-march 1s infinite ease-in-out;
+    }
+}
+
+@keyframes np-march {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
 /* Port */
 .np-port-handle,
 .np-port-flag {
@@ -132,4 +150,76 @@
 :is([data-structure='empty'], [data-structure='single'])[data-selected] > .np-wire-line,
 [data-selected] > .np-wire-core {
     stroke: var(--np-wire-selected-stroke, var(--np-accent));
+}
+
+.np-wire-arrow {
+    fill: none;
+    stroke: var(--np-wire-stroke, var(--np-ink));
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* The icon beside the pointer that shows what a new wire will do. */
+.np-wire-cursor {
+    fill: none;
+    stroke: var(--np-wire-cursor-stroke, var(--np-ink));
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+[data-mode='merge'] > .np-wire-cursor-arrow {
+    fill: var(--np-wire-cursor-add-fill, var(--np-accent));
+}
+
+[data-mode='remove'] > .np-wire-cursor-arrow {
+    fill: var(--np-wire-cursor-remove-fill, var(--np-error));
+}
+
+/* Group. Its own colour is saved in the document, as `--np-group-color`. */
+.np-group-backdrop {
+    fill: var(--np-group-backdrop-fill, var(--np-canvas));
+    fill-opacity: 0.5;
+}
+
+.np-group-fill,
+.np-group-label,
+.np-group-name {
+    fill: var(--np-group-color);
+}
+
+.np-group-border {
+    fill: none;
+    stroke: var(--np-group-color);
+    stroke-width: var(--np-group-stroke-width, 2);
+}
+
+[data-selected] > .np-group-fill {
+    fill: var(--np-group-selected-stroke, var(--np-accent));
+}
+
+[data-selected] > .np-group-border {
+    stroke: var(--np-group-selected-stroke, var(--np-accent));
+}
+
+.np-group-name {
+    font-family: var(--np-font-panel);
+    font-weight: 800;
+    dominant-baseline: middle;
+}
+
+/* Selection region */
+.np-region-fill {
+    fill: var(--np-region-fill, var(--np-canvas));
+}
+
+.np-region-border {
+    fill: none;
+    stroke: var(--np-region-stroke, var(--np-ink));
+    stroke-width: 2;
+}
+
+.np-region-border[data-mode='intersects'] {
+    stroke-dasharray: 6 6;
 }

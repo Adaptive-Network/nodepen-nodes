@@ -4,7 +4,12 @@ import { useNodesStore } from '../composables/useNodesStore'
 
 const props = defineProps<{ id: string }>()
 
-const sources = useNodesStore((state) => state.document.nodes[props.id]?.sources)
+const sources = useNodesStore((state) => {
+    const node = state.document.nodes[props.id]
+
+    // The copies in a copy-drag get their wires when they are placed.
+    return node?.status.isProvisional ? undefined : node?.sources
+})
 
 const wires = computed(() =>
     Object.entries(sources.value ?? {}).flatMap(([portId, from]) =>

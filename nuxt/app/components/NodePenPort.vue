@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { DIMENSIONS } from '@nodepen/nodes/core'
 import type { DocumentNode, PortFlag, PortTemplate } from '@nodepen/nodes/core'
 import { useNodePenUi } from '../composables/useNodePenUi'
+import { useNodePort } from '../composables/useNodePort'
 import { useNodesStore } from '../composables/useNodesStore'
 
 const props = defineProps<{
@@ -16,6 +17,7 @@ const {
     NODE_PORT_FLAG_SIZE: FLAG_SIZE,
     NODE_PORT_LABEL_FONT_SIZE: FONT_SIZE,
     NODE_PORT_LABEL_OFFSET: OFFSET,
+    NODE_PORT_MINIMUM_WIDTH: WIDTH,
     NODE_PORT_RADIUS: RADIUS,
 } = DIMENSIONS
 
@@ -50,16 +52,37 @@ const flags = computed(() => {
 
 const labelY = 1.5 + FONT_SIZE / 4
 
+/** The invisible area that reacts to the pointer: the handle, the label and some space around them. */
+const target = {
+    x: props.direction === 'input' ? -RADIUS - 18 : -WIDTH,
+    y: -RADIUS - FONT_SIZE,
+    width: WIDTH + RADIUS + 18,
+    height: (RADIUS + FONT_SIZE) * 2,
+}
+
+const listeners = useNodePort(() => ({
+    nodeInstanceId: props.node.instanceId,
+    portInstanceId: props.portId,
+    direction: props.direction,
+}))
+
 const ui = useNodePenUi('port')
 </script>
 
 <template>
-    <g v-if="anchor" :data-port-id="portId" :data-direction="direction" :transform="`translate(${anchor.dx} ${anchor.dy})`">
+    <g
+        v-if="anchor"
+        :data-port-id="portId"
+        :data-direction="direction"
+        :transform="`translate(${anchor.dx} ${anchor.dy})`"
+        v-on="listeners"
+    >
         <circle :class="ui('handle')" :r="RADIUS" />
         <text :class="ui('label')" :x="side * OFFSET" :y="labelY" :font-size="FONT_SIZE">{{ label }}</text>
         <g v-for="{ flag, icon, x } in flags" :key="flag" :data-flag="flag" :transform="`translate(${x} ${labelY - 15})`">
             <rect :class="ui('flag')" :width="FLAG_SIZE" :height="FLAG_SIZE" rx="2" />
             <path v-if="icon" :class="ui('flag-icon')" :d="icon" transform="translate(2 2) scale(0.5833)" />
         </g>
+        <rect v-bind="target" fill="none" pointer-events="all" />
     </g>
 </template>

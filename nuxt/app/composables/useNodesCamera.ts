@@ -11,12 +11,12 @@ import {
     store,
     targetIsScrollable,
 } from '@nodepen/nodes/core'
+import { fromCentre, toWorld } from '../lib/canvas'
+import type { Point } from '../lib/canvas'
 import { useNodesStore } from './useNodesStore'
 
-type Point = { x: number; y: number }
-
 /** Pans and zooms the shared camera from pointer events on `element`. */
-export function useNodesCamera(element: Readonly<Ref<HTMLElement | null>>) {
+export function useNodesCamera(element: Readonly<Ref<HTMLDivElement | null>>) {
     const { apply, setCameraPosition } = store.getState().dispatch
 
     const camera = useNodesStore((state) => state.camera)
@@ -42,14 +42,7 @@ export function useNodesCamera(element: Readonly<Ref<HTMLElement | null>>) {
         }
     })
 
-    /** Position on screen, measured from the centre of the editor. */
-    const fromCentre = ({ clientX, clientY }: { clientX: number; clientY: number }): Point => {
-        const { left, top, width, height } = element.value!.getBoundingClientRect()
-
-        return { x: clientX - left - width / 2, y: clientY - top - height / 2 }
-    }
-
-    /** Moves the camera so that `world` is drawn at `screen`. The camera's y axis points up. */
+    /** Moves the camera so that `world` is drawn at `screen`. */
     const placeAt = (world: Point, screen: Point, zoom: number): void => {
         rafBatcher.schedule(
             'camera-move',
@@ -67,12 +60,6 @@ export function useNodesCamera(element: Readonly<Ref<HTMLElement | null>>) {
             },
             (state) => state.callbacks?.onCameraMove?.(state)
         )
-    }
-
-    const toWorld = (screen: Point): Point => {
-        const { position, zoom } = store.getState().camera
-
-        return { x: position.x + screen.x / zoom, y: screen.y / zoom - position.y }
     }
 
     // One pointer pans. Two pan and zoom, around the point between them.
@@ -155,6 +142,8 @@ export function useNodesCamera(element: Readonly<Ref<HTMLElement | null>>) {
     let observer: ResizeObserver | undefined
 
     onMounted(() => {
+        store.getState().registry.canvasRoot.current = element.value
+
         const { width, height } = element.value!.getBoundingClientRect()
         const { x, y } = store.getState().camera.position
 

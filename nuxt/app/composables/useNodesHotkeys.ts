@@ -1,0 +1,22 @@
+import { handleHotkeyDown, handleHotkeyUp } from '@nodepen/nodes/core'
+import { useDocumentEvent } from '../lib/useDocumentEvent'
+
+const isTyping = ({ target }: KeyboardEvent): boolean =>
+    target instanceof HTMLElement && (target.isContentEditable || target.matches('input, textarea, select'))
+
+/** The same shortcuts as the React version, anywhere on the page except in a form field. */
+export function useNodesHotkeys() {
+    useDocumentEvent('keydown', (e) => {
+        if (isTyping(e)) {
+            return
+        }
+
+        if (e.key.toLowerCase() === 'a' && (e.ctrlKey || e.metaKey)) {
+            // Select every node, and not the text on the page.
+            e.preventDefault()
+        }
+
+        handleHotkeyDown(e)
+    })
+    useDocumentEvent('keyup', handleHotkeyUp)
+}
