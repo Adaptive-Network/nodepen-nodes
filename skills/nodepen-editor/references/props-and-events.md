@@ -1,6 +1,6 @@
 # Props, events and slots of `<NodePenEditor>`
 
-The source of truth is `nuxt/app/components/NodePenEditor.vue` in the NodePen checkout, which has a comment on each of these. Read it if something here doesn't match.
+The source of truth is `src/packages/nuxt/app/components/NodePenEditor.vue` in the NodePen checkout, which has a comment on each of these. Read it if something here doesn't match.
 
 ## Props
 

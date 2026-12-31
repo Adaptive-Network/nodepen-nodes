@@ -6,17 +6,17 @@ The look is plain CSS that both versions share, so an app can restyle the editor
 
 Base variables such as `--np-ink` and `--np-surface` set the whole look. Each part reads its own variable first and then a base one, so `--np-node-fill` changes nodes alone.
 
-[[src/theme/tokens.css]] holds the values, with a dark preset under `np-theme-dark`. [[src/theme/theme.ts#DEFAULT_THEME]] repeats the colours for code, and a test keeps the two equal.
+[[src/packages/core/theme/tokens.css]] holds the values, with a dark preset under `np-theme-dark`. [[src/packages/core/theme/theme.ts#DEFAULT_THEME]] repeats the colours for code, and a test keeps the two equal.
 
 ## Colours outside CSS
 
-Three.js cannot read CSS variables. [[src/theme/theme.ts#resolveThemeColor]] paints the current value on a canvas pixel, which turns any CSS colour format into plain hex.
+Three.js cannot read CSS variables. [[src/packages/core/theme/theme.ts#resolveThemeColor]] paints the current value on a canvas pixel, which turns any CSS colour format into plain hex.
 
 ## Parts
 
 Every part has one fixed class, `np-` plus its group and name, such as `np-node-body`. The names are public: apps style them, so renaming one breaks their CSS.
 
-[[src/theme/parts.css]] styles the canvas and panels of the Nuxt layer. [[src/theme/popups.css]] styles the [[popups]] of both versions.
+[[src/packages/core/theme/parts.css]] styles the canvas and panels of the Nuxt layer. [[src/packages/core/theme/popups.css]] styles the [[popups]] of both versions.
 
 Side panels use `np-sidebar`, because `np-panel` is the panel node.
 
@@ -24,14 +24,14 @@ Side panels use `np-sidebar`, because `np-panel` is the panel node.
 
 All theme CSS sits in `@layer nodes`, so an app's normal CSS wins without `!important`. UI SDK's own few styles come before it, so that the theme wins over those.
 
-[[postbuild.js]] does this for the packaged CSS, and [[nuxt/nuxt.config.ts]] sets the order for the layer.
+[[postbuild.js]] does this for the packaged CSS, and [[src/packages/nuxt/nuxt.config.ts]] sets the order for the layer.
 
 ## Sizes
 
 Sizes that the layout depends on, such as font sizes and port spacing, are attributes set by components. Changing them in CSS would move text away from the ports that the shared maths placed.
 
-Corners are only looks, so variables such as `--np-node-radius` set them. That is why [[nuxt/app/components/nodes/parts/NodePenNodeBody.vue]] draws a node as a rectangle: CSS can round one, but it cannot change part of a path.
+Corners are only looks, so variables such as `--np-node-radius` set them. That is why [[src/packages/nuxt/app/components/nodes/parts/NodePenNodeBody.vue]] draws a node as a rectangle: CSS can round one, but it cannot change part of a path.
 
 ## Port icons
 
-React draws port icons as components, and the Nuxt layer uses the same shapes as SVG strings in [[src/theme/portTypeGlyphs.ts#PORT_TYPE_GLYPHS]]. A test fails and prints the new markup when the two differ.
+React draws port icons as components, and the Nuxt layer uses the same shapes as SVG strings in [[src/packages/core/theme/portTypeGlyphs.ts#PORT_TYPE_GLYPHS]]. A test fails and prints the new markup when the two differ.

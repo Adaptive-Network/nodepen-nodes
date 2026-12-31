@@ -14,9 +14,17 @@ npm run preview
 
 This will open the minimal preview site at `/dev` and allow you to work with a limited set of nodes. This is _offline_ and _viewer-only_, so no solutions will run. This is useful for testing changes to node graphics and interactions, or passing your own `templates` and `document` shapes.
 
+## Layout
+
+All source code is in `src/packages`:
+
+- `core` has what both versions share: the store, document types, layout maths, theme and 3D view. It has no React or Vue in it.
+- `react` is the React version. The root builds it together with `core` into one package, `@nodepen/nodes`.
+- `nuxt` is the [Nuxt layer](src/packages/nuxt/README.md), with its own dependencies. It uses the root's build.
+
 ## Schema
 
-A NodePen document is a JSON description of nodes, each with a reference to their "template" by id. Start from `Document.ts` in `/types` to understand the shape of each.
+A NodePen document is a JSON description of nodes, each with a reference to their "template" by id. Start from [`Document.ts`](src/packages/core/types/Document.ts) to understand the shape of each.
 
 While the schema borrows some naming and conventions from Grasshopper, it is capable of describing (and, eventally, being converted to) any other graph format. Give it a try with yours. (:
 
