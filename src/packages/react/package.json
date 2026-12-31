@@ -1,6 +1,6 @@
 {
     "name": "@adaptive-network/nodepen-react",
-    "version": "1.0.0",
+    "version": "0.0.0",
     "description": "The NodePen editor for React.",
     "license": "MIT",
     "author": "@cdriesler",
@@ -29,7 +29,7 @@
         "typecheck": "tsc --noEmit"
     },
     "dependencies": {
-        "@adaptive-network/nodepen-core": "1.0.0",
+        "@adaptive-network/nodepen-core": "0.0.0",
         "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/react": "0.1.0-beta.26",
         "immer": "^10.1.1",

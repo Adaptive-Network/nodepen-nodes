@@ -132,14 +132,11 @@ Install the core too if your own code imports from it, and keep it on the same v
 
 ## Publish
 
-1. Run `npm run set-version 1.1.0`, then `npm install`, and merge that into `main`. It gives all three packages the same version. Version 1.0.0 is already set, so skip this for the first release.
-2. [Create a release](https://github.com/Adaptive-Network/nodepen-nodes/releases/new) on `main` with the tag `v1.1.0`, and publish it. A draft does nothing until you publish it.
+[Create a release](https://github.com/Adaptive-Network/nodepen-nodes/releases/new) on `main` and publish it. Its tag is the version, such as `v1.1.0`. The `publish` workflow then builds, tests and publishes all three packages with that version. A draft does nothing until you publish it.
 
-The `publish` workflow then tests, builds and publishes all three. If the tag and the version in the packages differ, it stops before it publishes anything.
-
-For a **pre-release**, use a version such as `1.1.0-beta.1` and tick "Set as a pre-release". Apps only get it when they ask for it, with `@next` or the exact version.
-
-If a run fails halfway, run its failed job again: it skips what is already published. A published version can't be changed, so a fix needs a new one.
+- **Pre-releases** have an ending, such as `v1.1.0-beta.1`. Apps only get one when they ask for it, with `@next` or the exact version.
+- **The version in the `package.json` files is always 0.0.0.** It is only a placeholder, so you never have to change it.
+- **If a run fails halfway,** run its failed job again. It skips what is already published. A published version can't be changed, so a fix needs a new one.
 
 ## Schema
 
