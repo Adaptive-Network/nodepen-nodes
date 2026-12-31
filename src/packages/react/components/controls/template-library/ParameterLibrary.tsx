@@ -43,7 +43,7 @@ export const ParameterLibrary = () => {
 
     return <div className="np-w-full np-h-full np-flex np-flex-col np-justify-start">
         <div className="np-w-full np-flex np-justify-between np-items-center">
-            <p className="np-ml-2 np-text[14px] np-text-dark np-font-panel np-font-[800]">
+            <p className="np-ml-2 np-text[14px] np-text-dark np-font-panel np-font-panel-weight">
                 Geometry
             </p>
         </div>
@@ -51,7 +51,7 @@ export const ParameterLibrary = () => {
             {geometricParams.map((template) => <TemplateLibraryDraggable key={template.guid} template={template} showTooltip />)}
         </div>
         <div className="np-w-full np-flex np-justify-start np-items-center">
-            <p className="np-ml-2 np-text[14px] np-text-dark np-font-panel np-font-[800]">
+            <p className="np-ml-2 np-text[14px] np-text-dark np-font-panel np-font-panel-weight">
                 Primitives
             </p>
         </div>
@@ -59,7 +59,7 @@ export const ParameterLibrary = () => {
             {primitiveParams.map((template) => <TemplateLibraryDraggable key={template.guid} template={template} showTooltip />)}
         </div>
         <div className="np-w-full np-flex np-justify-start np-items-center">
-            <p className="np-ml-2 np-text[14px] np-text-dark np-font-panel np-font-[800]">
+            <p className="np-ml-2 np-text[14px] np-text-dark np-font-panel np-font-panel-weight">
                 Special
             </p>
         </div>

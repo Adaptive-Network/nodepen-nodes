@@ -29,6 +29,9 @@ module.exports = {
       'panel': ['var(--np-font-panel)']
     },
     extend: {
+      fontWeight: {
+        'panel-weight': 'var(--np-font-panel-weight)'
+      },
       animation: {
         'march': 'march 1000ms infinite ease-in-out',
         'march-rotate': 'march-rotate 5000ms infinite linear'

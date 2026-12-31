@@ -3,6 +3,7 @@ import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { COLORS, DIMENSIONS, getValueListConfig } from '@adaptive-network/nodepen-core'
 import { useNodeInternalState } from '../../context/node-state'
 import { useDraggableNode, useSelectableNode } from '../../hooks'
+import { useFitText } from '@/hooks'
 import { useIsEditable } from '@/hooks/useIsEditable'
 
 const { NODE_INTERNAL_PADDING, NODE_LABEL_FONT_SIZE } = DIMENSIONS
@@ -34,6 +35,8 @@ export const ValueListInput = ({ node, onClick }: ValueListInputProps) => {
         y: y + height / 2
     }
 
+    const labelRef = useFitText(currentLabel, width - caretWidth - NODE_INTERNAL_PADDING * 4)
+
     const draggableRef = useDraggableNode(node.instanceId)
     const selectableRef = useSelectableNode(node.instanceId)
 
@@ -57,7 +60,8 @@ export const ValueListInput = ({ node, onClick }: ValueListInputProps) => {
                         d={`M ${x + NODE_INTERNAL_PADDING} ${y + height / 2} L ${caretCenter.x - caretWidth} ${y + height / 2}`}
                     />
                     <text
-                        className="np-font-panel np-font-[800] np-select-none np-pointer-events-none"
+                        ref={labelRef}
+                        className="np-font-panel np-font-panel-weight np-select-none np-pointer-events-none"
                         fill={COLORS.DARK}
                         fontSize={NODE_LABEL_FONT_SIZE}
                         dominantBaseline="middle"

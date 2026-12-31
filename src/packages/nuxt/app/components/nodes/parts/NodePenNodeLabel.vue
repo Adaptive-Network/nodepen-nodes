@@ -4,6 +4,7 @@ import { applyFallbackIcon, DIMENSIONS, getIconAsImage } from '@adaptive-network
 import type { DocumentNode, NodeTemplate } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../../composables/useNodePenUi'
 import { useNodesStore } from '../../../composables/useNodesStore'
+import { vFitText } from '../../../lib/fitText'
 
 const props = defineProps<{ node: DocumentNode; template: NodeTemplate }>()
 
@@ -43,6 +44,7 @@ const ui = useNodePenUi('node')
         />
         <text
             v-else
+            v-fit-text="node.dimensions.height - PADDING * 4"
             :class="ui('name')"
             :font-size="FONT_SIZE"
             :transform="`translate(${x + FONT_SIZE / 2 - 2.5} ${middle}) rotate(-90)`"

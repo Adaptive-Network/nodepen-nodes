@@ -2,6 +2,7 @@ import React from 'react'
 import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useStore } from '$'
 import { COLORS, DIMENSIONS, getClusterByNodeInstanceId } from '@adaptive-network/nodepen-core'
+import { useFitText } from '@/hooks'
 import { useNodeInternalState } from '../../context/node-state'
 import { AnnotationsUnderlayPortal, NodeLabelsUnderlayPortal } from '@/components/annotations'
 
@@ -9,6 +10,7 @@ const { NODE_VALUE_FONT_SIZE } = DIMENSIONS
 
 const CLUSTER_LABEL_EXTRA_HEIGHT = 32
 const CLUSTER_LABEL_PADDING_X = 8
+const CLUSTER_VERSION_WIDTH = 36
 
 const getVersionLabel = (cluster: NodePen.DocumentCluster | null | undefined): string => {
     if (!cluster?.ref) {
@@ -40,6 +42,9 @@ export const ClusterLabel = ({ node }: ClusterLabelProps) => {
     const name = cluster?.ref ? cluster.meta?.documentName ?? '' : 'Empty Cluster'
     const versionLabel = getVersionLabel(cluster)
 
+    const nameRef = useFitText(name, nodeWidth - CLUSTER_LABEL_PADDING_X * 2 - (versionLabel ? CLUSTER_VERSION_WIDTH + CLUSTER_LABEL_PADDING_X : 0))
+    const versionRef = useFitText(versionLabel, CLUSTER_VERSION_WIDTH)
+
     const isLive = !!cluster?.ref && cluster.ref.versionId === null
 
     const centerY = position.y + nodeHeight + CLUSTER_LABEL_EXTRA_HEIGHT / 2
@@ -60,6 +65,7 @@ export const ClusterLabel = ({ node }: ClusterLabelProps) => {
             </AnnotationsUnderlayPortal>
             <NodeLabelsUnderlayPortal>
                 <text
+                    ref={nameRef}
                     className="np-font-sans np-select-none np-pointer-events-none"
                     x={isLive ? position.x + nodeWidth / 2 : position.x + CLUSTER_LABEL_PADDING_X}
                     y={centerY + 1}
@@ -72,6 +78,7 @@ export const ClusterLabel = ({ node }: ClusterLabelProps) => {
                 </text>
                 {versionLabel ? (
                     <text
+                        ref={versionRef}
                         className="np-font-sans np-select-none np-pointer-events-none"
                         x={position.x + nodeWidth - CLUSTER_LABEL_PADDING_X}
                         y={centerY}

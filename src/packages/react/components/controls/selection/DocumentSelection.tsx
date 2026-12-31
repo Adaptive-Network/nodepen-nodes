@@ -159,12 +159,12 @@ export const DocumentSelection = () => {
 
     return (
         <div className="np-w-full np-h-full np-flex np-flex-col np-items-center np-pt-1 np-pb-2 np-pl-2 np-pr-2">
-            <p className="np-w-full np-h-6 np-mb-1 np-pl-1.5 np-flex np-items-center np-text-xs np-text-dark np-font-panel np-font-[800] np-select-none">
+            <p className="np-w-full np-h-6 np-mb-1 np-pl-1.5 np-flex np-items-center np-text-xs np-text-dark np-font-panel np-font-panel-weight np-select-none">
                 {groupIds.length} {groupIds.length === 1 ? 'group' : 'groups'} selected
             </p>
             {groupId ? (<>
                 <input
-                    className={`${isEditable ? 'hover:np-bg-grey' : ''} np-w-full np-h-6 np-mb-1 np-pl-1.5 np-pt-0.5 np-rounded-sm np-text-sm np-text-dark np-font-panel np-font-[800] focus:np-outline-none`}
+                    className={`${isEditable ? 'hover:np-bg-grey' : ''} np-w-full np-h-6 np-mb-1 np-pl-1.5 np-pt-0.5 np-rounded-sm np-text-sm np-text-dark np-font-panel np-font-panel-weight focus:np-outline-none`}
                     value={internalLabel}
                     placeholder="Name"
                     disabled={!isEditable}
@@ -175,7 +175,7 @@ export const DocumentSelection = () => {
                     onBlur={(e) => handleLabelBlur(groupId, e)}
                 />
                 <textarea
-                    className={`${isEditable ? 'hover:np-bg-grey' : ''} np-w-full np-grow np-pl-1.5 np-pt-1 np-rounded-sm np-text-xs np-text-dark np-font-panel np-font-[800] focus:np-outline-none`}
+                    className={`${isEditable ? 'hover:np-bg-grey' : ''} np-w-full np-grow np-pl-1.5 np-pt-1 np-rounded-sm np-text-xs np-text-dark np-font-panel np-font-panel-weight focus:np-outline-none`}
                     style={{ resize: 'none' }}
                     value={internalDescription}
                     placeholder={isEditable ? 'Description' : 'No description'}

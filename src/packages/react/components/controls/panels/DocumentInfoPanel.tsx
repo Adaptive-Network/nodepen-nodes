@@ -60,7 +60,7 @@ export const DocumentInfoPanel = () => {
     return (
         <div className="np-w-full np-h-full np-hidden md:np-flex np-flex-col np-items-center np-pt-1 np-pb-2 np-pl-2 np-pr-2">
             <textarea
-                className={`${isEditable ? 'hover:np-bg-grey' : ''} np-w-full np-grow np-pl-1.5 np-pt-1 np-rounded-sm np-text-xs np-text-dark np-font-panel np-font-[800] focus:np-outline-none`}
+                className={`${isEditable ? 'hover:np-bg-grey' : ''} np-w-full np-grow np-pl-1.5 np-pt-1 np-rounded-sm np-text-xs np-text-dark np-font-panel np-font-panel-weight focus:np-outline-none`}
                 style={{ resize: 'none' }}
                 value={internalDescription}
                 placeholder={isEditable ? 'Script description' : 'No description'}

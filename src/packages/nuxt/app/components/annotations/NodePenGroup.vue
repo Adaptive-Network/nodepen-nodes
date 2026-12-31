@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, useTemplateRef } from 'vue'
 import { DIMENSIONS, getNodeExtents, store } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodesStore } from '../../composables/useNodesStore'
 import { useRemoteDrags } from '../../composables/useRemoteDrags'
 import { useSelectionDrag } from '../../composables/useSelectionDrag'
+import { useTextLength } from '../../composables/useTextLength'
 
 const props = defineProps<{ id: string }>()
 
@@ -70,15 +71,7 @@ const listeners = useSelectionDrag((mode) => {
 })
 
 const label = computed(() => group.value?.label?.trim())
-const labelElement = useTemplateRef<SVGTextElement>('text')
-const labelWidth = shallowRef(0)
-
-const measure = (): void => {
-    labelWidth.value = labelElement.value?.getComputedTextLength() ?? 0
-}
-
-onMounted(measure)
-watch(label, measure, { flush: 'post' })
+const labelWidth = useTextLength(useTemplateRef<SVGTextElement>('text'), () => label.value)
 
 const ui = useNodePenUi('group')
 </script>

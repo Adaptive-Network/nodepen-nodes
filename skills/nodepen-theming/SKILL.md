@@ -33,13 +33,21 @@ Load a stylesheet with the `css` option in `nuxt.config.ts`. Start with the base
 }
 ```
 
-The others are `--np-surface-muted-2`, `--np-surface-muted-3`, `--np-info`, `--np-error`, `--np-error-strong`, `--np-warn`, `--np-warn-strong`, `--np-shadow-color`, `--np-presence-strength`, `--np-font-panel` and `--np-font-mono`. Keep `--np-font-mono` monospace, because port widths are worked out for that.
+The others are `--np-surface-muted-2`, `--np-surface-muted-3`, `--np-info`, `--np-error`, `--np-error-strong`, `--np-warn`, `--np-warn-strong`, `--np-shadow-color`, `--np-presence-strength` and the fonts below.
 
 Then change single parts with their own variables, which win over the base ones. They are named after the part, such as `--np-node-fill`, `--np-node-radius`, `--np-wire-stroke`, `--np-grid-stroke`, `--np-menu-fill` and `--np-sidebar-width`. **Don't guess a name: a wrong one does nothing, and nothing warns you.** List them all from the checkout:
 
 ```sh
 grep -oh 'var(--np-[a-z0-9-]*' ../nodepen-nodes/src/packages/core/theme/*.css | sort -u
 ```
+
+**Fonts.** Any font works in each of these, also one that is not monospace in `--np-font-mono`:
+
+- `--np-font-sans`: menus, dialogs and small values.
+- `--np-font-panel`: node names, panels and side panels. `--np-font-panel-weight` is its weight, 800 by default. Set it to a weight that the font has.
+- `--np-font-mono`: port names and data.
+
+The variable only names the font. Load it too, with `@font-face`, a package such as `@fontsource-variable/inter`, or Nuxt Fonts. Nuxt Fonts skips `--np-*` variables by default: set `fonts: { processCSSVariables: true }`. Nodes keep their size in every font, and text in a wide font gets smaller where it needs to.
 
 **One type of node.** Every node has its type in an attribute:
 

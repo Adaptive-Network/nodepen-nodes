@@ -65,7 +65,7 @@ export const ExpressionConfigForm = ({ node, config, onClose }: ExpressionConfig
         <div className="np-w-80 np-p-0.5">
             <form onSubmit={handleSubmit(onSubmit)}>
                 <input
-                    className="np-h-10 np-w-full np-p-2 np-text-sm np-font-panel np-font-[800] np-text-dark np-rounded-md np-border-2 np-border-dark no-focus"
+                    className="np-h-10 np-w-full np-p-2 np-text-sm np-font-panel np-font-panel-weight np-text-dark np-rounded-md np-border-2 np-border-dark no-focus"
                     autoComplete="off"
                     spellCheck={false}
                     readOnly={!isEditable}

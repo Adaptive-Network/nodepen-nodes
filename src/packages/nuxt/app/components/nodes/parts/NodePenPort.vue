@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { DIMENSIONS } from '@adaptive-network/nodepen-core'
+import { DIMENSIONS, getLabelTextRoom } from '@adaptive-network/nodepen-core'
 import type { DocumentNode, PortTemplate } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../../composables/useNodePenUi'
 import { useNodePort } from '../../../composables/useNodePort'
 import { useNodesStore } from '../../../composables/useNodesStore'
+import { vFitText } from '../../../lib/fitText'
 import { FLAG_ICONS } from '../../../lib/icons'
 
 const props = defineProps<{
@@ -87,7 +88,7 @@ const ui = useNodePenUi('port')
             :x="direction === 'input' ? OFFSET : -OFFSET - ICON_SIZE"
             :y="-ICON_SIZE / 2"
         />
-        <text :class="ui('label')" :x="labelX" :y="labelY" :font-size="FONT_SIZE">{{ label }}</text>
+        <text v-fit-text="getLabelTextRoom(label)" :class="ui('label')" :x="labelX" :y="labelY" :font-size="FONT_SIZE">{{ label }}</text>
         <g v-for="{ flag, icon, x } in flags" :key="flag" :data-flag="flag" :transform="`translate(${x} ${labelY - 15})`">
             <rect :class="ui('flag')" :width="FLAG_SIZE" :height="FLAG_SIZE" rx="2" />
             <path v-if="icon" :class="ui('flag-icon')" :d="icon" transform="translate(2 2) scale(0.5833)" />

@@ -1,9 +1,9 @@
 import { getPresenceDrag, COLORS, DIMENSIONS, getNodeExtents, isCtrl, targetIsScrolling, saveDocument } from '@adaptive-network/nodepen-core'
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
+import React, { useCallback, useEffect, useRef, useState } from "react"
 import { rafBatcher, useDispatch, useStore, useStoreRef } from "$"
 import type { NodesAppStore } from "$"
 import { shallow } from "zustand/shallow"
-import { useImperativeEvent, usePageSpaceToOverlaySpace, usePageSpaceToWorldSpace } from "@/hooks"
+import { useImperativeEvent, usePageSpaceToOverlaySpace, usePageSpaceToWorldSpace, useTextLength } from "@/hooks"
 import { useIsEditable } from "@/hooks/useIsEditable"
 import { useRightClick } from "@/hooks/useRightClick"
 import { lerpPoint2d, useInterpolatedState } from "@/hooks/useInterpolatedState"
@@ -353,12 +353,7 @@ const Group = ({ id }: GroupProps) => {
 
     const color = isSelected ? COLORS.GREEN : groupColor
 
-    const labelTextRef = useRef<SVGTextElement>(null)
-    const [labelTextWidth, setLabelTextWidth] = useState(0)
-
-    useLayoutEffect(() => {
-        setLabelTextWidth(labelTextRef.current?.getComputedTextLength() ?? 0)
-    }, [groupLabel])
+    const [labelTextRef, labelTextWidth] = useTextLength(groupLabel)
 
     // Rects based on in-session sync values
     const baseNodeValues = useStore((state) => {
@@ -529,7 +524,7 @@ const Group = ({ id }: GroupProps) => {
                                 />
                                 <text
                                     ref={labelTextRef}
-                                    className="np-font-panel np-font-[800] np-select-none np-pointer-events-none"
+                                    className="np-font-panel np-font-panel-weight np-select-none np-pointer-events-none"
                                     x={groupRect.x + GROUP_LABEL_PADDING_X}
                                     y={groupRect.y - GROUP_LABEL_GAP - GROUP_LABEL_HEIGHT / 2}
                                     dominantBaseline="middle"

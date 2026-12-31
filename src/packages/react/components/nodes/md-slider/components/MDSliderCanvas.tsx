@@ -2,7 +2,7 @@ import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { COLORS, DIMENSIONS, getDomainParameter, getDomainValue, remap, clamp } from '@adaptive-network/nodepen-core'
 import { useNodeInternalState } from '../../context/node-state'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { usePageSpaceToWorldSpace } from '@/hooks'
+import { usePageSpaceToWorldSpace, useTextLength } from '@/hooks'
 
 const { NODE_INTERNAL_PADDING, NODE_PORT_RADIUS, NODE_VALUE_FONT_SIZE } = DIMENSIONS
 
@@ -44,15 +44,12 @@ export const MDSliderCanvas = ({ node, value, domains, onChange, onCommit }: MDS
     const cr = NODE_PORT_RADIUS
     const r = cr + 2 + 2
 
-    const labelRef = useRef<SVGTextElement>(null)
     const [label, setLabel] = useState('')
     useEffect(() => {
         setLabel(`${value.x.toFixed(3)}, ${value.y.toFixed(3)}`)
     }, [value])
-    const [labelWidth, setLabelWidth] = useState(0)
-    useEffect(() => {
-        setLabelWidth((labelRef.current?.getComputedTextLength() ?? (w - 4)) + 4)
-    }, [label])
+    const [labelRef, labelLength] = useTextLength(label)
+    const labelWidth = labelLength + 4
 
     const labelX = x + w / 2
     const labelY = ty > 0.5

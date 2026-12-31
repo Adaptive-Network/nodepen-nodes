@@ -3,6 +3,7 @@ import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useStore } from '$'
 import { COLORS, DIMENSIONS } from '@adaptive-network/nodepen-core'
 import { useNodeInternalState } from '../../context/node-state'
+import { useFitText } from '@/hooks'
 import { useIsEditable } from '@/hooks/useIsEditable'
 import { ExpressionDialog } from './ExpressionDialog'
 
@@ -36,8 +37,10 @@ export const ExpressionContent = ({ node }: ExpressionContentProps) => {
     const x = position.x + dx - width / 2
     const y = position.y + nodeHeight / 2 - height / 2
 
-    const maxCharacters = Math.floor((width - NODE_INTERNAL_PADDING * 4) / CHARACTER_WIDTH)
+    const textRoom = width - NODE_INTERNAL_PADDING * 4
+    const maxCharacters = Math.floor(textRoom / CHARACTER_WIDTH)
     const displayText = expression.length > maxCharacters ? `${expression.slice(0, maxCharacters - 1)}…` : expression
+    const textRef = useFitText(displayText, textRoom)
 
     const handlePointerDown = useCallback((e: React.PointerEvent<SVGRectElement>) => {
         e.stopPropagation()
@@ -76,11 +79,12 @@ export const ExpressionContent = ({ node }: ExpressionContentProps) => {
                 onPointerDown={handlePointerDown}
             />
             <text
+                ref={textRef}
                 x={x + width / 2}
                 y={y + height / 2 + 1}
                 textAnchor="middle"
                 dominantBaseline="central"
-                className="np-font-panel np-font-[800] np-select-none np-pointer-events-none"
+                className="np-font-panel np-font-panel-weight np-select-none np-pointer-events-none"
                 fill={COLORS.DARK}
                 fontSize={EXPRESSION_FONT_SIZE}
             >

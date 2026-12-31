@@ -33,7 +33,7 @@ const ui = useNodePenUi('control')
     <NodePenNodeText
         :x="PADDING * 2"
         :y="node.dimensions.height / 2"
-        :width="node.dimensions.width - SIZE - PADDING * 4"
+        :width="node.dimensions.width - SIZE - PADDING * 5"
         :font-size="FONT_SIZE"
         centred
     >{{ label }}</NodePenNodeText>
