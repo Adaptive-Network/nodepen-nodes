@@ -1,8 +1,8 @@
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useCallback } from 'react'
 import { useResizableNode } from '../hooks/useResizableNode'
 import { useNodeInternalState } from '../context/node-state'
-import { COLORS } from '@core/constants'
+import { COLORS } from '@adaptive-network/nodepen-core'
 import { useSelectionColor } from '@/hooks/useSelectionColor'
 import { useIsEditable } from '@/hooks/useIsEditable'
 

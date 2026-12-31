@@ -1,7 +1,7 @@
 import { StrictMode, useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { NodesApp, NodesAppPanel, useNodesApp } from "../dist/index.mjs"
-import "../dist/styles.css";
+import { NodesApp, NodesAppPanel, useNodesApp } from "@adaptive-network/nodepen-react"
+import "@adaptive-network/nodepen-react/styles.css";
 import templates from "./templates.json";
 import { Agent } from "./agent";
 import { doc } from "./document";

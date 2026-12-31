@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, shallowRef, useId } from 'vue'
-import { DIMENSIONS, expireSolution, getLine, getSquareIntersection, store } from '@nodepen/nodes/core'
-import type { DocumentNode, GraphMapperConfig, GraphMapperGrip } from '@nodepen/nodes/core'
+import { DIMENSIONS, expireSolution, getLine, getSquareIntersection, store } from '@adaptive-network/nodepen-core'
+import type { DocumentNode, GraphMapperConfig, GraphMapperGrip } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 
 const props = defineProps<{ node: DocumentNode }>()

@@ -1,5 +1,5 @@
 import { shallowRef } from 'vue'
-import type { Document } from '@nodepen/nodes/core'
+import type { Document } from '@adaptive-network/nodepen-core'
 
 /** The smallest history that works: every edit makes a new document, so undo only has to put an old one back. */
 export function useHistory(initial: Document) {

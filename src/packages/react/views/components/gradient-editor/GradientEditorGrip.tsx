@@ -1,8 +1,7 @@
 import React, { useCallback, useEffect, useRef } from 'react'
-import type * as NodePen from '@core/types'
-import { DIMENSIONS } from '@core/constants'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { DIMENSIONS, clamp } from '@adaptive-network/nodepen-core'
 import { getGradientGripStyle } from '@/components/nodes/gradient/utils/getGradientGripStyle'
-import { clamp } from '@core/utils'
 
 const { NODE_PORT_RADIUS } = DIMENSIONS
 

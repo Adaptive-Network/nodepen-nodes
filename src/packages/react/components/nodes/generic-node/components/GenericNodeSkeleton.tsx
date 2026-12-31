@@ -1,8 +1,7 @@
 import React, { useMemo } from 'react'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useStore } from '$'
-import { getRoundedRectangleDash } from '@core/utils/geometry'
-import { COLORS } from '@core/constants'
+import { getRoundedRectangleDash, COLORS } from '@adaptive-network/nodepen-core'
 import { useReducedMotion } from '@/hooks'
 
 type GenericNodeSkeletonProps = {

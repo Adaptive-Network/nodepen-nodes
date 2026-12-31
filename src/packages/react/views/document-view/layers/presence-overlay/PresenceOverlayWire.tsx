@@ -3,8 +3,8 @@ import { Wire } from "@/components/annotations/wire/Wire"
 import { useNodeAnchorPosition } from "@/hooks"
 import { lerpPoint2d, useInterpolatedState } from "@/hooks/useInterpolatedState"
 import { useStore, useStoreRef } from "@/store"
-import type { NodePortReference } from "@core/types"
-import { getPortDirection } from "@core/utils/ports/getPortDirection"
+import type { NodePortReference } from '@adaptive-network/nodepen-core'
+import { getPortDirection } from '@adaptive-network/nodepen-core'
 import React, { useEffect, useMemo, useRef } from "react"
 
 type Props = {

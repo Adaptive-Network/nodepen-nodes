@@ -1,5 +1,4 @@
-import { STYLES } from "@core/constants"
-import { saveDocument } from "@core/store/utils/saveDocument"
+import { STYLES, saveDocument } from '@adaptive-network/nodepen-core'
 import React, { useCallback } from "react"
 import { useDispatch } from "$"
 import { MenuButton } from "../../../common"

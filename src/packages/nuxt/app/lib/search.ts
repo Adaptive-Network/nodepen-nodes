@@ -1,5 +1,5 @@
-import { diceDistance } from '@nodepen/nodes/core'
-import type { NodeTemplate, TemplateMatch } from '@nodepen/nodes/core'
+import { diceDistance } from '@adaptive-network/nodepen-core'
+import type { NodeTemplate, TemplateMatch } from '@adaptive-network/nodepen-core'
 
 /** How different a name can be from what you typed, from 0 (the same) to 1. */
 const MAX_DISTANCE = 0.7

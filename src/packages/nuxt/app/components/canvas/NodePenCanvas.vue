@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onScopeDispose, toRaw, useTemplateRef, watch } from 'vue'
-import { getLanguageDocumentPreferences, initialState, store, syncPresence } from '@nodepen/nodes/core'
+import { getLanguageDocumentPreferences, initialState, store, syncPresence } from '@adaptive-network/nodepen-core'
 import type {
     ClusterEditContext,
     ClusterViewContext,
@@ -15,7 +15,7 @@ import type {
     NodeTemplate,
     PortMutationContext,
     ScriptEditorContext,
-} from '@nodepen/nodes/core'
+} from '@adaptive-network/nodepen-core'
 import { useActivity } from '../../composables/useActivity'
 import type { NodePenActivity } from '../../composables/useActivity'
 import { useNodePenUi } from '../../composables/useNodePenUi'

@@ -1,12 +1,11 @@
 import React, { useCallback } from 'react'
-import type * as NodePen from '@core/types'
-import { COLORS, DIMENSIONS } from '@core/constants'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { COLORS, DIMENSIONS, getIconAsImage, applyFallbackIcon } from '@adaptive-network/nodepen-core'
 import { useLongHover, usePageSpaceToOverlaySpace } from '@/hooks'
 import { useDispatch, useStore } from '$'
 import { usePresenceSelectionColor } from '@/hooks/usePresenceSelectionColor'
 import { useNodeInternalState } from '../../context/node-state'
 import { useIsEditable } from '@/hooks/useIsEditable'
-import { getIconAsImage, applyFallbackIcon } from '@core/utils/templates'
 
 const { NODE_INTERNAL_PADDING, NODE_LABEL_FONT_SIZE, NODE_LABEL_WIDTH, NODE_LABEL_ICON_SIZE } = DIMENSIONS
 

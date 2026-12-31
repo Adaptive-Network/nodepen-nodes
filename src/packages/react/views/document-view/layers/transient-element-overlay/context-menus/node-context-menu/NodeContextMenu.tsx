@@ -1,14 +1,10 @@
 import React, { useCallback } from 'react'
-import type * as NodePen from '@core/types'
-import type { ContextMenu } from '@core/types/overlay'
-import type { NodeContextMenuContext } from '@core/types/overlay/ContextMenuContext'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import type { ContextMenu, NodeContextMenuContext } from '@adaptive-network/nodepen-core'
 import { MenuBody, MenuButton, MenuDivider, MenuHeader } from '../../common'
-import { getIconAsImage, applyFallbackIcon } from '@core/utils/templates'
-import { getNodeTypeForTemplate } from '@core/utils/templates/getNodeTypeForTemplate'
+import { getIconAsImage, applyFallbackIcon, getNodeTypeForTemplate, STYLES, expireSolution } from '@adaptive-network/nodepen-core'
 import { DisableButton, EditScriptButton, VisibilityButton } from './buttons'
 import { useDispatch, useStore } from '$'
-import { STYLES } from '@core/constants'
-import { expireSolution } from '@core/store/utils'
 
 type NodeContextMenuProps = {
     position: ContextMenu['position']

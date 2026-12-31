@@ -8,10 +8,8 @@ export { InterfacePanel as NodesAppPanel } from './components/layout/panel/Inter
 export { AgentBubbleContent as NodesAppBubble } from './components/layout/bubble/AgentBubbleContent'
 export { useInterfacePanelCallbacks as useNodesApp } from './components/layout/panel/InterfacePanelContext'
 
-export { createInstance } from '@core/utils/templates/createInstance'
-export { addDocumentNode } from '@core/store/utils'
-export { isLocked } from '@core/utils/templates/isLocked'
+export { addDocumentNode, createInstance, isLocked } from '@adaptive-network/nodepen-core'
 
 export type { NodesAppState, NodesAppCallbacks, PortMutationContext, ClusterEditContext, ClusterViewContext, ClusterDeleteContext, FilePickContext, FilePickResult, LockedTemplateContext, ScriptEditorContext } from './store'
 
-export * from '@core/types'
+export type * from '@adaptive-network/nodepen-core/types'

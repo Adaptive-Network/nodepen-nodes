@@ -1,6 +1,6 @@
 import { useNodeInternalState } from '@/components/nodes/context/node-state'
-import { DIMENSIONS } from '@core/constants'
-import type * as NodePen from '@core/types'
+import { DIMENSIONS } from '@adaptive-network/nodepen-core'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 
 type NodeExtents = {
     x: number

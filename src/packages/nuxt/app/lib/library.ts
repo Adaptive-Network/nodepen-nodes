@@ -1,5 +1,5 @@
-import { COMPONENTS, isTemplateVisible } from '@nodepen/nodes/core'
-import type { NodeTemplate } from '@nodepen/nodes/core'
+import { COMPONENTS, isTemplateVisible } from '@adaptive-network/nodepen-core'
+import type { NodeTemplate } from '@adaptive-network/nodepen-core'
 
 export type LibrarySection = { name: string; templates: NodeTemplate[] }
 

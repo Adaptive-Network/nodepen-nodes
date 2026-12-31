@@ -1,4 +1,4 @@
-import { COLORS } from '@core/constants'
+import { COLORS } from '@adaptive-network/nodepen-core'
 import { CircleButton } from '@/components/layout/CircleButton'
 import type React from 'react'
 

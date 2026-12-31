@@ -1,5 +1,5 @@
 import { useCallback, useRef } from 'react'
-import type { TooltipConfiguration } from '@core/types/overlay'
+import type { TooltipConfiguration } from '@adaptive-network/nodepen-core'
 import { useImperativeEvent } from '@/hooks'
 import { useDispatch } from '@/store'
 

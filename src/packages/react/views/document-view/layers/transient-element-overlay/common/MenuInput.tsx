@@ -1,4 +1,4 @@
-import { COLORS } from "@core/constants"
+import { COLORS } from '@adaptive-network/nodepen-core'
 import React, { useCallback, useRef, useState, type ChangeEvent } from "react"
 
 type MenuInputProps = {

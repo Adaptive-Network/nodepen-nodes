@@ -1,15 +1,12 @@
 import React, { useCallback, useState } from 'react'
-import type * as NodePen from '@core/types'
-import type { ContextMenu } from '@core/types/overlay'
-import type { ColorSwatchContextMenuContext } from '@core/types/overlay/ContextMenuContext'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import type { ContextMenu, ColorSwatchContextMenuContext, RGB } from '@adaptive-network/nodepen-core'
 import { MenuBody } from '../../common'
 import { PickColorButton } from './buttons'
 import { PinButton } from '../port-context-menu/buttons'
 import { useDispatch, useStore } from '$'
 import { Dialog, ColorPicker } from '@/views/components'
-import { expireSolution } from '@core/store/utils'
-import type { RGB } from '@core/utils/color'
-import { getColorSwatchConfig } from '@core/utils/nodes/getControlConfigs'
+import { expireSolution, getColorSwatchConfig } from '@adaptive-network/nodepen-core'
 
 type ColorSwatchContextMenuProps = {
     position: ContextMenu['position']

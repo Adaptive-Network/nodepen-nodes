@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { getGradientKey } from '../utils/getGradientKey'
 
 type GradientPreviewProps = {

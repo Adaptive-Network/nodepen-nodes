@@ -1,5 +1,5 @@
 import { onScopeDispose } from 'vue'
-import { store } from '@nodepen/nodes/core'
+import { store } from '@adaptive-network/nodepen-core'
 
 type DragHandlers = {
     /** Remember here what you need to work out the next state from. */

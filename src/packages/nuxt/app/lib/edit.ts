@@ -1,5 +1,5 @@
-import { expireSolution, saveDocument, store } from '@nodepen/nodes/core'
-import type { DocumentGroup, DocumentNode, NodesAppState } from '@nodepen/nodes/core'
+import { expireSolution, saveDocument, store } from '@adaptive-network/nodepen-core'
+import type { DocumentGroup, DocumentNode, NodesAppState } from '@adaptive-network/nodepen-core'
 
 /** Changes a node, then saves and asks for a new solution. */
 export const editNode = (id: string, change: (node: DocumentNode, state: NodesAppState) => void): void => {

@@ -4,7 +4,7 @@ import {
     getNodeDimensions,
     getNodeTypeForTemplate,
     tryGetTemplate,
-} from '@nodepen/nodes/core'
+} from '@adaptive-network/nodepen-core'
 import type {
     DataTree,
     Document,
@@ -12,7 +12,7 @@ import type {
     DocumentSolutionData,
     NodeTemplate,
     PortTemplate,
-} from '@nodepen/nodes/core'
+} from '@adaptive-network/nodepen-core'
 import templateData from '../../../../../dev/templates.json'
 
 const createPort = (direction: 'input' | 'output', order: number, name: string): PortTemplate => ({

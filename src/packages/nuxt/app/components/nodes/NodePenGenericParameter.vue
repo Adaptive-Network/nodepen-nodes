@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { DIMENSIONS, getGenericParameterPortTemplate } from '@nodepen/nodes/core'
-import type { DocumentNode, NodeTemplate } from '@nodepen/nodes/core'
+import { DIMENSIONS, getGenericParameterPortTemplate } from '@adaptive-network/nodepen-core'
+import type { DocumentNode, NodeTemplate } from '@adaptive-network/nodepen-core'
 import { useIsEditable } from '../../composables/useIsEditable'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 

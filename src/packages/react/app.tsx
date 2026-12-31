@@ -1,16 +1,14 @@
 import React, { useCallback, useEffect, useLayoutEffect } from 'react'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useDispatch, useStore } from '$'
 import type { NodesAppCallbacks } from '$'
-import { DEFAULT_DOCUMENT_PREFERENCES, LANGUAGE_DOCUMENT_PREFERENCES } from '@core/constants'
+import { DEFAULT_DOCUMENT_PREFERENCES, LANGUAGE_DOCUMENT_PREFERENCES, initialState, syncPresence } from '@adaptive-network/nodepen-core'
 import { ControlsContainer } from '@/components'
 import { PseudoShadowsContainer } from './views/common'
 import { StaticDialogLayer } from './views/static/dialog-layer'
 import { DocumentView, ModelView } from './views'
 import { InterfacePanelCallbacksProvider } from './components/layout/panel/InterfacePanelContext'
-import { resetThumbnailShot } from '@core/model-view/selva/thumbnailShutter'
-import { initialState } from '@core/store/state'
-import { syncPresence } from '@core/store/utils/syncPresence'
+import { resetThumbnailShot } from '@adaptive-network/nodepen-core/model'
 
 type NodesAppProps = {
     document: NodePen.Document

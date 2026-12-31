@@ -1,11 +1,11 @@
 import React, { useCallback, useRef, useState } from 'react'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useDispatch, useStore } from '$'
 import { useDebugRender, useDraggableNode, useSelectableNode } from '../hooks'
 import { PanelBody } from './components/PanelBody'
 import { PanelShadow } from './components/PanelShadow'
 import { PanelInput } from './components/PanelInput'
-import { expireSolution } from '@core/store/utils'
+import { expireSolution, isReadOnlyPanel } from '@adaptive-network/nodepen-core'
 import { PanelPorts } from './components/PanelPorts'
 import { GenericNodeWires } from '../wire'
 import { PanelResizeTargets } from './components/PanelResizeTargets'
@@ -13,7 +13,6 @@ import { PanelDataTree } from './components/PanelDataTree'
 import { NodeInternalStateProvider, useNodeInternalState, useBuildNodeInternalState } from '../context/node-state'
 import { GenericNodeSkeleton } from '../generic-node/components'
 import { useIsEditable } from '@/hooks/useIsEditable'
-import { isReadOnlyPanel } from '@core/utils/templates/getNodeTypeForTemplate'
 
 type PanelProps = {
     id: string

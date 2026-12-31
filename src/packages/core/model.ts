@@ -6,3 +6,4 @@
  * Nothing reachable from here may import React. `npm run check:core` checks this.
  */
 export { createModelViewer } from './model-view/selva/createModelViewer'
+export { resetThumbnailShot } from './model-view/selva/thumbnailShutter'

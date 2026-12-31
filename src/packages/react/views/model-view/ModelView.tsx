@@ -4,11 +4,9 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { Layer } from "../common"
 import SelvaCanvas from "./selva/SelvaCanvas"
 import { internalCallbacksRef, useCallbacks, useDispatch, useStore } from "@/store"
-import { getDomainParameter } from "@core/utils/numerics/domain"
-import { clamp } from '@core/utils/numerics'
+import { getDomainParameter, clamp, COLORS } from '@adaptive-network/nodepen-core'
 import { CircleButton } from "@/components/layout/CircleButton"
 import { SelvaLogoIcon } from "@/components/icons/SelvaLogoIcon"
-import { COLORS } from "@core/constants"
 import ModelErrorBoundary from "./ModelErrorBoundary"
 import { useFlag } from "@/hooks/useFlag"
 import { useIsEditable } from "@/hooks/useIsEditable"

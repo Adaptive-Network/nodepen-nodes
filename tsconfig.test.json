@@ -1,6 +1,27 @@
 {
-  "extends": "./tsconfig.json",
-  "compilerOptions": {
-    "verbatimModuleSyntax": false,
-  }
+    "extends": "./tsconfig.base.json",
+    "compilerOptions": {
+        "verbatimModuleSyntax": false,
+        "noEmit": false,
+        "paths": {
+            "@core": [
+                "./src/packages/core/index.ts"
+            ],
+            "@core/*": [
+                "./src/packages/core/*"
+            ],
+            "@/*": [
+                "./src/packages/react/*"
+            ],
+            "$": [
+                "./src/packages/react/store"
+            ],
+            "@adaptive-network/nodepen-core": [
+                "./src/packages/core/index.ts"
+            ],
+            "@adaptive-network/nodepen-core/*": [
+                "./src/packages/core/*"
+            ]
+        }
+    }
 }

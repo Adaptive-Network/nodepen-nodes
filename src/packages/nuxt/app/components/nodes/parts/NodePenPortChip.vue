@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { DIMENSIONS, store } from '@nodepen/nodes/core'
-import type { DocumentNode } from '@nodepen/nodes/core'
+import { DIMENSIONS, store } from '@adaptive-network/nodepen-core'
+import type { DocumentNode } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../../composables/useNodePenUi'
 import { useNodesStore } from '../../../composables/useNodesStore'
 

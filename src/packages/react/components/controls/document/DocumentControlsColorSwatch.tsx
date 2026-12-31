@@ -1,10 +1,9 @@
 import React, { useCallback, useState } from 'react'
-import type * as NodePen from '@core/types'
-import { COLORS } from '@core/constants'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { COLORS, expireSolution, rgbToHex } from '@adaptive-network/nodepen-core'
 import { useDispatch } from '@/store'
-import { expireSolution } from '@core/store/utils'
 import { Dialog, ColorPicker } from '@/views/components'
-import { rgbToHex, type RGB } from '@core/utils/color'
+import type { RGB } from '@adaptive-network/nodepen-core'
 
 type DocumentControlsColorSwatchProps = {
     nodeInstanceId: string

@@ -5,7 +5,7 @@ description: Creates, reads and changes NodePen documents in code, which are JSO
 
 # Work with NodePen documents
 
-A document is plain JSON. Import its types and helpers from `@nodepen/nodes/core`, which runs in the browser and on a server. In a Nuxt app the NodePen layer provides that import, as the `nodepen-editor` skill explains.
+A document is plain JSON. Import its types and helpers from `@adaptive-network/nodepen-core`, which runs in the browser and on a server. The `nodepen-editor` skill explains how to install it.
 
 The full types are in [references/shapes.md](references/shapes.md), with what a solution needs.
 
@@ -23,8 +23,8 @@ The full types are in [references/shapes.md](references/shapes.md), with what a 
 Don't write a node by hand. Its size and the place of each port (`dimensions` and `anchors`) follow from the template, and wires are drawn wrong if they don't match. `createInstance(template)` returns a complete node. Then you set its position, its values and its sources.
 
 ```ts
-import { COMPONENTS, createInstance, createSingleValue } from '@nodepen/nodes/core'
-import type { Document, DocumentNode, NodeTemplate } from '@nodepen/nodes/core'
+import { COMPONENTS, createInstance, createSingleValue } from '@adaptive-network/nodepen-core'
+import type { Document, DocumentNode, NodeTemplate } from '@adaptive-network/nodepen-core'
 
 const createDocument = (id: string, name: string): Document => ({
     id,
@@ -110,7 +110,7 @@ Values are data trees that hold text, even for numbers. Make them with `createSi
 The editor compares documents by identity, so make a changed copy and pass that in:
 
 ```ts
-import type { Document } from '@nodepen/nodes/core'
+import type { Document } from '@adaptive-network/nodepen-core'
 
 const moveNode = (document: Document, id: string, x: number, y: number): Document => {
     const node = document.nodes[id]

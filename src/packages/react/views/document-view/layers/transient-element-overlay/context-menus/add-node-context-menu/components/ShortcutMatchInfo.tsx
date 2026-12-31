@@ -1,5 +1,5 @@
-import { COLORS } from "@core/constants"
-import type { TemplateMatch } from "@core/utils/templates/tryMatchTextSearch"
+import { COLORS } from '@adaptive-network/nodepen-core'
+import type { TemplateMatch } from '@adaptive-network/nodepen-core'
 import { useMemo } from "react"
 
 type Props = {

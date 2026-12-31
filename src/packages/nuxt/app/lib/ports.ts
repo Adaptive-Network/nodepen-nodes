@@ -1,5 +1,5 @@
-import { getFallbackPortTemplate, getNodePortTemplate } from '@nodepen/nodes/core'
-import type { DocumentNode, NodeTemplate, PortTemplate } from '@nodepen/nodes/core'
+import { getFallbackPortTemplate, getNodePortTemplate } from '@adaptive-network/nodepen-core'
+import type { DocumentNode, NodeTemplate, PortTemplate } from '@adaptive-network/nodepen-core'
 
 export type PortDirection = 'input' | 'output'
 

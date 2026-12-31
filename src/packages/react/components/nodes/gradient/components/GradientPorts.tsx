@@ -1,6 +1,5 @@
-import type * as NodePen from '@core/types'
-import { getNodePortTemplate } from '@core/utils/ports/getNodePortTemplate'
-import { getFallbackPortTemplate } from '@core/utils/templates/getGenericParameterDefinition'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { getNodePortTemplate, getFallbackPortTemplate } from '@adaptive-network/nodepen-core'
 import GenericNodePort from '../../generic-node/components/GenericNodePort'
 import GradientOutputPort from './GradientOutputPort'
 

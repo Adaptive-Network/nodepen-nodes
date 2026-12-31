@@ -1,7 +1,7 @@
 import React from 'react'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useNodeContextAnchorPosition } from '@/hooks'
-import { COLORS, DIMENSIONS } from '@core/constants'
+import { COLORS, DIMENSIONS } from '@adaptive-network/nodepen-core'
 import { usePort } from '../../hooks'
 
 const { NODE_PORT_LABEL_FONT_SIZE, NODE_PORT_RADIUS } = DIMENSIONS

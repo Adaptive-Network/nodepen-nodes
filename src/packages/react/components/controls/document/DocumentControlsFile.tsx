@@ -1,6 +1,5 @@
-import { COLORS } from '@core/constants'
+import { COLORS, getDataTreeSummary } from '@adaptive-network/nodepen-core'
 import { usePickFile, usePortValues } from '@/hooks'
-import { getDataTreeSummary } from '@core/utils/data-trees'
 
 type DocumentControlsFileProps = {
     nodeInstanceId: string

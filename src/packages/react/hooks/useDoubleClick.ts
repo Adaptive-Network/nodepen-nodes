@@ -1,4 +1,4 @@
-import { distance } from "@core/utils/numerics"
+import { distance } from '@adaptive-network/nodepen-core'
 import React, { useCallback, useRef } from "react"
 import { useImperativeEvent } from "./useImperativeEvent"
 

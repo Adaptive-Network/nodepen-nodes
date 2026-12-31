@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { addDocumentNode, COMPONENTS, createInstance, expireSolution, getWirePath, store } from '@nodepen/nodes/core'
-import type { NodePortReference } from '@nodepen/nodes/core'
+import { addDocumentNode, COMPONENTS, createInstance, expireSolution, getWirePath, store } from '@adaptive-network/nodepen-core'
+import type { NodePortReference } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodePosition } from '../../composables/useNodePosition'
 import { useNodesStore } from '../../composables/useNodesStore'

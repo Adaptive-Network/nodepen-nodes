@@ -1,69 +1,33 @@
 {
-    "name": "@nodepen/nodes",
+    "name": "nodepen-nodes",
     "private": true,
-    "version": "1.0.0",
     "description": "same grasshopper, new digs",
     "author": "@cdriesler",
     "repository": {
         "type": "git",
-        "url": "https://github.com/nodepen/nodes.git"
+        "url": "git+https://github.com/Adaptive-Network/nodepen-nodes.git"
     },
     "packageManager": "npm@10.9.0",
     "license": "MIT",
-    "files": [
-        "dist/**/*"
+    "workspaces": [
+        "src/packages/core",
+        "src/packages/react",
+        "src/packages/nuxt"
     ],
-    "types": "dist/index.d.ts",
-    "exports": {
-        ".": {
-            "import": "./dist/index.mjs",
-            "types": "./dist/index.d.mts"
-        },
-        "./core": {
-            "import": "./dist/core.mjs",
-            "types": "./dist/core.d.mts"
-        },
-        "./model": {
-            "import": "./dist/model.mjs",
-            "types": "./dist/model.d.mts"
-        },
-        "./constants": {
-            "import": "./dist/constants.mjs",
-            "types": "./dist/constants.d.mts"
-        },
-        "./utils": {
-            "import": "./dist/utils/index.mjs",
-            "types": "./dist/utils/index.d.mts"
-        },
-        "./styles.css": "./dist/styles.css",
-        "./theme.css": "./dist/theme.css"
-    },
     "overrides": {
         "esbuild": "^0.28.2"
     },
     "scripts": {
-        "postbuild": "tailwindcss build -i tailwind.css -o dist/styles.css && node postbuild.js",
-        "build": "tsup",
+        "build": "npm run build -w src/packages/core && npm run build -w src/packages/react",
+        "build:playground": "npm run build -w src/packages/nuxt",
         "check:core": "node scripts/check-core.mjs",
-        "compile": "tsc",
-        "dev": "rm -rf dist && tsup --watch",
+        "typecheck": "npm run typecheck -w src/packages/core && npm run typecheck -w src/packages/react && npm run typecheck -w src/packages/nuxt",
+        "dev:nuxt": "npm run dev -w src/packages/nuxt",
         "preview": "vite --config dev/vite.config.ts",
+        "set-version": "node scripts/set-version.mjs",
         "lint": "eslint --ext .ts,.tsx .",
         "lint:fix": "eslint --fix --ext .ts,.tsx .",
-        "test": "jest"
-    },
-    "dependencies": {
-        "@selvajs/visualization": "^1.7.0",
-        "@ui-sdk/core": "0.1.0-beta.26",
-        "@ui-sdk/react": "0.1.0-beta.26",
-        "immer": "^10.1.1",
-        "react-hook-form": "^7.94.0",
-        "three": "^0.187.0",
-        "zustand": "4.5.7"
-    },
-    "peerDependencies": {
-        "react": "^19.2.5",
-        "react-dom": "^19.2.5"
+        "test": "jest && npm run test -w src/packages/nuxt"
     },
     "devDependencies": {
         "@types/jest": "^30.0.0",
@@ -83,6 +47,8 @@
         "eslint-plugin-prettier": "^5.5.7",
         "postcss": "^8.5.35",
         "prettier": "^3.10.3",
+        "react": "^19.2.5",
+        "react-dom": "^19.2.5",
         "tailwindcss": "^3.4.14",
         "ts-jest": "^29.4.15",
         "tsc-alias": "^1.9.12",

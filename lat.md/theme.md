@@ -24,7 +24,7 @@ Side panels use `np-sidebar`, because `np-panel` is the panel node.
 
 All theme CSS sits in `@layer nodes`, so an app's normal CSS wins without `!important`. UI SDK's own few styles come before it, so that the theme wins over those.
 
-[[postbuild.js]] does this for the packaged CSS, and [[src/packages/nuxt/nuxt.config.ts]] sets the order for the layer.
+[[src/packages/react/postbuild.mjs]] does this for the packaged CSS, and [[src/packages/nuxt/nuxt.config.ts]] sets the order for the layer.
 
 ## Sizes
 

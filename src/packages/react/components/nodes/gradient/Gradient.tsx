@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from "react"
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useStore } from "@/store"
 import { useDispatch } from "$"
 import { NodeInternalStateProvider, useBuildNodeInternalState } from "../context/node-state"

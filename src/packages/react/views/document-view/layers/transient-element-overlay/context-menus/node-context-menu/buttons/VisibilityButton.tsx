@@ -1,4 +1,4 @@
-import { STYLES } from "@core/constants"
+import { STYLES } from '@adaptive-network/nodepen-core'
 import { useDispatch, useStore } from "@/store"
 import { MenuButton } from "../../../common"
 

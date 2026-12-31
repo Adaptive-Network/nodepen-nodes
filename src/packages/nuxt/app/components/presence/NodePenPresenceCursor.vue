@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import type { DocumentPresence } from '@nodepen/nodes/core'
+import type { DocumentPresence } from '@adaptive-network/nodepen-core'
 import { useInterpolatedPoint } from '../../composables/useInterpolatedPoint'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodesStore } from '../../composables/useNodesStore'

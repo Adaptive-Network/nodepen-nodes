@@ -1,5 +1,5 @@
 import { useStore } from '$'
-import { getNodeTypeForTemplate } from '@core/utils/templates/getNodeTypeForTemplate'
+import { getNodeTypeForTemplate } from '@adaptive-network/nodepen-core'
 import { usePortTemplate } from './usePortTemplate'
 
 export const usePortLabel = (nodeInstanceId: string, portInstanceId: string): { currentLabel: string, defaultLabel: string, currentDescription: string, defaultDescription: string } => {

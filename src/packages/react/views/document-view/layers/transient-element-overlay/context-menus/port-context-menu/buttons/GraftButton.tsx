@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react'
 import { MenuButton } from '../../../common'
-import type { PortFlag } from '@core/types'
+import type { PortFlag } from '@adaptive-network/nodepen-core'
 import { GraftFlagIcon } from '@/components/icons/GraftFlagIcon'
 
 type GraftButtonProps = {

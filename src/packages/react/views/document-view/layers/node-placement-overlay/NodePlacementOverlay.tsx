@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo } from 'react'
 import { useDispatch, useStore } from '$'
 import { usePageSpaceToWorldSpace } from '@/hooks'
-import { expireSolution, resetNodePlacement } from '@core/store/utils'
+import { expireSolution, resetNodePlacement } from '@adaptive-network/nodepen-core'
 
 const NodePlacementOverlay = () => {
   const { apply } = useDispatch()

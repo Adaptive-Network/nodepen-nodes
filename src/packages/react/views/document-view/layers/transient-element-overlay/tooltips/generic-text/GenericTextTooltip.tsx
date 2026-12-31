@@ -1,6 +1,5 @@
 import React from 'react'
-import type { TooltipConfiguration } from '@core/types/overlay'
-import type { GenericTextTooltipContext } from '@core/types/overlay/TooltipContext'
+import type { TooltipConfiguration, GenericTextTooltipContext } from '@adaptive-network/nodepen-core'
 import { useTooltip } from '../hooks'
 import { TooltipBody } from '../TooltipBody'
 

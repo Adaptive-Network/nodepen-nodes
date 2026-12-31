@@ -1,5 +1,5 @@
 import React from 'react'
-import type { ContextMenu } from '@core/types/overlay'
+import type { ContextMenu } from '@adaptive-network/nodepen-core'
 import { useStore } from '$'
 import { AddNodeContextMenu, DocumentContextMenu, DocumentCanvasContextMenu, NodeContextMenu, PortContextMenu } from './context-menus'
 import { CursorContainer } from './cursors'

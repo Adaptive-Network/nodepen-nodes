@@ -1,6 +1,6 @@
-@import './src/packages/core/theme/fonts.css';
-@import './src/packages/core/theme/tokens.css';
-@import './src/packages/core/theme/popups.css';
+@import '../core/theme/fonts.css';
+@import '../core/theme/tokens.css';
+@import '../core/theme/popups.css';
 
 @tailwind base;
 @tailwind components;

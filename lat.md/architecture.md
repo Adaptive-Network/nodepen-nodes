@@ -6,13 +6,19 @@ The state, layout maths and theme have no framework in them. React and Vue each 
 
 Source code is in [[src/packages]], with one folder each for the shared core, React and Nuxt. React and Nuxt may import from the core, but the core never imports from them, and they never import from each other.
 
-React files write `@core/…` for the core, `@/…` for their own package and `$` for the React store. Core files use only `@core/…` and relative paths.
+React and Nuxt files import the core by its package name, like any app would. React files write `@/…` for their own package and `$` for the React store. Core files use `@core/…` and relative paths for their own.
 
-The folders are not npm workspaces. The root `package.json` builds `core` and `react` into one package, `@nodepen/nodes`, whose import paths do not depend on where the source files are.
+The folders are npm workspaces, and each is a package: `@adaptive-network/nodepen-core`, `nodepen-react` and `nodepen-nuxt`. The root package is private and only holds shared tools and scripts.
+
+## Packages
+
+React and Nuxt depend on the core, so an app gets one copy of it. That matters because the store is a single object in the core: two copies would mean two stores.
+
+So all three always have the same version, and React and Nuxt ask for exactly that core. [[scripts/set-version.mjs]] sets it. The packages are private, on GitHub Packages, and only the `publish` workflow publishes them, when someone starts it.
 
 ## Shared core
 
-[[src/packages/core/index.ts]] exports everything that a version of the editor needs: the [[store]], shortcuts, geometry, templates and [[theme]] helpers. The Nuxt layer imports nothing else from the core, except the [[model-view]].
+[[src/packages/core/index.ts]] exports everything that a version of the editor needs: the [[store]], shortcuts, geometry, templates and [[theme]] helpers. The package's other entry points are `/model` for the [[model-view]], `/types` and `/theme.css`. No other file can be imported from outside.
 
 Nothing reachable from it may import React. [[scripts/check-core.mjs]] scans the folder and lists every file that does, or that imports from the React package. Run it with `npm run check:core`.
 
@@ -24,13 +30,13 @@ It is a fork of `nodepen/nodes`. Inside `core` and `react`, files keep the folde
 
 ## Nuxt package
 
-The Vue version is a [[nuxt-layer]] in [[src/packages/nuxt]], with its own dependencies and lockfile. It is not an npm workspace, so the React package installs without Nuxt.
+The Vue version is a [[nuxt-layer]] in [[src/packages/nuxt]], published as source, because Nuxt builds layers with the app. `nuxt` and `vue` are peer dependencies, so the app's own are used.
 
 ## Build
 
-The root build writes `dist`, and the Nuxt layer reads its aliases from there. After any change in `core`, run `npm run build` in the root before you check the layer.
+`npm run build` in the root builds the core and then React, each into its own `dist`. React and Nuxt use the built core, so build again after any change in `core` before you check them.
 
-[[tsup.config.ts]] builds the JavaScript, and [[postbuild.js]] writes two stylesheets: `styles.css` for React, with its Tailwind classes, and `theme.css` with only the shared [[theme]].
+[[src/packages/core/tsup.config.ts]] also writes `theme.css`, the shared [[theme]] on its own. [[src/packages/react/tsup.config.ts]] writes `styles.css`, which has the theme and React's Tailwind classes, so React apps need only that one.
 
 ## Skills
 
@@ -40,4 +46,4 @@ The [[skills]] folder has guides for coding agents that work in an app which use
 
 Each half has its own tests and type check. Run both halves when you change `core`, because the layer's tests run against the built core.
 
-In the root, run `npm test`, `npm run compile`, `npm run check:core` and `npm run build`. In `src/packages/nuxt`, run `npm test`, `npm run typecheck` and `npm run build`, which builds the playground.
+In the root, run `npm run build`, then `npm run typecheck`, `npm test` and `npm run check:core`. They cover all three packages. `npm run build:playground` builds the layer's playground.

@@ -1,9 +1,8 @@
 import { useCallback } from 'react'
-import type * as NodePen from '@core/types'
-import { COLORS } from '@core/constants'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { COLORS, getDataTreeSummary } from '@adaptive-network/nodepen-core'
 import { useDispatch } from '@/store'
 import { usePortValues } from '@/hooks'
-import { getDataTreeSummary } from '@core/utils/data-trees'
 
 type DocumentControlsGeometryProps = {
     nodeInstanceId: string

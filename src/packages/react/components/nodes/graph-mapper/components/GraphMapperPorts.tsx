@@ -1,6 +1,6 @@
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import GraphMapperPort from './GraphMapperPort'
-import { getGraphMapperPortTemplate } from '@core/utils/templates/getGenericParameterDefinition'
+import { getGraphMapperPortTemplate } from '@adaptive-network/nodepen-core'
 
 type GraphMapperPortsProps = {
     node: NodePen.DocumentNode

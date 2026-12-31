@@ -1,9 +1,9 @@
 import React, { useCallback } from 'react'
 import { MenuButton } from '../../../common'
-import { STYLES } from '@core/constants'
+import { STYLES } from '@adaptive-network/nodepen-core'
 import { SimplifyFlagIcon } from '@/components/icons/SimplifyFlagIcon'
 import { useDispatch } from '@/store'
-import type { PortFlag } from '@core/types'
+import type { PortFlag } from '@adaptive-network/nodepen-core'
 
 type SimplifyButtonProps = {
   onClick: (flag: PortFlag) => void

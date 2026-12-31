@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { effectScope } from 'vue'
-import { createInstance, initialState, store } from '@nodepen/nodes/core'
-import type { DocumentNode, NodeTemplate } from '@nodepen/nodes/core'
+import { createInstance, initialState, store } from '@adaptive-network/nodepen-core'
+import type { DocumentNode, NodeTemplate } from '@adaptive-network/nodepen-core'
 import { useNodeResize } from './useNodeResize'
 
 const { apply, loadDocument } = store.getState().dispatch

@@ -10,8 +10,8 @@ import {
     rgbToHex,
     tryGetSingleValue,
     tryGetTemplate,
-} from '@nodepen/nodes/core'
-import type { BooleanToggleConfig, DataTree, DocumentNode, NodesAppState } from '@nodepen/nodes/core'
+} from '@adaptive-network/nodepen-core'
+import type { BooleanToggleConfig, DataTree, DocumentNode, NodesAppState } from '@adaptive-network/nodepen-core'
 import { getPortText } from './portLabel'
 
 export type ControlEditor = 'slider' | 'options' | 'toggle' | 'color' | 'boolean' | 'text' | 'geometry' | 'file'

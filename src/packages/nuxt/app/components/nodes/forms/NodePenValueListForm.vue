@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { nextTick, ref, useTemplateRef } from 'vue'
-import { getValueListConfig } from '@nodepen/nodes/core'
-import type { DocumentNode, ValueListConfig } from '@nodepen/nodes/core'
+import { getValueListConfig } from '@adaptive-network/nodepen-core'
+import type { DocumentNode, ValueListConfig } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../../composables/useNodePenUi'
 import { editNode } from '../../../lib/edit'
 import { ICONS } from '../../../lib/icons'

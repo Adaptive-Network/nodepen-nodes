@@ -1,7 +1,15 @@
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useStore } from '$'
-import { getNodeTypeForTemplate } from '@core/utils/templates/getNodeTypeForTemplate'
-import { getBooleanTogglePortTemplate, getGenericParameterPortTemplate, getGraphMapperPortTemplate, getMDSliderPortTemplate, getNumberSliderPortTemplate, getPanelPortTemplate, getRelayPortTemplate } from '@core/utils/templates/getGenericParameterDefinition'
+import {
+    getNodeTypeForTemplate,
+    getBooleanTogglePortTemplate,
+    getGenericParameterPortTemplate,
+    getGraphMapperPortTemplate,
+    getMDSliderPortTemplate,
+    getNumberSliderPortTemplate,
+    getPanelPortTemplate,
+    getRelayPortTemplate,
+} from '@adaptive-network/nodepen-core'
 import { useNodePortTemplate } from './useNodePortTemplate'
 
 /**

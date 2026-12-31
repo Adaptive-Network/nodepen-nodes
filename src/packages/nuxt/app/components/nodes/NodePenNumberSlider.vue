@@ -9,8 +9,8 @@ import {
     getNumberSliderConfig,
     store,
     tryGetSingleValue,
-} from '@nodepen/nodes/core'
-import type { DataTree, DocumentNode } from '@nodepen/nodes/core'
+} from '@adaptive-network/nodepen-core'
+import type { DataTree, DocumentNode } from '@adaptive-network/nodepen-core'
 import { useIsEditable } from '../../composables/useIsEditable'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodesPopup } from '../../composables/useNodesPopup'

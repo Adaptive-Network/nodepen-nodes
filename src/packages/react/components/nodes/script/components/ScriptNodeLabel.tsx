@@ -1,10 +1,9 @@
 import React, { useCallback } from 'react'
-import type * as NodePen from '@core/types'
-import { COLORS, DIMENSIONS } from '@core/constants'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { COLORS, DIMENSIONS, getScriptNodeLanguage } from '@adaptive-network/nodepen-core'
 import { useLongHover, usePageSpaceToOverlaySpace } from '@/hooks'
 import { useDispatch } from '$'
 import { useNodeInternalState } from '../../context/node-state'
-import { getScriptNodeLanguage } from '@core/utils/templates/getScriptNodeLanguage'
 
 const { NODE_LABEL_WIDTH, SCRIPTING_COMPONENT_LABEL_FONT_SIZE } = DIMENSIONS
 

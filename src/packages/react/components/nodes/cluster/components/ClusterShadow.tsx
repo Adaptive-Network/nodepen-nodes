@@ -1,9 +1,8 @@
 import React from 'react'
-import type * as NodePen from '@core/types'
-import { COLORS, DIMENSIONS } from '@core/constants'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { COLORS, DIMENSIONS, getLeftRoundedRectanglePath } from '@adaptive-network/nodepen-core'
 import { usePresenceSelectionColor } from '@/hooks/usePresenceSelectionColor'
 import { useNodeInternalState } from '../../context/node-state'
-import { getLeftRoundedRectanglePath } from '@core/utils/geometry'
 
 const { NODE_PORT_RADIUS } = DIMENSIONS
 

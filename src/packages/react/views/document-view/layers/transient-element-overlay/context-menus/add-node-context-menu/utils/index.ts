@@ -1,4 +1,4 @@
-export { diceCoefficient } from '@core/utils/templates/diceCoefficient'
-export { diceDistance } from '@core/utils/templates/diceDistance'
+export { diceCoefficient } from '@adaptive-network/nodepen-core'
+export { diceDistance } from '@adaptive-network/nodepen-core'
 export { exactDistance } from './exactDistance'
 export { levenshteinDistance } from './levenshteinDistance'

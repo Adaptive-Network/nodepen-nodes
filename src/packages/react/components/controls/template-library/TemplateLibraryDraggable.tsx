@@ -1,11 +1,8 @@
 import React, { useCallback, useRef } from 'react'
-import type * as NodePen from '@core/types'
-import { createInstance, getIconAsImage, applyFallbackIcon } from '@core/utils/templates'
-import { isLocked } from '@core/utils/templates/isLocked'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { createInstance, getIconAsImage, applyFallbackIcon, isLocked, addDocumentNode, COLORS, KEYS } from '@adaptive-network/nodepen-core'
 import { useLongHover, usePageSpaceToOverlaySpace, usePageSpaceToWorldSpace } from '@/hooks'
 import { useCallbacks, useDispatch, useStore } from '$'
-import { addDocumentNode } from '@core/store/utils'
-import { COLORS, KEYS } from '@core/constants'
 
 type TemplateDraggableProps = {
     template: NodePen.NodeTemplate

@@ -1,13 +1,9 @@
 import { MenuInput, MenuPopover } from "../../common"
-import type { ContextMenu } from "@core/types/overlay"
-import type { PortLabelContextMenuContext } from "@core/types/overlay/ContextMenuContext"
+import type { ContextMenu, PortLabelContextMenuContext } from '@adaptive-network/nodepen-core'
 import { useDispatch, useStore } from '$'
 import { useCallback } from "react"
 import { usePortLabel } from "@/hooks/usePortLabel"
-import { saveDocument } from "@core/store/utils/saveDocument"
-import { tryGetTemplate } from "@core/utils/templates/tryGetTemplate"
-import { getNodeTypeForTemplate } from "@core/utils/templates/getNodeTypeForTemplate"
-import { getNodeDimensions } from "@core/utils/node-dimensions"
+import { saveDocument, tryGetTemplate, getNodeTypeForTemplate, getNodeDimensions } from '@adaptive-network/nodepen-core'
 
 type PortLabelContextMenuProps = {
     position: ContextMenu['position']

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { DIMENSIONS, getColorSwatchConfig } from '@nodepen/nodes/core'
-import type { DocumentNode } from '@nodepen/nodes/core'
+import { DIMENSIONS, getColorSwatchConfig } from '@adaptive-network/nodepen-core'
+import type { DocumentNode } from '@adaptive-network/nodepen-core'
 import { getCircle } from '../../lib/shapes'
 
 const props = defineProps<{ node: DocumentNode }>()

@@ -1,5 +1,5 @@
 import { AgentIcon } from "@/components/icons/AgentIcon"
-import { COLORS } from "@core/constants"
+import { COLORS } from '@adaptive-network/nodepen-core'
 import { useDispatch, useStore, useStoreRef } from "$"
 import { useImperativeEvent, usePageSpaceToWorldSpace } from "@/hooks"
 import { useIsEditable } from "@/hooks/useIsEditable"

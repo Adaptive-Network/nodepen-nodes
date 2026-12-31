@@ -1,14 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { DocumentNode } from '@core/types'
+import type { DocumentNode } from '@adaptive-network/nodepen-core'
 import { useRuntimeMessages } from '../../hooks'
-import { COLORS, DIMENSIONS } from '@core/constants'
+import { COLORS, DIMENSIONS, getNodeTypeForTemplate, tryGetTemplate } from '@adaptive-network/nodepen-core'
 import { useImperativeEvent } from '@/hooks'
 import { getNodeRuntimeMessageBubble } from '@/utils/node-geometry'
 import { WiresMaskPortal } from '@/components/annotations/wire/components'
 import { Dialog } from '@/views/components'
 import { useNodeInternalState } from '../../context/node-state'
-import { getNodeTypeForTemplate } from '@core/utils/templates/getNodeTypeForTemplate'
-import { tryGetTemplate } from '@core/utils/templates/tryGetTemplate'
 
 type GenericNodeRuntimeMessageProps = {
     node: DocumentNode

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { initialState, store } from '@nodepen/nodes/core'
-import type { DocumentNode } from '@nodepen/nodes/core'
+import { initialState, store } from '@adaptive-network/nodepen-core'
+import type { DocumentNode } from '@adaptive-network/nodepen-core'
 import { getMenuEntries } from './menuEntries'
 import type { MenuEntry } from './menuEntries'
 

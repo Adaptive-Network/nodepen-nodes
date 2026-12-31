@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
-import { DIMENSIONS, getNodeExtents, store } from '@nodepen/nodes/core'
+import { DIMENSIONS, getNodeExtents, store } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodesStore } from '../../composables/useNodesStore'
 import { useRemoteDrags } from '../../composables/useRemoteDrags'

@@ -1,15 +1,24 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { commitCameraAnchor } from '@core/store/utils'
-import type * as NodePen from '@core/types'
-import { COLORS, COMPONENTS } from '@core/constants'
+import {
+    commitCameraAnchor,
+    COLORS,
+    COMPONENTS,
+    getDataTreeSummary,
+    getDataTreeValueString,
+    tryCreateSingleValue,
+    tryGetSingleValue,
+    getNodeTypeForTemplate,
+    expireSolution,
+    saveDocument,
+    getNumberSliderConfig,
+    getColorSwatchConfig,
+    getValueListConfig,
+} from '@adaptive-network/nodepen-core'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useDispatch, useStore } from '@/store'
 import { usePortLabel } from '@/hooks/usePortLabel'
 import { usePortTemplate } from '@/hooks/usePortTemplate'
 import { usePortValues } from '@/hooks'
-import { getDataTreeSummary, getDataTreeValueString, tryCreateSingleValue, tryGetSingleValue } from '@core/utils/data-trees'
-import { getNodeTypeForTemplate } from '@core/utils/templates/getNodeTypeForTemplate'
-import { expireSolution } from '@core/store/utils'
-import { saveDocument } from '@core/store/utils/saveDocument'
 import { PortTypeIcon } from '@/components/icons'
 import { DocumentControlsNumberSlider } from './DocumentControlsNumberSlider'
 import { DocumentControlsBoolean } from './DocumentControlsBoolean'
@@ -20,8 +29,6 @@ import { DocumentControlsBooleanToggle } from './DocumentControlsBooleanToggle'
 import { DocumentControlsColorSwatch } from './DocumentControlsColorSwatch'
 import { useIsEditable } from '@/hooks/useIsEditable'
 import { useFlag } from '@/hooks/useFlag'
-import { getNumberSliderConfig } from '@core/utils/nodes/getNumberSliderConfig'
-import { getColorSwatchConfig, getValueListConfig } from '@core/utils/nodes/getControlConfigs'
 
 type DocumentControlsRowProps = {
     nodeInstanceId: string

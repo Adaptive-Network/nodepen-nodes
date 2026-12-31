@@ -1,8 +1,7 @@
 import React, { useCallback, useState } from 'react'
-import type * as NodePen from '@core/types'
-import { COLORS } from '@core/constants'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { COLORS, clamp } from '@adaptive-network/nodepen-core'
 import { getGradientGripStyle } from '@/components/nodes/gradient/utils/getGradientGripStyle'
-import { clamp } from '@core/utils'
 import { GRADIENT_EDITOR_GRIP_RADIUS } from './GradientEditorGrip'
 
 type GradientEditorRailProps = {

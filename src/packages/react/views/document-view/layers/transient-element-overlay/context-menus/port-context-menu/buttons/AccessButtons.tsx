@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react'
 import { MenuButton } from '../../../common'
-import { STYLES } from '@core/constants'
-import type { PortAccess } from '@core/types'
+import { STYLES } from '@adaptive-network/nodepen-core'
+import type { PortAccess } from '@adaptive-network/nodepen-core'
 import { useStore } from '$'
 
 const ACCESS_OPTIONS: { access: PortAccess; label: string }[] = [

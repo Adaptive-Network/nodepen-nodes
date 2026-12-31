@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, shallowRef, watch } from 'vue'
-import { hexToRgb, rgbToHex } from '@nodepen/nodes/core'
-import type { RGB } from '@nodepen/nodes/core'
+import { hexToRgb, rgbToHex } from '@adaptive-network/nodepen-core'
+import type { RGB } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../../composables/useNodePenUi'
 
 const props = defineProps<{ color: RGB }>()

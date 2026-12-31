@@ -1,5 +1,5 @@
 import { useDocumentRef, useImperativeEvent } from '@/hooks'
-import { handleHotkeyDown, handleHotkeyUp } from '@core/store/hotkeys'
+import { handleHotkeyDown, handleHotkeyUp } from '@adaptive-network/nodepen-core'
 
 export const useGlobalHotkeys = () => {
     const documentRef = useDocumentRef()

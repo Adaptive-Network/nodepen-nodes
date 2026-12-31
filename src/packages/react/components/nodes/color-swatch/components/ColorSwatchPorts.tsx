@@ -1,6 +1,6 @@
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import ColorSwatchPort from './ColorSwatchPort'
-import { getColorSwatchPortTemplate } from '@core/utils/templates/getGenericParameterDefinition'
+import { getColorSwatchPortTemplate } from '@adaptive-network/nodepen-core'
 
 type ColorSwatchPortsProps = {
     node: NodePen.DocumentNode

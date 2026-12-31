@@ -1,11 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import type * as NodePen from '@core/types'
-import { COLORS } from '@core/constants'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { COLORS, tryGetSingleValue, createSingleValue, getDomainParameter, clamp, expireSolution } from '@adaptive-network/nodepen-core'
 import { useDispatch, useStore } from '@/store'
-import { tryGetSingleValue, createSingleValue } from '@core/utils/data-trees'
-import { getDomainParameter } from '@core/utils/numerics/domain'
-import { clamp } from '@core/utils/numerics'
-import { expireSolution } from '@core/store/utils'
 
 type DocumentControlsNumberSliderProps = {
     nodeInstanceId: string

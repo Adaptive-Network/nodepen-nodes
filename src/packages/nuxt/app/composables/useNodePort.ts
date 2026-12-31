@@ -1,5 +1,5 @@
-import { getWireEditModalityFromEvent, rafBatcher, store } from '@nodepen/nodes/core'
-import type { NodePortReference } from '@nodepen/nodes/core'
+import { getWireEditModalityFromEvent, rafBatcher, store } from '@adaptive-network/nodepen-core'
+import type { NodePortReference } from '@adaptive-network/nodepen-core'
 
 type Port = NodePortReference & { direction: 'input' | 'output' }
 

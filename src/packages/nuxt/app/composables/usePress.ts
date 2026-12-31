@@ -1,5 +1,5 @@
 import { onScopeDispose } from 'vue'
-import { store } from '@nodepen/nodes/core'
+import { store } from '@adaptive-network/nodepen-core'
 
 const MAX_DISTANCE = 6
 const MAX_DELAY_MS = 500

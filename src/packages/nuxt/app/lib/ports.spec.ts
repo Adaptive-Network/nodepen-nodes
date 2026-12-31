@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { DocumentNode, NodeTemplate, PortConfiguration } from '@nodepen/nodes/core'
+import type { DocumentNode, NodeTemplate, PortConfiguration } from '@adaptive-network/nodepen-core'
 import { getPorts } from './ports'
 
 const template = { inputs: [{ name: 'Curve' }, { name: 'Number' }, { name: 'Point' }], outputs: [] } as unknown as NodeTemplate

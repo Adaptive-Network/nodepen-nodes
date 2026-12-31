@@ -1,15 +1,13 @@
 import React, { useCallback, useState } from 'react'
-import type * as NodePen from '@core/types'
-import type { ContextMenu } from '@core/types/overlay'
-import type { ValueListContextMenuContext } from '@core/types/overlay/ContextMenuContext'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import type { ContextMenu, ValueListContextMenuContext } from '@adaptive-network/nodepen-core'
 import { MenuBody, MenuHeader } from '../../common'
 import { EditOptionsButton } from './buttons'
 import { useDispatch, useStore } from '$'
-import { getIconAsImage } from '@core/utils/templates'
+import { getIconAsImage, getValueListConfig } from '@adaptive-network/nodepen-core'
 import { Dialog } from '@/views/components'
 import { ValueListOptionsForm } from '@/components/nodes/value-list/forms/ValueListOptionsForm'
 import { PinButton } from '../port-context-menu/buttons'
-import { getValueListConfig } from '@core/utils/nodes/getControlConfigs'
 
 type ValueListContextMenuProps = {
     position: ContextMenu['position']

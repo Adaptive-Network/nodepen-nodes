@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue'
-import { clamp, getGradientControlAreaExtents } from '@nodepen/nodes/core'
-import type { DocumentNode, GradientConfig, GradientGripColor, NodeTemplate } from '@nodepen/nodes/core'
+import { clamp, getGradientControlAreaExtents } from '@adaptive-network/nodepen-core'
+import type { DocumentNode, GradientConfig, GradientGripColor, NodeTemplate } from '@adaptive-network/nodepen-core'
 import { useIsEditable } from '../../composables/useIsEditable'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodesPopup } from '../../composables/useNodesPopup'

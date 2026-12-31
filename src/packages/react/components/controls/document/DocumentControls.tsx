@@ -1,4 +1,4 @@
-import { COLORS } from '@core/constants'
+import { COLORS } from '@adaptive-network/nodepen-core'
 import { useCallbacks, useDispatch, useStore } from '@/store'
 import { useCallback, useRef } from 'react'
 import { shallow } from 'zustand/shallow'

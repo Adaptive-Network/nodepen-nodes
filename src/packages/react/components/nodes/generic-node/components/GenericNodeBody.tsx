@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useDispatch, useStore } from '$'
-import { COLORS } from '@core/constants'
+import { COLORS, getLeftRoundedRectanglePath } from '@adaptive-network/nodepen-core'
 import { usePageSpaceToOverlaySpace } from '@/hooks'
 import { GenericNodeLabel } from '.'
 import { usePresenceSelectionColor } from '@/hooks/usePresenceSelectionColor'
@@ -9,7 +9,6 @@ import { useSelectionColor } from '@/hooks/useSelectionColor'
 import { useNodeInternalState } from '../../context/node-state'
 import { useIsEditable } from '@/hooks/useIsEditable'
 import { useRightClick } from '@/hooks/useRightClick'
-import { getLeftRoundedRectanglePath } from '@core/utils/geometry'
 
 type GenericNodeBodyProps = {
     node: NodePen.DocumentNode

@@ -7,17 +7,23 @@ The React version's home bar, profile button, agent panel and tests panel are no
 ## Run the playground
 
 ```sh
-npm install && npm run build   # in the repo root: the layer uses its dist folder
-cd src/packages/nuxt
+# in the repo root
 npm install
-npm run dev
+npm run build       # the layer uses the built core
+npm run dev:nuxt
 ```
 
 ## Use it in an app
 
+Set up [the registry](../../../README.md#install) first, then:
+
+```sh
+npm install @adaptive-network/nodepen-nuxt @adaptive-network/nodepen-core
+```
+
 ```ts
 // nuxt.config.ts
-export default defineNuxtConfig({ extends: ['../nodepen-nodes/src/packages/nuxt'] })
+export default defineNuxtConfig({ extends: ['@adaptive-network/nodepen-nuxt'] })
 ```
 
 ```vue

@@ -1,19 +1,25 @@
 import React, { useCallback, useState, useEffect, useMemo } from 'react'
 import { Command, CommandInput, CommandItem, CommandList } from '@ui-sdk/react/command'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useCallbacks, useDispatch, useStore } from '$'
-import type { ContextMenu } from '@core/types/overlay'
+import type { ContextMenu, TemplateMatch } from '@adaptive-network/nodepen-core'
 import { MenuPopover } from '../../common'
-import { createInstance, getIconAsImage, applyFallbackIcon, isTemplateVisible } from '@core/utils/templates'
-import { isLocked } from '@core/utils/templates/isLocked'
+import {
+    createInstance,
+    getIconAsImage,
+    applyFallbackIcon,
+    isTemplateVisible,
+    isLocked,
+    COLORS,
+    expireSolution,
+    addDocumentNode,
+    createShortcutInstance,
+    tryMatchTextSearch,
+    newGuid,
+} from '@adaptive-network/nodepen-core'
 import { useTextSearch } from './hooks'
 import { useOverlaySpaceToWorldSpace } from '@/hooks'
-import { COLORS } from '@core/constants'
-import { expireSolution, addDocumentNode } from '@core/store/utils'
-import { createShortcutInstance } from '@core/utils/templates/createShortcutInstance'
-import { tryMatchTextSearch, type TemplateMatch } from '@core/utils/templates/tryMatchTextSearch'
 import { AgentIcon } from '@/components/icons/AgentIcon'
-import { newGuid } from '@core/utils/common'
 import { current } from 'immer'
 import { useFeatureFlag } from '@/hooks/useFeatureFlag'
 

@@ -1,9 +1,9 @@
 import type { StoreApi, UseBoundStore } from 'zustand'
 import { useStoreWithEqualityFn } from 'zustand/traditional'
-import { store } from '@core/store/vanilla'
-import type { NodesAppStore } from '@core/store/vanilla'
+import { store } from '@adaptive-network/nodepen-core'
+import type { NodesAppStore } from '@adaptive-network/nodepen-core'
 
-export type { NodesAppStore } from '@core/store/vanilla'
+export type { NodesAppStore } from '@adaptive-network/nodepen-core'
 
 /** React's view of the store: a hook, plus `getState`, `setState` and `subscribe` for use outside render. */
 export const useStore = Object.assign(

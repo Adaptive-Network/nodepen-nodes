@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useStore } from '$'
-import { CAMERA, COLORS } from '@core/constants'
+import { CAMERA, COLORS } from '@adaptive-network/nodepen-core'
 import { useCameraProps } from '../../hooks'
 
 type GridDetailLevel = 'low' | 'medium' | 'high'

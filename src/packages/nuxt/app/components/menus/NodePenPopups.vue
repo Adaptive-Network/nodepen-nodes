@@ -8,8 +8,8 @@ import {
     rgbToColorValueString,
     rgbToHex,
     tryGetSingleValue,
-} from '@nodepen/nodes/core'
-import type { ColorSwatchConfig, RGB } from '@nodepen/nodes/core'
+} from '@adaptive-network/nodepen-core'
+import type { ColorSwatchConfig, RGB } from '@adaptive-network/nodepen-core'
 import { useCanvasPress } from '../../composables/useCanvasPress'
 import { useNodesPopup } from '../../composables/useNodesPopup'
 import type { NodesPopup } from '../../composables/useNodesPopup'

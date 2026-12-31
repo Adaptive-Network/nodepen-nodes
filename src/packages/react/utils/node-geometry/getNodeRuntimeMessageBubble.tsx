@@ -1,6 +1,6 @@
 import React from 'react'
-import type { DocumentNode } from '@core/types'
-import { DIMENSIONS } from '@core/constants'
+import type { DocumentNode } from '@adaptive-network/nodepen-core'
+import { DIMENSIONS } from '@adaptive-network/nodepen-core'
 import { useNodeInternalState } from '@/components/nodes/context/node-state'
 
 export const getNodeRuntimeMessageBubble = (node: DocumentNode, fillColor: string) => {

@@ -1,7 +1,7 @@
 import React from 'react'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import PanelPort from './PanelPort'
-import { getPanelPortTemplate } from '@core/utils/templates/getGenericParameterDefinition'
+import { getPanelPortTemplate } from '@adaptive-network/nodepen-core'
 
 type PanelPortsProps = {
     node: NodePen.DocumentNode

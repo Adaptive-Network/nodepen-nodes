@@ -1,10 +1,7 @@
 import React, { useMemo } from 'react'
-import type { DataTreeStructure, DocumentNode } from '@core/types'
-import { COLORS, DIMENSIONS, KEYS } from '@core/constants'
-import { getWirePath } from '@core/utils/wires/getWirePath'
+import type { DataTreeStructure, DocumentNode } from '@adaptive-network/nodepen-core'
+import { COLORS, DIMENSIONS, KEYS, getWirePath, getNodeTypeForTemplate, tryGetTemplate } from '@adaptive-network/nodepen-core'
 import { useStore } from '$'
-import { getNodeTypeForTemplate } from '@core/utils/templates/getNodeTypeForTemplate'
-import { tryGetTemplate } from '@core/utils/templates/tryGetTemplate'
 import { useNumberSliderValuePosition } from '@/utils/node-dimensions/getNumberSliderValueExtents'
 import { AnnotationsUnderlayPortal } from '../AnnotationsUnderlayContainer'
 

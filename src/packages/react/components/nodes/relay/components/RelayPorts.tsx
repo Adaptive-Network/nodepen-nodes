@@ -1,6 +1,6 @@
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import RelayPort from './RelayPort'
-import { getRelayPortTemplate } from '@core/utils/templates/getGenericParameterDefinition'
+import { getRelayPortTemplate } from '@adaptive-network/nodepen-core'
 import { useStore } from '$'
 
 type RelayPortsProps = {

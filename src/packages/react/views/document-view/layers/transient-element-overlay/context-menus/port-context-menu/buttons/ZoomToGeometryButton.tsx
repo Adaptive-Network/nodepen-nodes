@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { MenuButton } from '../../../common'
-import { STYLES } from '@core/constants'
+import { STYLES } from '@adaptive-network/nodepen-core'
 import { internalCallbacksRef } from '@/store'
 
 type ButtonProps = {

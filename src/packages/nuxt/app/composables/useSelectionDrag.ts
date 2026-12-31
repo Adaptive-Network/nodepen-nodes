@@ -1,6 +1,6 @@
 import { onScopeDispose } from 'vue'
-import { getProvisionalId, getSelectionMode, rafBatcher, saveDocument, store } from '@nodepen/nodes/core'
-import type { SelectionMode } from '@nodepen/nodes/core'
+import { getProvisionalId, getSelectionMode, rafBatcher, saveDocument, store } from '@adaptive-network/nodepen-core'
+import type { SelectionMode } from '@adaptive-network/nodepen-core'
 
 /** Listeners for a node or group: pressing selects it, and moving drags everything that is selected. */
 export function useSelectionDrag(select: (mode: SelectionMode) => void) {

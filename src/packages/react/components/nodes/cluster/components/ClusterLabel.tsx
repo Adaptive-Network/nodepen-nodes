@@ -1,9 +1,8 @@
 import React from 'react'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useStore } from '$'
-import { COLORS, DIMENSIONS } from '@core/constants'
+import { COLORS, DIMENSIONS, getClusterByNodeInstanceId } from '@adaptive-network/nodepen-core'
 import { useNodeInternalState } from '../../context/node-state'
-import { getClusterByNodeInstanceId } from '@core/utils/clusters/getClusterForNode'
 import { AnnotationsUnderlayPortal, NodeLabelsUnderlayPortal } from '@/components/annotations'
 
 const { NODE_VALUE_FONT_SIZE } = DIMENSIONS

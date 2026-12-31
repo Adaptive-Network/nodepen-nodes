@@ -1,5 +1,5 @@
-import { createInstance } from '@nodepen/nodes/core'
-import type { DataTreeStructure, Document, NodeTemplate, PortFlag } from '@nodepen/nodes/core'
+import { createInstance } from '@adaptive-network/nodepen-core'
+import type { DataTreeStructure, Document, NodeTemplate, PortFlag } from '@adaptive-network/nodepen-core'
 import templateData from '../../../../../dev/templates.json'
 
 const templates = templateData as unknown as NodeTemplate[]

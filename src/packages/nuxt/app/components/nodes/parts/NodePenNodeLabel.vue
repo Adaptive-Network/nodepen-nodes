@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { applyFallbackIcon, DIMENSIONS, getIconAsImage } from '@nodepen/nodes/core'
-import type { DocumentNode, NodeTemplate } from '@nodepen/nodes/core'
+import { applyFallbackIcon, DIMENSIONS, getIconAsImage } from '@adaptive-network/nodepen-core'
+import type { DocumentNode, NodeTemplate } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../../composables/useNodePenUi'
 import { useNodesStore } from '../../../composables/useNodesStore'
 

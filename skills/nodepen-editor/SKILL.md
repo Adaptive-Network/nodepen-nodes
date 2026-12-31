@@ -1,6 +1,6 @@
 ---
 name: nodepen-editor
-description: Adds the NodePen node editor (a web client for Grasshopper scripts) to a Nuxt app and connects it to the app's data. Use for any work with <NodePenEditor>, the @nodepen/nodes package or the NodePen Nuxt layer, such as installing it, saving documents, undo and redo, sending documents to a compute server and showing solutions, live cursors, side panels, editor events, or fixing an editor that is blank or doesn't update. Also covers the React version, NodesApp.
+description: Adds the NodePen node editor (a web client for Grasshopper scripts) to a Nuxt app and connects it to the app's data. Use for any work with <NodePenEditor>, the @adaptive-network/nodepen packages or the NodePen Nuxt layer, such as installing it, saving documents, undo and redo, sending documents to a compute server and showing solutions, live cursors, side panels, editor events, or fixing an editor that is blank or doesn't update. Also covers the React version, NodesApp.
 ---
 
 # Put the NodePen editor in an app
@@ -13,43 +13,39 @@ Two related skills: `nodepen-documents` for creating or changing documents in co
 
 ## Install
 
-The package is not on npm, and its build output is not in git. The app extends a checkout that you build first. Look for an existing checkout before you make one, and check that it has a `src/packages/nuxt` folder: some branches only have the React version.
+The packages are private, in the GitHub Packages registry of the Adaptive-Network organization. The app needs this once:
 
-```sh
-cd nodepen-nodes && npm install && npm run build
-cd nuxt && npm install
+```ini
+# .npmrc, next to the app's package.json
+@adaptive-network:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
-Repeat the root `npm run build` after every update of the checkout. Then, in the app (needs `@types/node` as a dev dependency for its type check):
+`NODE_AUTH_TOKEN` is a classic personal access token with the `read:packages` scope. Ask the user to set it, and never write the token itself into a file.
+
+```sh
+npm install @adaptive-network/nodepen-nuxt @adaptive-network/nodepen-core
+```
+
+Keep both on the same version: two cores in one app would mean two stores. If npm answers 404 or 403, the token is missing, can't read the packages, or that version isn't published. Then (the type check needs `@types/node` as a dev dependency):
 
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-    extends: ['../nodepen-nodes/src/packages/nuxt'],
+    extends: ['@adaptive-network/nodepen-nuxt'],
 })
 ```
 
-The layer brings its own CSS, components and composables, so there is nothing else to register. Import types and helpers from `@nodepen/nodes/core`. Never import `@nodepen/nodes` in a Nuxt app: that is the React version.
+The layer brings its own CSS, components and composables, so there is nothing else to register. Import types and helpers from `@adaptive-network/nodepen-core`, also in `server/`. Never import `@adaptive-network/nodepen-react` in a Nuxt app: that is the React version.
 
-If code in `server/` imports `@nodepen/nodes/core`, it runs, but the type check can't find the module. Add its types, with a path relative to `.nuxt/`:
-
-```ts
-// nuxt.config.ts
-nitro: {
-    typescript: {
-        tsConfig: {
-            compilerOptions: { paths: { '@nodepen/nodes/core': ['../../nodepen-nodes/dist/core.d.mts'] } },
-        },
-    },
-},
-```
+These skills sometimes point to files in "the checkout". That is a clone of https://github.com/Adaptive-Network/nodepen-nodes, which you only need for reading its source.
 
 ## The smallest editor
 
 ```vue
 <!-- app/components/ScriptEditor.vue -->
 <script setup lang="ts">
-import type { Document, NodeTemplate } from '@nodepen/nodes/core'
+import type { Document, NodeTemplate } from '@adaptive-network/nodepen-core'
 
 const props = defineProps<{ initial: Document; templates: NodeTemplate[] }>()
 
@@ -64,7 +60,7 @@ const document = shallowRef(props.initial)
 ```vue
 <!-- app/pages/index.vue -->
 <script setup lang="ts">
-import type { Document, NodeTemplate } from '@nodepen/nodes/core'
+import type { Document, NodeTemplate } from '@adaptive-network/nodepen-core'
 
 const { data: document } = await useFetch<Document>('/api/document', { deep: false })
 const { data: templates } = await useFetch<NodeTemplate[]>('/api/templates', { deep: false, default: () => [] })
@@ -96,7 +92,7 @@ The editor has no history. It emits `undo` and `redo` for Ctrl+Z and Ctrl+Y, and
 
 ```ts
 // app/composables/useDocumentHistory.ts
-import type { Document } from '@nodepen/nodes/core'
+import type { Document } from '@adaptive-network/nodepen-core'
 
 export function useDocumentHistory(initial: Document) {
     const document = shallowRef(initial)
@@ -139,7 +135,7 @@ Send the document to the compute server and pass the answer in as `solution`. Se
 
 ```ts
 // app/composables/useSolution.ts
-import type { Document, DocumentSolutionData } from '@nodepen/nodes/core'
+import type { Document, DocumentSolutionData } from '@adaptive-network/nodepen-core'
 
 export function useSolution(document: Readonly<Ref<Document>>) {
     const solution = shallowRef<DocumentSolutionData | null>(null)

@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react'
 import { useDispatch, useStore } from '$'
 import { Region } from './region'
-import { KEYS } from '@core/constants'
+import { KEYS } from '@adaptive-network/nodepen-core'
 import { createPortal } from 'react-dom'
 import { shallow } from 'zustand/shallow'
 import Group from './group/Group'

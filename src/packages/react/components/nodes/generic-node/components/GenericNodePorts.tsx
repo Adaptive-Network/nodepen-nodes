@@ -1,10 +1,8 @@
 import React from 'react'
-import type * as NodePen from '@core/types'
-import { getNodeTypeForTemplate } from '@core/utils/templates/getNodeTypeForTemplate'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { getNodeTypeForTemplate, getNodePortTemplate, getFallbackPortTemplate } from '@adaptive-network/nodepen-core'
 import GenericNodePort from './GenericNodePort'
 import { GenericNodePortChip } from './GenericNodePortChip'
-import { getNodePortTemplate } from '@core/utils/ports/getNodePortTemplate'
-import { getFallbackPortTemplate } from '@core/utils/templates/getGenericParameterDefinition'
 
 type GenericNodePortsProps = {
     node: NodePen.DocumentNode

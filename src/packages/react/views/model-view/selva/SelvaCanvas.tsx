@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react'
 import { useDispatch } from '@/store'
 import { useFlag } from '@/hooks/useFlag'
-import { createModelViewer } from '@core/model-view/selva/createModelViewer'
+import { createModelViewer } from '@adaptive-network/nodepen-core/model'
 
 const SelvaCanvas = () => {
     const { clearInterface } = useDispatch()

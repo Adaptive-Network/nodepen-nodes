@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { COLORS } from '@core/constants'
-import { hsvToRgb, rgbToHsv, type RGB } from '@core/utils/color'
+import { COLORS, hsvToRgb, rgbToHsv } from '@adaptive-network/nodepen-core'
+import type { RGB } from '@adaptive-network/nodepen-core'
 
 type ColorWheelProps = {
     value: RGB

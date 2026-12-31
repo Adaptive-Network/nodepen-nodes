@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import type { NodeSolutionData } from '@core/types'
+import type { NodeSolutionData } from '@adaptive-network/nodepen-core'
 import { useStore } from '$'
 
 /**

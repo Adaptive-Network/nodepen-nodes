@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { saveDocument, store } from '@nodepen/nodes/core'
+import { saveDocument, store } from '@adaptive-network/nodepen-core'
 import { useIsEditable } from '../../composables/useIsEditable'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodesStore } from '../../composables/useNodesStore'

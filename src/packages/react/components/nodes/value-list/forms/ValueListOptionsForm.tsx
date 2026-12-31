@@ -1,9 +1,7 @@
 import React, { useCallback, useState } from 'react'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useDispatch } from '@/store'
-import { expireSolution } from '@core/store/utils'
-import { COLORS } from '@core/constants'
-import { newGuid } from '@core/utils/common'
+import { expireSolution, COLORS, newGuid } from '@adaptive-network/nodepen-core'
 
 type Row = {
     key: string

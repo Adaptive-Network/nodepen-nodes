@@ -1,5 +1,5 @@
 import { onScopeDispose, shallowRef } from 'vue'
-import type { Document, DocumentPresence } from '@nodepen/nodes/core'
+import type { Document, DocumentPresence } from '@adaptive-network/nodepen-core'
 
 type Presence = Partial<DocumentPresence>
 
@@ -10,6 +10,9 @@ type Presence = Partial<DocumentPresence>
 export function usePeople(getDocument: () => Document) {
     const presence = shallowRef<Presence>({})
     let time = 0
+
+    // Nuxt runs this on the server too, where a timer would never stop.
+    if (import.meta.server) return presence
 
     const timer = setInterval(() => {
         time += 0.2

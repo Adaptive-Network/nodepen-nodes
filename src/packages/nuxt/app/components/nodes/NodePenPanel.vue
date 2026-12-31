@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, shallowRef, useTemplateRef } from 'vue'
-import { DIMENSIONS, expireSolution, getPanelConfig, isReadOnlyPanel, store } from '@nodepen/nodes/core'
-import type { DocumentNode, NodeTemplate, PanelConfig } from '@nodepen/nodes/core'
+import { DIMENSIONS, expireSolution, getPanelConfig, isReadOnlyPanel, store } from '@adaptive-network/nodepen-core'
+import type { DocumentNode, NodeTemplate, PanelConfig } from '@adaptive-network/nodepen-core'
 import { useIsEditable } from '../../composables/useIsEditable'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodesStore } from '../../composables/useNodesStore'

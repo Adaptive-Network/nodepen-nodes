@@ -1,8 +1,7 @@
 import React, { useCallback, useEffect, useRef } from 'react'
-import { COLORS } from '@core/constants'
+import { COLORS, newGuid } from '@adaptive-network/nodepen-core'
 import { useDispatch } from '@/store'
-import type * as NodePen from '@core/types'
-import { newGuid } from '@core/utils/common'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 
 type PortTypeIconProps = {
     position?: { x: number, y: number }

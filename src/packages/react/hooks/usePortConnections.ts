@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useStoreRef } from '$'
-import { getPortConnections, type PortConnection } from '@core/utils/ports/getPortConnections'
+import { getPortConnections } from '@adaptive-network/nodepen-core'
+import type { PortConnection } from '@adaptive-network/nodepen-core'
 
 export type { PortConnection }
 

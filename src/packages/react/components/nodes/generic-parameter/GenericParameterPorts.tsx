@@ -1,7 +1,7 @@
 import React from 'react'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import GenericParameterPort from './GenericParameterPort'
-import { getGenericParameterPortTemplate } from '@core/utils/templates/getGenericParameterDefinition'
+import { getGenericParameterPortTemplate } from '@adaptive-network/nodepen-core'
 import { useStore } from '$'
 
 type GenericParameterPortsProps = {

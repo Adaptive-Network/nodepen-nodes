@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { clamp, createSingleValue, expireSolution, getNumberSliderConfig, store, tryCreateSingleValue } from '@nodepen/nodes/core'
-import type { BooleanToggleConfig, DataTree } from '@nodepen/nodes/core'
+import { clamp, createSingleValue, expireSolution, getNumberSliderConfig, store, tryCreateSingleValue } from '@adaptive-network/nodepen-core'
+import type { BooleanToggleConfig, DataTree } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodesPopup } from '../../composables/useNodesPopup'
 import { useNodesStore } from '../../composables/useNodesStore'

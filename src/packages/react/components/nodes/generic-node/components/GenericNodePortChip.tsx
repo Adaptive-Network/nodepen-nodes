@@ -1,12 +1,10 @@
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useNodeInternalState } from '../../context/node-state'
 import { useDispatch, useStore } from '@/store'
 import { useNodeContextAnchorPosition } from '@/hooks'
-import { COLORS, DIMENSIONS } from '@core/constants'
+import { COLORS, DIMENSIONS, getNodeTypeForTemplate, tryGetTemplate } from '@adaptive-network/nodepen-core'
 import React, { useCallback } from 'react'
 import { useIsEditable } from '@/hooks/useIsEditable'
-import { getNodeTypeForTemplate } from '@core/utils/templates/getNodeTypeForTemplate'
-import { tryGetTemplate } from '@core/utils/templates/tryGetTemplate'
 
 const { NODE_PORT_HEIGHT, NODE_LABEL_WIDTH, EXPRESSION_CONTENT_WIDTH, NODE_PORT_CHIP_SIZE, NODE_INTERNAL_PADDING } = DIMENSIONS
 

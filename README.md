@@ -9,18 +9,44 @@ Check out the repo and run:
 ```
 npm i
 npm run build
-npm run preview
+npm run preview     # React
+npm run dev:nuxt    # Nuxt
 ```
 
-This will open the minimal preview site at `/dev` and allow you to work with a limited set of nodes. This is _offline_ and _viewer-only_, so no solutions will run. This is useful for testing changes to node graphics and interactions, or passing your own `templates` and `document` shapes.
+These open a minimal preview site for each version and allow you to work with a limited set of nodes. This is _offline_ and _viewer-only_, so no solutions will run. This is useful for testing changes to node graphics and interactions, or passing your own `templates` and `document` shapes.
 
 ## Layout
 
-All source code is in `src/packages`:
+All source code is in `src/packages`. Each folder is an npm workspace and a package of its own:
 
-- `core` has what both versions share: the store, document types, layout maths, theme and 3D view. It has no React or Vue in it.
-- `react` is the React version. The root builds it together with `core` into one package, `@nodepen/nodes`.
-- `nuxt` is the [Nuxt layer](src/packages/nuxt/README.md), with its own dependencies. It uses the root's build.
+| Folder | Package | What it is |
+| --- | --- | --- |
+| [`core`](src/packages/core/README.md) | `@adaptive-network/nodepen-core` | What both versions share: the store, document types, layout maths, theme and 3D view. It has no React or Vue in it |
+| [`react`](src/packages/react/README.md) | `@adaptive-network/nodepen-react` | The React version, built on `core` |
+| [`nuxt`](src/packages/nuxt/README.md) | `@adaptive-network/nodepen-nuxt` | The Nuxt layer, built on `core` |
+
+## Install
+
+The packages are private, in the GitHub Packages registry of the Adaptive-Network organization. Tell npm where that scope lives:
+
+```ini
+# .npmrc, next to the app's package.json
+@adaptive-network:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+`NODE_AUTH_TOKEN` is a classic personal access token with the `read:packages` scope, from someone who can read the packages. Keep the token itself out of git. Then:
+
+```sh
+npm install @adaptive-network/nodepen-nuxt @adaptive-network/nodepen-core   # or nodepen-react
+```
+
+Install the core too if your own code imports from it, and keep it on the same version as the other one. Two cores in one app would mean two stores.
+
+## Publish
+
+1. `npm run set-version 1.1.0`, then `npm install`, and merge that into `main`. It gives all three packages the same version.
+2. Start the `publish` workflow from the Actions tab.
 
 ## Schema
 

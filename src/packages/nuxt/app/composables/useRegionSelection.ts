@@ -1,4 +1,4 @@
-import { getSelectionMode, rafBatcher, store } from '@nodepen/nodes/core'
+import { getSelectionMode, rafBatcher, store } from '@adaptive-network/nodepen-core'
 import { fromCentre, toWorld } from '../lib/canvas'
 import type { Point } from '../lib/canvas'
 

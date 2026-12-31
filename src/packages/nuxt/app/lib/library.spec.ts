@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { COMPONENTS } from '@nodepen/nodes/core'
-import type { NodeTemplate } from '@nodepen/nodes/core'
+import { COMPONENTS } from '@adaptive-network/nodepen-core'
+import type { NodeTemplate } from '@adaptive-network/nodepen-core'
 import { getComponentLibrary, getParameterLibrary } from './library'
 
 const template = (name: string, category: string, subcategory: string, guid = name) =>

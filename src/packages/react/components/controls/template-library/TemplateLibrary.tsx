@@ -1,8 +1,7 @@
 import { CircleButton } from "@/components/layout/CircleButton"
-import { COLORS } from "@core/constants"
+import { COLORS, isTemplateVisible } from '@adaptive-network/nodepen-core'
 import { useStore } from "@/store"
-import type { NodeTemplate } from "@core/types"
-import { isTemplateVisible } from "@core/utils/templates"
+import type { NodeTemplate } from '@adaptive-network/nodepen-core'
 import { useEffect, useMemo, useState } from "react"
 import TemplateLibraryDraggable from "./TemplateLibraryDraggable"
 

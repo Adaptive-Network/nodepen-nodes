@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { PORT_TYPE_GLYPHS } from '@nodepen/nodes/core'
+import { PORT_TYPE_GLYPHS } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 
 /** The hexagon that shows which type of value a port takes. */

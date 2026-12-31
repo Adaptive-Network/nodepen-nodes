@@ -9,7 +9,7 @@ const core = fileURLToPath(new URL('../src/packages/core', import.meta.url))
 // '@/' and '$' are the React package's own aliases.
 const REACT_IMPORT = /(?:from|import)\s*\(?\s*['"]((?:react|react-dom|zustand)(?:\/client|\/jsx-runtime)?|\$|@\/[^'"]*|(?:\.\.\/)+react(?:\/[^'"]*)?)['"]/
 
-const files = readdirSync(core, { recursive: true }).filter((file) => /\.tsx?$/.test(file) && !/\.spec\.tsx?$/.test(file))
+const files = readdirSync(core, { recursive: true }).filter((file) => !/^(dist|node_modules)\b/.test(file) && /\.tsx?$/.test(file) && !/\.spec\.tsx?$/.test(file))
 
 const offenders = files
     .map((file) => [file, readFileSync(join(core, file), 'utf8').match(REACT_IMPORT)?.[1]])

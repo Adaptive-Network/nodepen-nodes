@@ -1,5 +1,5 @@
 import React from 'react'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { Dialog } from '@/views/components'
 import { ExpressionConfigForm } from '../forms/ExpressionConfigForm'
 

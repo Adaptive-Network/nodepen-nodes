@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { NodeTemplate } from '@nodepen/nodes/core'
+import type { NodeTemplate } from '@adaptive-network/nodepen-core'
 import { searchTemplates } from './search'
 
 const template = (name: string, nickName: string, keywords: string[] = []) => ({ name, nickName, keywords }) as unknown as NodeTemplate

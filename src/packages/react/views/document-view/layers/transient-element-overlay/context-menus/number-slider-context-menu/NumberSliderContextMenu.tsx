@@ -1,15 +1,16 @@
 import React, { useCallback, type ReactElement } from "react"
-import type { ContextMenu } from "@core/types/overlay"
-import type { NumberSliderValueContextMenuContext } from "@core/types/overlay/ContextMenuContext"
+import type { ContextMenu, NumberSliderValueContextMenuContext } from '@adaptive-network/nodepen-core'
 import { useDispatch, useStore } from '$'
-import { tryGetSingleValue } from "@core/utils/data-trees"
+import {
+    tryGetSingleValue,
+    DIMENSIONS,
+    createSingleValue,
+    clamp,
+    expireSolution,
+    getDomainParameter,
+    getNumberSliderConfig,
+} from '@adaptive-network/nodepen-core'
 import { usePageSpaceToOverlaySpace, useWorldSpaceToPageSpace } from "@/hooks"
-import { DIMENSIONS } from "@core/constants"
-import { createSingleValue } from "@core/utils/data-trees/createSingleValue"
-import { clamp } from '@core/utils/numerics'
-import { expireSolution } from "@core/store/utils"
-import { getDomainParameter } from "@core/utils/numerics/domain"
-import { getNumberSliderConfig } from '@core/utils/nodes/getNumberSliderConfig'
 
 const { INTERACTION_BUFFER } = DIMENSIONS
 

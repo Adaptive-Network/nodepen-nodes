@@ -1,6 +1,6 @@
 import React from 'react'
 import { WireEditCursor } from './wire-edit-cursor'
-import type { Cursor } from '@core/types/overlay'
+import type { Cursor } from '@adaptive-network/nodepen-core'
 
 type CursorProps = {
   cursor: Cursor | null

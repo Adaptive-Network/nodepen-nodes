@@ -1,8 +1,7 @@
-import { COLORS } from "@core/constants"
+import { COLORS, distance } from '@adaptive-network/nodepen-core'
 import { useDocumentRef, useImperativeEvent } from "@/hooks"
 import { useLerpState } from "@/hooks/useLerpState"
 import { useStore } from "@/store"
-import { distance } from "@core/utils/numerics"
 import { Dialog } from "@/views/components"
 import React, { useCallback, useRef, useState } from "react"
 
