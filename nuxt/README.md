@@ -26,6 +26,8 @@ export default defineNuxtConfig({ extends: ['../nodepen-nodes/nuxt'] })
 
 Every edit gives you a new document, so keep it in a `shallowRef`. Add `:editable="false"` to only select, pan and zoom.
 
+If a coding agent does this for you, give it the [skills](../README.md#skills-for-your-coding-agent) first.
+
 **Undo and redo.** Your app holds the history. The editor emits `undo` and `redo` for Ctrl+Z and Ctrl+Y, and you answer by changing `document`. The playground does this in [`useHistory.ts`](.playground/app/useHistory.ts).
 
 **Added ports.** The editor emits `port-added` and `port-removed` with the node, the direction and the index. A new port has no name yet, so ask your compute server for it.

@@ -31,6 +31,16 @@ lat init
 
 `lat init` sets up your coding agent. Those files stay on your machine. Run `lat check` after you change the notes or rename something they link to, and `lat search "how are edits saved"` to find a note.
 
+## Skills for your coding agent
+
+The `skills` folder teaches a coding agent to use NodePen in your app: `nodepen-editor` adds the editor and connects it to your data, `nodepen-documents` creates and changes documents in code, and `nodepen-theming` changes the look. Install them from the root of your app, with the path to your checkout of this repo:
+
+```
+npx skills add ../nodepen-nodes
+```
+
+They cover the Nuxt layer first, with a short guide for React.
+
 ## Attribution
 
 NodePen was not built alone: it's built on years of iterations and conversations at the pub and daydreaming at conferences with friends and colleagues in the industry about what Grasshopper can be. Some of its best ideas came from people who have contributed no code, and I'd like to list some here:
