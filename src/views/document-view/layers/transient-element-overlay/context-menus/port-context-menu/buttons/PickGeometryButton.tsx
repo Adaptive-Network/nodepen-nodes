@@ -11,7 +11,7 @@ type PickGeometryButtonProps = {
 export const PickGeometryButton = ({ portTemplate, onClick }: PickGeometryButtonProps) => {
     const { typeName } = portTemplate
 
-    const handleClick = useCallback((e: React.PointerEvent<HTMLButtonElement>) => {
+    const handleClick = useCallback(() => {
         onClick()
     }, [])
 

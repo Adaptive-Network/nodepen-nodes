@@ -1,27 +1,32 @@
-import React from 'react'
+import React, { useRef } from 'react'
+import { MenuItem } from '@ui-sdk/react/menu'
 
 type MenuButtonProps = {
   icon: React.ReactNode
   label: string
   isSelected?: boolean
-  action: (e: React.PointerEvent<HTMLButtonElement>) => void
+  /** Gets the item, for what opens beside it. */
+  action: (element: HTMLElement) => void
 }
 
 export const MenuButton = ({ icon, label, isSelected = false, action }: MenuButtonProps) => {
+  const itemRef = useRef<HTMLDivElement>(null)
+
   return (
-    <button
-      className={`${isSelected ? 'np-bg-grey' : 'np-bg-light'
-        } np-w-full np-h-8 np-pl-[6px] np-mb-1 last:np-mb-0 np-flex np-items-center np-rounded-sm hover:np-bg-grey`}
-      onClick={action}
+    <MenuItem
+      ref={itemRef}
+      className="np-menu-item"
+      data-checked={isSelected || undefined}
+      // The actions close the menu themselves, or leave it open beside a field.
+      closeOnSelect={false}
+      onSelect={() => {
+        if (itemRef.current) {
+          action(itemRef.current)
+        }
+      }}
     >
-      <div className="np-h-full np-w-5 np-min-w-[20px] np-flex np-flex-col np-items-center np-justify-center">
-        {icon}
-      </div>
-      <div className="np-h-full np-pl-2 np-flex np-flex-grow np-items-center np-justify-start">
-        <p className="np-font-sans np-font-medium np-text-dark np-text-sm -np-translate-y-px np-whitespace-nowrap np-overflow-hidden">
-          {label}
-        </p>
-      </div>
-    </button>
+      <span className="np-menu-icon">{icon}</span>
+      <span className="np-menu-label">{label}</span>
+    </MenuItem>
   )
 }

@@ -7,7 +7,7 @@ type EditOptionsButtonProps = {
 }
 
 export const EditOptionsButton = ({ onClick }: EditOptionsButtonProps) => {
-    const handleClick = useCallback((_e: React.PointerEvent<HTMLButtonElement>) => {
+    const handleClick = useCallback(() => {
         onClick()
     }, [onClick])
 

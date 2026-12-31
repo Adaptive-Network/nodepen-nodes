@@ -7,7 +7,7 @@ type PickColorButtonProps = {
 }
 
 export const PickColorButton = ({ onClick }: PickColorButtonProps) => {
-    const handleClick = useCallback((_e: React.PointerEvent<HTMLButtonElement>) => {
+    const handleClick = useCallback(() => {
         onClick()
     }, [onClick])
 

@@ -12,7 +12,7 @@ export const VersionsButton = ({ documentId }: Props) => {
     const { apply } = useDispatch()
     const { onClickViewVersions } = useCallbacks()
 
-    const handleClick = useCallback((e: React.PointerEvent<HTMLButtonElement>) => {
+    const handleClick = useCallback(() => {
         onClickViewVersions?.(useStore.getState())
 
         apply((state) => {

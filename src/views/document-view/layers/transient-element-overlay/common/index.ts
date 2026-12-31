@@ -1,4 +1,5 @@
 export { MenuBody } from './MenuBody'
+export { MenuPopover } from './MenuPopover'
 export { MenuButton } from './MenuButton'
 export { MenuDivider } from './MenuDivider'
 export { MenuHeader } from './MenuHeader'

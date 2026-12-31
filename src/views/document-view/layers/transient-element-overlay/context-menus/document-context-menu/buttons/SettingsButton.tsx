@@ -12,7 +12,7 @@ export const SettingsButton = ({ documentId }: Props) => {
     const { apply } = useDispatch()
     const { onClickSettings } = useCallbacks()
 
-    const handleClick = useCallback((e: React.PointerEvent<HTMLButtonElement>) => {
+    const handleClick = useCallback(() => {
         onClickSettings?.(useStore.getState())
 
         apply((state) => {

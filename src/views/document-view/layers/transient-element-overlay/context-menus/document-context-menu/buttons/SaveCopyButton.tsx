@@ -12,7 +12,7 @@ export const SaveCopyButton = ({ documentId }: Props) => {
     const { apply } = useDispatch()
     const { onClickSaveCopy } = useCallbacks()
 
-    const handleClick = useCallback((e: React.PointerEvent<HTMLButtonElement>) => {
+    const handleClick = useCallback(() => {
         onClickSaveCopy?.(useStore.getState())
 
         apply((state) => {

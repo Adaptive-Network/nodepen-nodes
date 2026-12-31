@@ -10,7 +10,7 @@ type ButtonProps = {
 }
 
 export const ZoomToGeometryButton = ({ nodeInstanceId, portInstanceId }: ButtonProps) => {
-    const handleClick = useCallback((e: React.PointerEvent<HTMLButtonElement>) => {
+    const handleClick = useCallback(() => {
         internalCallbacksRef.zoomToExtents?.(nodeInstanceId, portInstanceId)
     }, [nodeInstanceId, portInstanceId])
 

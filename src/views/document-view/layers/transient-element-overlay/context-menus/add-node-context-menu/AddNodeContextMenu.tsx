@@ -1,13 +1,14 @@
-import React, { useCallback, useState, useTransition, useRef, useEffect, useMemo } from 'react'
+import React, { useCallback, useState, useEffect, useMemo } from 'react'
+import { Command, CommandInput, CommandItem, CommandList } from '@ui-sdk/react/command'
 import type * as NodePen from '@/types'
 import { useCallbacks, useDispatch, useStore } from '$'
 import type { ContextMenu } from '../../types'
-import { clamp } from '@/utils/numerics'
+import { MenuPopover } from '../../common'
 import { createInstance, getIconAsImage, applyFallbackIcon, isTemplateVisible } from '@/utils/templates'
 import { isLocked } from '@/utils/templates/isLocked'
 import { useTextSearch } from './hooks'
 import { useOverlaySpaceToWorldSpace } from '@/hooks'
-import { COLORS, COMPONENTS, KEYS } from '@/constants'
+import { COLORS } from '@/constants'
 import { expireSolution, addDocumentNode } from '@/store/utils'
 import { createShortcutInstance } from '@/utils/templates/createShortcutInstance'
 import { tryMatchTextSearch, type TemplateMatch } from '@/utils/templates/tryMatchTextSearch'
@@ -34,6 +35,19 @@ type SearchOption =
         action: 'ask' | 'edit'
     }
 
+const INPUT_HEIGHT = 40
+
+const getOptionId = (option: SearchOption): string => {
+    switch (option.type) {
+        case 'add-node':
+            return option.template.guid
+        case 'add-shortcut':
+            return option.match.templateId
+        case 'agent-action':
+            return option.action
+    }
+}
+
 export const AddNodeContextMenu = ({ position: eventPosition }: AddNodeContextMenuProps) => {
     const templateLibrary = useStore((state) => state.templates)
     const templates = useMemo(() => Object.values(templateLibrary).filter(isTemplateVisible), [templateLibrary])
@@ -46,17 +60,7 @@ export const AddNodeContextMenu = ({ position: eventPosition }: AddNodeContextMe
 
     const overlaySpaceToWorldSpace = useOverlaySpaceToWorldSpace()
 
-    const numberSlider = useMemo(() => templates.find((template) => template.guid === COMPONENTS.GH.NUMBER_SLIDER), [templates])
-
-    const menuWidth = 300
-    const menuHeight = 40
-    const menuPosition = {
-        x: eventPosition.x - (menuWidth / 2),
-        y: eventPosition.y - (menuHeight / 2) - 2,
-    }
-
-    const searchQueryInputRef = useRef<HTMLInputElement>(null)
-    const [searchQuery, setSearchQuery] = useState<string>()
+    const [searchQuery, setSearchQuery] = useState('')
 
     const [activeSearchQuery, setActiveSearchQuery] = useState<string>()
 
@@ -65,23 +69,10 @@ export const AddNodeContextMenu = ({ position: eventPosition }: AddNodeContextMe
         return templates.filter((template) => template.keywords.some((keyword) => keyword.toLowerCase() === activeSearchQuery?.toLowerCase()))
     }, [activeSearchQuery])
 
-    const updateSearchQuery = useCallback(() => {
-        const element = searchQueryInputRef.current
-
-        if (!element) {
-            return
-        }
-
-        setSearchQuery(element.value)
-    }, [])
-
-    const updateActiveSearchQuery = useCallback(() => {
-        setActiveSearchQuery(searchQuery)
-    }, [searchQuery])
-    const debounceUpdateActiveSearchQuery = useDebounceCallback(updateActiveSearchQuery, 200)
-
     useEffect(() => {
-        debounceUpdateActiveSearchQuery()
+        const timeout = setTimeout(() => setActiveSearchQuery(searchQuery), 200)
+
+        return () => clearTimeout(timeout)
     }, [searchQuery])
 
     const language = useStore((state) => state.document.meta.language)
@@ -142,24 +133,8 @@ export const AddNodeContextMenu = ({ position: eventPosition }: AddNodeContextMe
     }, [shortcutMatch, templates, onSelectLockedTemplate])
 
     const searchResults = useMemo(() => {
-        return [...keywordMatches, ...candidates].slice(0, 4)
+        return [...new Set([...keywordMatches, ...candidates])].slice(0, 4)
     }, [candidates])
-
-    useEffect(() => {
-        const element = searchQueryInputRef.current
-
-        if (!element) {
-            return
-        }
-
-        queueMicrotask(() => {
-            element.focus()
-        })
-    }, [])
-
-    const [internalSelection, setInternalSelection] = useState<number>(0)
-    const [preferHoverSelection, setPreferHoverSelection] = useState(false)
-    const visibleSelection = preferHoverSelection ? null : internalSelection
 
     const isAgentQuery = activeSearchQuery?.trimStart().startsWith('>') ?? false
     const agentMessage = isAgentQuery ? activeSearchQuery!.trimStart().slice(1).trim() : (activeSearchQuery ?? '')
@@ -274,110 +249,38 @@ export const AddNodeContextMenu = ({ position: eventPosition }: AddNodeContextMe
         }
     }, [handleAddNode, handleAddNodeFromShortcut, agentMessage, eventPosition])
 
-    const handleKeyDown = useCallback(
-        (e: React.KeyboardEvent<HTMLDivElement>): void => {
-            e.stopPropagation()
-            e.nativeEvent.stopImmediatePropagation()
+    return (
+        <MenuPopover position={eventPosition} label="Add a node" className="np-search np-search-wide" align="center" sideOffset={-INPUT_HEIGHT / 2 - 2}>
+            {/* The options are already filtered and in order. */}
+            <Command
+                query={searchQuery}
+                onQueryChange={setSearchQuery}
+                filter={false}
+                autoHighlight
+                onAction={(id) => {
+                    const option = currentOptions.find((option) => getOptionId(option) === id)
 
-            switch (e.key) {
-                case 'ArrowUp': {
-                    e.preventDefault()
-
-                    setInternalSelection(clamp(internalSelection - 1, 0, 3))
-
-                    break
-                }
-                case 'ArrowDown': {
-                    e.preventDefault()
-
-                    setInternalSelection(clamp(internalSelection + 1, 0, 3))
-
-                    break
-                }
-                case 'Enter': {
-                    if (preferHoverSelection) {
-                        return
+                    if (option) {
+                        handleSelectOption(option)
                     }
-
-                    const selectedOption = currentOptions[internalSelection]
-
-                    if (!selectedOption) {
-                        return
-                    }
-
-                    handleSelectOption(selectedOption)
-
-                    break
-                }
-            }
-        },
-        [internalSelection, searchResults, handleAddNodeFromShortcut, currentOptions, handleSelectOption, preferHoverSelection]
+                }}
+            >
+                <CommandInput className="np-search-input" placeholder="Search or ask a question..." aria-label="Search for a component" />
+                <CommandList>
+                    {currentOptions.map((option) => (
+                        <SearchEntry key={getOptionId(option)} option={option} />
+                    ))}
+                </CommandList>
+            </Command>
+        </MenuPopover>
     )
-
-    const handlePointerEnterOptions = useCallback(() => {
-        setPreferHoverSelection(true)
-    }, [])
-
-    const handlePointerLeaveOptions = useCallback(() => {
-        // Remove any tooltips
-        apply((state) => {
-            delete state.registry.tooltips[KEYS.TOOLTIPS.ADD_NODE_MENU_OPTION_HOVER]
-        })
-
-        setPreferHoverSelection(false)
-    }, [])
-
-    return <div className='np-absolute np-p-0.5 np-rounded-[22px] np-flex np-flex-col np-items-center np-bg-light np-shadow-main np-pointer-events-auto' style={{ width: `${menuWidth}px`, left: `${menuPosition.x}px`, top: `${menuPosition.y}px` }}>
-        <input
-            ref={searchQueryInputRef}
-            placeholder='Search or ask a question...'
-            className={`np-w-full np-h-10 np-pl-3 np-pr-3 np-rounded-full np-font-sans np-text-sm np-text-dark np-border-2 np-border-dark np-text-left np-bg-white no-focus`}
-            type="text"
-            onChange={updateSearchQuery}
-            onKeyDown={handleKeyDown}
-        />
-        <div className='np-w-full np-flex np-flex-col np-items-center' onPointerEnter={handlePointerEnterOptions} onPointerLeave={handlePointerLeaveOptions}>
-            {currentOptions.map((option, i) => {
-                return <SearchEntry key={`${option.type}-${i}`} option={option} isSelected={i === visibleSelection} onClick={() => handleSelectOption(option)} />
-            })}
-        </div>
-    </div>
-
-    // return (
-    //     <MenuBody position={menuPosition} animate={false}>
-    //         {
-    //             !!shortcutMatch
-    //                 ? <>
-    //                     <AddNodeButton
-    //                         key={`add-node-shortcut`}
-    //                         template={templates.find((t) => t.guid === shortcutMatch.templateId)!}
-    //                         isSelected={false}
-    //                         action={handleAddNodeFromShortcut}
-    //                     />
-    //                     <ShortcutMatchInfo match={shortcutMatch} />
-    //                 </>
-    //                 : <div onPointerEnter={handlePointerEnterOptions} onPointerLeave={handlePointerLeaveOptions}>
-    //                     {searchResults.map((template, i) => (
-    //                         <AddNodeButton
-    //                             key={`add-node-menu-entry-${i}-${template.guid}`}
-    //                             template={template}
-    //                             isSelected={i === visibleSelection}
-    //                             action={() => handleAddNode(template)}
-    //                         />
-    //                     ))}
-    //                 </div>}
-
-    //     </MenuBody>
-    // )
 }
 
 type SearchEntryProps = {
     option: SearchOption
-    isSelected: boolean
-    onClick: () => void
 }
 
-const SearchEntry = ({ option, isSelected, onClick }: SearchEntryProps) => {
+const SearchEntry = ({ option }: SearchEntryProps) => {
     const emptyMessage = useMemo(() => {
         const messages = [
             'Limitless potential!',
@@ -512,37 +415,19 @@ const SearchEntry = ({ option, isSelected, onClick }: SearchEntryProps) => {
         }
     }
 
-    return <div className={`${isSelected ? 'np-bg-grey' : ''} np-w-full np-flex np-items-center np-mt-0.5 np-px-2 np-py-1 np-rounded-[20px] hover:np-bg-grey hover:np-cursor-pointer np-pointer-events-auto`} onClick={onClick}>
-        <div className='np-w-8 np-h-8 np-mr-1 np-flex np-items-center np-justify-center'>
-            {getIcon()}
-        </div>
-        <div className='np-grow np-ml-1 np-flex np-flex-col np-items-start np-justify-center'>
-            <p className="np-text-sm np-text-dark np-font-panel np-font-[800]">{getLabel()}</p>
-            <p className='np-text-xs np-text-dark np-font-panel np-font-[800]'>{getDetails()}</p>
-        </div>
-        {option.type === 'add-node' && option.template.isLocked ? (
-            <div className='np-ml-1 np-mr-1 np-flex np-items-center np-shrink-0'>
+    return (
+        <CommandItem className="np-search-option" value={getOptionId(option)}>
+            <span className="np-search-icon">{getIcon()}</span>
+            <span className="np-search-text">
+                <span>{getLabel()}</span>
+                <span className="np-search-details">{getDetails()}</span>
+            </span>
+            {option.type === 'add-node' && option.template.isLocked ? (
                 <svg width={12} height={12} viewBox="0 0 24 24" fill="none" stroke={COLORS.DARK} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <rect x="5" y="11" width="14" height="10" rx="2" vectorEffect="non-scaling-stroke" />
                     <path d="M8 11V7a4 4 0 0 1 8 0v4" vectorEffect="non-scaling-stroke" />
                 </svg>
-            </div>
-        ) : null}
-    </div>
-}
-
-const useDebounceCallback = (callback: () => void, delay: number): (() => void) => {
-    const internalTimeout = useRef<ReturnType<typeof setTimeout>>(undefined)
-
-    const internalCallback = useCallback(() => {
-        if (internalTimeout.current) {
-            clearTimeout(internalTimeout.current)
-        }
-
-        internalTimeout.current = setTimeout(() => {
-            callback()
-        }, delay)
-    }, [callback])
-
-    return internalCallback
+            ) : null}
+        </CommandItem>
+    )
 }

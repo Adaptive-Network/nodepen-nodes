@@ -1,9 +1,10 @@
 import React from 'react'
+import type { ContextMenu } from './types'
 import { useStore } from '$'
 import { AddNodeContextMenu, DocumentContextMenu, DocumentCanvasContextMenu, NodeContextMenu, PortContextMenu } from './context-menus'
 import { CursorContainer } from './cursors'
-import { getMenuHeight, shallowEntries } from './utils'
-import { usePageSpaceToOverlaySpace, useReducedMotion, useWorldSpaceToPageSpace } from '@/hooks'
+import { shallowEntries } from './utils'
+import { ActiveMenuContext } from './common/ActiveMenuContext'
 import { NodeTemplateSummaryTooltip, PortTooltip } from './tooltips'
 import { useCursorState } from './cursors/hooks'
 import { ProgressBarTooltip } from './tooltips/progress-bar-tooltip'
@@ -21,17 +22,78 @@ import { GraphMapperContextMenu } from './context-menus/graph-mapper-context-men
 import { GroupContextMenu } from './context-menus/group-context-menu'
 import { ClusterContextMenu } from './context-menus/cluster-context-menu'
 
+const ActiveMenu = ({ menu }: { menu: ContextMenu }) => {
+    const contextType = menu.context.type
+
+    switch (contextType) {
+        case 'add-node': {
+            return <AddNodeContextMenu position={menu.position} />
+        }
+        case 'document': {
+            return <DocumentContextMenu position={menu.position} context={menu.context} />
+        }
+        case 'document-canvas': {
+            return <DocumentCanvasContextMenu position={menu.position} context={menu.context} />
+        }
+        case 'node': {
+            return <NodeContextMenu position={menu.position} context={menu.context} />
+        }
+        case 'port': {
+            return <PortContextMenu position={menu.position} context={menu.context} />
+        }
+        case 'port-value': {
+            return <PortValueContextMenu position={menu.position} context={menu.context} />
+        }
+        case 'port-label': {
+            return <PortLabelContextMenu position={menu.position} context={menu.context} />
+        }
+        case 'port-disconnect': {
+            return <PortDisconnectContextMenu position={menu.position} context={menu.context} />
+        }
+        case 'number-slider-value': {
+            return <NumberSliderContextMenu context={menu.context} />
+        }
+        case 'value-list': {
+            return <ValueListContextMenu position={menu.position} context={menu.context} />
+        }
+        case 'value-list-options': {
+            return <ValueListOptionsContextMenu position={menu.position} context={menu.context} />
+        }
+        case 'color-swatch': {
+            return <ColorSwatchContextMenu position={menu.position} context={menu.context} />
+        }
+        case 'color-parameter': {
+            return <ColorParameterContextMenu position={menu.position} context={menu.context} />
+        }
+        case 'gradient': {
+            return <GradientContextMenu position={menu.position} context={menu.context} />
+        }
+        case 'graph-mapper': {
+            return <GraphMapperContextMenu position={menu.position} context={menu.context} />
+        }
+        case 'group': {
+            return <GroupContextMenu position={menu.position} context={menu.context} />
+        }
+        case 'cluster': {
+            return <ClusterContextMenu position={menu.position} context={menu.context} />
+        }
+        default: {
+            console.log(`🐍 Unhandled context menu type [${contextType}]`)
+            return null
+        }
+    }
+}
+
 const TransientElementOverlay = () => {
     const cursor = useCursorState()
     const menus = useStore((state) => Object.entries(state.registry.contextMenus), shallowEntries)
     const tooltips = useStore((state) => Object.entries(state.registry.tooltips), shallowEntries)
 
-    const prefersReducedMotion = true
-
     return (
         <div className="np-w-full np-h-full np-pointer-events-none np-relative">
             <CursorContainer cursor={cursor} />
-            {tooltips.map(([key, tooltip]) => {
+            {/* What opens last is on top, so a tooltip would cover a menu. */}
+            {menus.length === 0 && tooltips.map(([key, tooltip]) => {
                 const contextType = tooltip.context.type
 
                 switch (contextType) {
@@ -81,72 +143,12 @@ const TransientElementOverlay = () => {
                     }
                 }
             })}
-            {menus.map(([key, menu]) => {
-                const contextType = menu.context.type
-
-                if (!prefersReducedMotion) {
-                    const menuHeight = getMenuHeight(menu.context)
-                    document.documentElement.style.setProperty('--np-active-menu-height', `${menuHeight}px`)
-                }
-
-                switch (contextType) {
-                    case 'add-node': {
-                        return <AddNodeContextMenu key={`add-node-menu`} position={menu.position} />
-                    }
-                    case 'document': {
-                        return <DocumentContextMenu key={`document-menu`} position={menu.position} context={menu.context} />
-                    }
-                    case 'document-canvas': {
-                        return <DocumentCanvasContextMenu key={`document-canvas-menu-${key}`} position={menu.position} context={menu.context} />
-                    }
-                    case 'node': {
-                        return <NodeContextMenu key={`node-context-menu-${key}`} position={menu.position} context={menu.context} />
-                    }
-                    case 'port': {
-                        return <PortContextMenu key={`port-context-menu-${key}`} position={menu.position} context={menu.context} />
-                    }
-                    case 'port-value': {
-                        return <PortValueContextMenu key={`port-value-context-menu-${key}`} position={menu.position} context={menu.context} />
-                    }
-                    case 'port-label': {
-                        return <PortLabelContextMenu key={`port-label-context-menu-${key}`} position={menu.position} context={menu.context} />
-                    }
-                    case 'port-disconnect': {
-                        return <PortDisconnectContextMenu key={`port-disconnect-context-menu-${key}`} position={menu.position} context={menu.context} />
-                    }
-                    case 'number-slider-value': {
-                        return <NumberSliderContextMenu key={`number-slider-context-menu-${key}`} context={menu.context} />
-                    }
-                    case 'value-list': {
-                        return <ValueListContextMenu key={`value-list-context-menu-${key}`} position={menu.position} context={menu.context} />
-                    }
-                    case 'value-list-options': {
-                        return <ValueListOptionsContextMenu key={`value-list-options-context-menu-${key}`} position={menu.position} context={menu.context} />
-                    }
-                    case 'color-swatch': {
-                        return <ColorSwatchContextMenu key={`color-swatch-context-menu-${key}`} position={menu.position} context={menu.context} />
-                    }
-                    case 'color-parameter': {
-                        return <ColorParameterContextMenu key={`color-parameter-context-menu-${key}`} position={menu.position} context={menu.context} />
-                    }
-                    case 'gradient': {
-                        return <GradientContextMenu key={`gradient-context-menu-${key}`} position={menu.position} context={menu.context} />
-                    }
-                    case 'graph-mapper': {
-                        return <GraphMapperContextMenu key={`graph-mapper-context-menu-${key}`} position={menu.position} context={menu.context} />
-                    }
-                    case 'group': {
-                        return <GroupContextMenu key={`group-context-menu-${key}`} position={menu.position} context={menu.context} />
-                    }
-                    case 'cluster': {
-                        return <ClusterContextMenu key={`cluster-context-menu-${key}`} position={menu.position} context={menu.context} />
-                    }
-                    default: {
-                        console.log(`🐍 Unhandled context menu type [${contextType}]`)
-                        return null
-                    }
-                }
-            })}
+            {menus.map(([key, menu]) => (
+                // The position makes a new menu for every place that you open one.
+                <ActiveMenuContext key={`${key}-${menu.position.x}-${menu.position.y}`} value={{ key, menu }}>
+                    <ActiveMenu menu={menu} />
+                </ActiveMenuContext>
+            ))}
         </div>
     )
 }

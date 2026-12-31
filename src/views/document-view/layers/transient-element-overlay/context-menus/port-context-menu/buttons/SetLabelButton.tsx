@@ -8,8 +8,8 @@ type SetLabelButtonProps = {
 }
 
 export const SetLabelButton = ({ onClick }: SetLabelButtonProps) => {
-  const handleSetLabel = useCallback((e: React.PointerEvent<HTMLButtonElement>) => {
-    const { top } = e.currentTarget.getBoundingClientRect()
+  const handleSetLabel = useCallback((element: HTMLElement) => {
+    const { top } = element.getBoundingClientRect()
     onClick(top)
   }, [])
 

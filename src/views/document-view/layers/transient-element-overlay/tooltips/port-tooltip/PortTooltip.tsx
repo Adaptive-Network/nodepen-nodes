@@ -1,8 +1,8 @@
 import React from 'react'
 import type { TooltipConfiguration, PortTooltipContext } from '../../types'
-import { usePseudoShadow } from '@/views/common/pseudo-shadow'
 import { MenuSection } from '../../common'
 import { useTooltip } from '../hooks'
+import { TooltipBody } from '../TooltipBody'
 import { PortTypeIcon } from '@/components/icons'
 import { usePortValues } from '@/hooks'
 import { COLORS } from '@/constants'
@@ -22,11 +22,7 @@ export const PortTooltip = ({ tooltipKey, configuration, context }: PortTooltipP
 
     useTooltip(tooltipKey, configuration)
 
-    const shadowTarget = usePseudoShadow()
-
     const { currentLabel, currentDescription } = usePortLabel(nodeInstanceId, portInstanceId)
-
-    const { x: left, y: top } = position
 
     const values = usePortValues(nodeInstanceId, portInstanceId)
     const valueCount = values?.stats?.valueCount
@@ -52,11 +48,7 @@ export const PortTooltip = ({ tooltipKey, configuration, context }: PortTooltipP
     )
 
     return (
-        <div
-            ref={shadowTarget}
-            className="np-absolute np-w-48 np-p-1 np-flex np-flex-col np-bg-light np-shadow-main np-transition-all np-rounded-md"
-            style={{ left, top }}
-        >
+        <TooltipBody position={position}>
             <MenuSection title={currentLabel} icon={<PortTypeIcon typeName={template.typeName as any} />}>
                 <p className="np-mt-1 np-mb-2 np-font-sans np-font-medium np-text-dark np-text-xs -np-translate-y-px">
                     {currentDescription}
@@ -83,6 +75,6 @@ export const PortTooltip = ({ tooltipKey, configuration, context }: PortTooltipP
                     </div>
                 ) : null}
             </MenuSection>
-        </div>
+        </TooltipBody>
     )
 }
