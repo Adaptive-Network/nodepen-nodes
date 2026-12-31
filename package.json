@@ -24,7 +24,6 @@
         "typecheck": "npm run typecheck -w src/packages/core && npm run typecheck -w src/packages/react && npm run typecheck -w src/packages/nuxt",
         "dev:nuxt": "npm run dev -w src/packages/nuxt",
         "preview": "vite --config dev/vite.config.ts",
-        "set-version": "node scripts/set-version.mjs",
         "lint": "eslint --ext .ts,.tsx .",
         "lint:fix": "eslint --fix --ext .ts,.tsx .",
         "test": "jest && npm run test -w src/packages/nuxt"

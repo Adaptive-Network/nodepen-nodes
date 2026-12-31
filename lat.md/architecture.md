@@ -18,9 +18,9 @@ So all three always have the same version, and React and Nuxt ask for exactly th
 
 ## Publishing
 
-Publishing a GitHub release starts the `publish` workflow, which publishes all three packages. The version lives in the packages and the release's tag has to match it, so what is on `main` always shows what was released.
+Publishing a GitHub release starts the `publish` workflow, which publishes all three packages. The release's tag is the version, so a release never needs a commit first, and the version in the repo is a placeholder.
 
-[[scripts/check-release.mjs]] stops the workflow before anything is published if they differ. It also keeps pre-releases off npm's `latest` tag, so apps don't get one by accident.
+The workflow gives the tag to [[scripts/set-version.mjs]] before it builds. Pre-releases go under npm's `next` tag instead of `latest`, so apps don't get one by accident.
 
 ## Shared core
 

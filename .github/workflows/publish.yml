@@ -1,5 +1,5 @@
 # Publishes core, React and Nuxt to GitHub Packages when someone publishes a GitHub release.
-# The release's tag has to be the version in the packages, such as v1.2.0.
+# The release's tag is the version, such as v1.2.0 or v1.2.0-beta.1.
 name: publish
 
 on:
@@ -22,15 +22,12 @@ jobs:
           node-version: 24
           registry-url: https://npm.pkg.github.com
           scope: "@adaptive-network"
-      - name: Check that the release matches the packages
-        id: release
+      - run: npm ci
+      # The version in the repo is only a placeholder. After `npm ci`, because that compares it with the lockfile.
+      - name: Take the version from the release's tag
         env:
           TAG: ${{ github.event.release.tag_name }}
-          PRERELEASE: ${{ github.event.release.prerelease }}
-        run: |
-          npm_tag=$(node scripts/check-release.mjs "$TAG" "$PRERELEASE")
-          echo "npm_tag=$npm_tag" >> "$GITHUB_OUTPUT"
-      - run: npm ci
+        run: node scripts/set-version.mjs "${TAG#v}"
       - run: npm run build
       - run: npm run typecheck
       - run: npm run check:core && npm test
@@ -39,13 +36,18 @@ jobs:
       - name: Publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TAG: ${{ steps.release.outputs.npm_tag }}
+          TAG: ${{ github.event.release.tag_name }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
         run: |
+          # Apps only get what is under `latest`, unless they ask for another version.
+          npm_tag=latest
+          if [[ "$PRERELEASE" == true || "$TAG" == *-* ]]; then npm_tag=next; fi
+
           for folder in core react nuxt; do
             package=$(node -p "const p = require('./src/packages/$folder/package.json'); p.name + '@' + p.version")
             if npm view "$package" version > /dev/null 2>&1; then
               echo "$package is already published"
             else
-              npm publish -w "src/packages/$folder" --tag "$NPM_TAG"
+              npm publish -w "src/packages/$folder" --tag "$npm_tag"
             fi
           done

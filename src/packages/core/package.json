@@ -1,6 +1,6 @@
 {
     "name": "@adaptive-network/nodepen-core",
-    "version": "1.0.0",
+    "version": "0.0.0",
     "description": "The store, document types, layout, theme and 3D view behind the NodePen editor. No React or Vue.",
     "license": "MIT",
     "author": "@cdriesler",
