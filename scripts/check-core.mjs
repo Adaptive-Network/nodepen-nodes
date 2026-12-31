@@ -1,4 +1,4 @@
-// Lists every file reachable from src/core.ts that still depends on React.
+// Lists every file reachable from src/core.ts or src/model.ts that still depends on React.
 import { build } from 'esbuild'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -10,7 +10,8 @@ const REACT_IMPORT = /from\s+['"](react|react-dom|zustand)(\/client|\/jsx-runtim
 
 const { metafile } = await build({
     absWorkingDir: root,
-    entryPoints: ['src/core.ts'],
+    entryPoints: ['src/core.ts', 'src/model.ts'],
+    outdir: 'dist',
     bundle: true,
     format: 'esm',
     packages: 'external',

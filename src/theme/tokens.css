@@ -21,6 +21,9 @@
 
     --np-shadow-color: rgba(123, 191, 165, 0.3);
 
+    /* How much of someone's colour a node gets when they select it. The rest is the surface. */
+    --np-presence-strength: 100%;
+
     --np-font-sans: Barlow, ui-sans-serif;
     --np-font-panel: Overpass;
     /* Port widths are calculated for a monospace font. */
@@ -48,4 +51,7 @@
     --np-warn-strong: #c28d48;
 
     --np-shadow-color: rgba(0, 0, 0, 0.35);
+
+    /* Light text has to stay readable on it. */
+    --np-presence-strength: 40%;
 }

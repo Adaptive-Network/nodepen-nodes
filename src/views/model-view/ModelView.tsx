@@ -17,7 +17,7 @@ import { useMediaQuery } from "@/hooks/useMediaQuery"
 const ModelView = () => {
     const solutionModelUrl = useStore((state) => state.solution.data?.solutionModelUrl ?? null)
 
-    const canvas = <SelvaCanvas solutionModelUrl={solutionModelUrl} />
+    const canvas = <SelvaCanvas />
 
     const isEditable = useIsEditable()
 

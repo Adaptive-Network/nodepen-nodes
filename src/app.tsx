@@ -3,14 +3,14 @@ import type * as NodePen from '@/types'
 import { useDispatch, useStore } from '$'
 import type { NodesAppCallbacks } from '$'
 import { DEFAULT_DOCUMENT_PREFERENCES, LANGUAGE_DOCUMENT_PREFERENCES } from '@/constants'
-import { deepEqual } from '@/utils/common'
 import { ControlsContainer } from '@/components'
 import { PseudoShadowsContainer } from './views/common'
 import { StaticDialogLayer } from './views/static/dialog-layer'
 import { DocumentView, ModelView } from './views'
 import { InterfacePanelCallbacksProvider } from './components/layout/panel/InterfacePanelContext'
-import { resetThumbnailShot } from './views/model-view/hooks/useThumbnailShutter'
+import { resetThumbnailShot } from './views/model-view/selva/thumbnailShutter'
 import { initialState } from './store/state'
+import { syncPresence } from './store/utils/syncPresence'
 
 type NodesAppProps = {
     document: NodePen.Document
@@ -93,35 +93,9 @@ export const NodesApp = ({
         loadSolutionData(solution)
     }, [solution])
 
-    // Mutate presence record to preserve object identity
-    const syncPresenceRecord = useCallback(<T,>(current: Record<string, T>, next: Record<string, T> | undefined): void => {
-        const source = next ?? {}
-
-        for (const key of Object.keys(current)) {
-            const nextEntry = source[key]
-            if (nextEntry === undefined) {
-                delete current[key]
-            } else if (!deepEqual(current[key], nextEntry)) {
-                current[key] = nextEntry
-            }
-        }
-        for (const [key, nextEntry] of Object.entries(source)) {
-            if (current[key] === undefined) {
-                current[key] = nextEntry as T
-            }
-        }
-    }, [])
-
     useEffect(() => {
         apply((state) => {
-            state.presence.sessionId = presence?.sessionId ?? ''
-            syncPresenceRecord(state.presence.sessions, presence?.sessions)
-            syncPresenceRecord(state.presence.cursors, presence?.cursors)
-            syncPresenceRecord(state.presence.cameras, presence?.cameras)
-            syncPresenceRecord(state.presence.selection, presence?.selection)
-            syncPresenceRecord(state.presence.selectionRegions, presence?.selectionRegions)
-            syncPresenceRecord(state.presence.wires, presence?.wires)
-            syncPresenceRecord(state.presence.drag, presence?.drag)
+            syncPresence(state, presence)
         })
     }, [
         presence?.sessionId,

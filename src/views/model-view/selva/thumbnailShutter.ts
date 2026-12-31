@@ -1,8 +1,6 @@
-import { useCallback, type RefObject } from 'react'
 import * as THREE from 'three'
 import type { ThreeViewer } from '@selvajs/visualization/render'
-import { useStore } from '@/store'
-import { useFlag } from '@/hooks/useFlag'
+import { store } from '@/store/vanilla'
 
 const THUMBNAIL_SETTLE_FRAMES = 2
 const PADDING = 1.3
@@ -206,18 +204,10 @@ export const offerThumbnailSubject = <B extends ShotBounds>(
 
 /**
  * Frames the viewer for a thumbnail once its subjects have loaded, then fires `onThumbnailReady`.
- * Does nothing unless the `isThumbnail` flag is set.
+ * `isLive` tells whether the viewer still exists after the frames it waits for.
  */
-export const useThumbnailShutter = (viewerRef: RefObject<ThreeViewer | null>) => {
-    const isThumbnail = useFlag('isThumbnail')
-
-    return useCallback((subject: ThumbnailSubject, bounds: THREE.Box3) => {
-        const viewer = viewerRef.current
-
-        if (!viewer || !isThumbnail) {
-            return
-        }
-
+export const createThumbnailShutter = (viewer: ThreeViewer, isLive: () => boolean) => {
+    return (subject: ThumbnailSubject, bounds: THREE.Box3): void => {
         const frame = (target: THREE.Box3, signal: () => void) => {
             if (!target.isEmpty()) {
                 viewer.cameraController.setProjection('orthographic')
@@ -235,22 +225,22 @@ export const useThumbnailShutter = (viewerRef: RefObject<ThreeViewer | null>) =>
             viewer.invalidate()
 
             waitFrames(THUMBNAIL_SETTLE_FRAMES).then(() => {
-                if (viewerRef.current === viewer) {
+                if (isLive()) {
                     signal()
                 }
             })
         }
 
         const signal = () => {
-            const state = useStore.getState()
+            const state = store.getState()
             state.callbacks.onThumbnailReady?.(state)
         }
 
-        const { solution, attachments } = useStore.getState()
+        const { solution, attachments } = store.getState()
 
         offerThumbnailSubject(subject, bounds, signal, frame, {
             expectedContextCount: Object.keys(attachments.reference_model ?? {}).length,
             isSolutionModelExpected: !!solution.data?.solutionModelUrl
         })
-    }, [viewerRef, isThumbnail])
+    }
 }

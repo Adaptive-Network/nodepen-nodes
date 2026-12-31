@@ -23,6 +23,13 @@ const template = useNodesStore((state) => {
     return templateId === 'cluster' ? CLUSTER_TEMPLATE : state.templates[templateId]
 })
 const isSelected = useNodesStore((state) => state.registry.selection.nodes.includes(props.id))
+
+/** The colour of someone else who has this node selected. */
+const presenceColor = useNodesStore(({ presence: { selection, sessionId, sessions } }) => {
+    const id = Object.keys(selection).find((id) => id !== sessionId && selection[id]!.includes(props.id))
+
+    return id === undefined ? undefined : sessions[id]?.color
+})
 const position = useNodePosition(() => props.id)
 
 const type = computed(() => getNodeTypeForTemplate(template.value))
@@ -61,6 +68,8 @@ const listeners = useSelectionDrag((mode) => {
         :data-node-type="type"
         :data-selected="isSelected || undefined"
         :data-hidden="(canHide && !node.status.isVisible) || undefined"
+        :data-presence="presenceColor ? '' : undefined"
+        :style="{ '--np-presence-color': presenceColor }"
         :transform="`translate(${position.x} ${position.y})`"
         v-on="listeners"
     >

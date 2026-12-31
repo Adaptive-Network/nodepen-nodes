@@ -6,6 +6,7 @@ import {
     getPortConnections,
     getPortTemplate,
     getValueListConfig,
+    internalCallbacksRef,
     PARAMS,
     saveDocument,
     store,
@@ -167,6 +168,14 @@ const getParameterEntries = ({ instanceId: id }: DocumentNode, template: NodeTem
         { type: 'item', label: 'Set label', icon: 'label', onSelect: openText('label') },
         ...(isOneOf(PARAMS.PRIMITIVE)
             ? [{ type: 'item', label: `Set ${typeName} value`, icon: 'value', onSelect: openText('value') } satisfies MenuEntry]
+            : []),
+        ...(isOneOf(PARAMS.GEOMETRY) && internalCallbacksRef.zoomToExtents
+            ? [{
+                  type: 'item',
+                  label: typeName === 'geometry' ? 'Pick geometry' : `Pick ${typeName} geometry`,
+                  icon: 'select',
+                  onSelect: () => getState().dispatch.startModelSelection(id, 'input', typeName),
+              } satisfies MenuEntry]
             : []),
         ...(template.guid === COMPONENTS.GH.FILE_PATH && getState().callbacks.onPickFile
             ? [{ type: 'item', label: 'Pick file', icon: 'file', onSelect: () => void pickFile() } satisfies MenuEntry]
@@ -334,6 +343,15 @@ const getPortEntries = (target: MenuTarget & { type: 'port' }, open: Open): Menu
         { type: 'header', label: `${name} (${nickName})`, portType: typeName },
         { type: 'item', label: 'Set label', icon: 'label', onSelect: () => open({ type: 'text', field: 'label', nodeId, portId }) },
         DIVIDER,
+        // There is nothing to zoom to without a 3D view.
+        ...(direction === 'output' && internalCallbacksRef.zoomToExtents
+            ? [{
+                  type: 'item',
+                  label: 'Zoom to output',
+                  icon: 'search',
+                  onSelect: () => internalCallbacksRef.zoomToExtents?.(nodeId, portId),
+              } satisfies MenuEntry, DIVIDER]
+            : []),
         ...flagEntries,
         ...(typeName === 'curve' || typeName === 'surface' ? [DIVIDER, flagEntry('reparameterize', 'Reparameterize')] : []),
         ...(type === 'script' && direction === 'input'
