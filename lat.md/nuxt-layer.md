@@ -8,9 +8,17 @@ The Nuxt layer is the Vue version of the editor. An app extends it and uses `Nod
 
 The app passes data in as props and hears about everything else as events. The editor never calls a server, so anything that needs one, such as naming a new port or editing a script, is an event.
 
-[[nuxt/app/components/NodePenEditor.vue]] declares the props and events. [[nuxt/app/components/NodePenCanvas.vue]] copies them into the [[store]] and turns the store's callbacks into events.
+[[nuxt/app/components/NodePenEditor.vue]] declares the props and events. [[nuxt/app/components/canvas/NodePenCanvas.vue]] copies them into the [[store]] and turns the store's callbacks into events.
 
 One edit can save more than once, so saves in the same tick become a single `update:document`. Vue's proxies are removed on the way in, because the store must hold plain objects.
+
+## Component folders
+
+Components are grouped in folders that follow the React code where it has a match, such as `nodes`, `annotations`, `icons` and `model-view`. `panels` holds what React keeps in `controls`, and `menus` its popups.
+
+A node type has one file in `nodes`. The pieces that types share are in `nodes/parts`, and their dialogs in `nodes/forms`.
+
+Folders are not part of a component's name. [[nuxt/nuxt.config.ts]] turns that Nuxt default off, because apps use and replace components by name, so moving a file must not rename it.
 
 ## Styling by apps
 
