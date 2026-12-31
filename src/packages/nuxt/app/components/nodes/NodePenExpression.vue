@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { DIMENSIONS } from '@nodepen/nodes/core'
 import type { DocumentNode, ExpressionConfig, NodeTemplate } from '@nodepen/nodes/core'
 import { useNodePenUi } from '../../composables/useNodePenUi'
+import { vFitText } from '../../lib/fitText'
 
 const props = defineProps<{ node: DocumentNode; template: NodeTemplate }>()
 
@@ -13,8 +14,10 @@ const {
     NODE_INTERNAL_PADDING: PADDING,
 } = DIMENSIONS
 
+const TEXT_ROOM = WIDTH - PADDING * 4
+
 /** How many characters fit, at an estimated 0.6 of the font size each. */
-const MAX_LENGTH = Math.floor((WIDTH - PADDING * 4) / (FONT_SIZE * 0.6))
+const MAX_LENGTH = Math.floor(TEXT_ROOM / (FONT_SIZE * 0.6))
 
 const text = computed(() => {
     const { expression = '' } = (props.node.nodeConfiguration ?? {}) as Partial<ExpressionConfig>
@@ -40,7 +43,7 @@ const nodeUi = useNodePenUi('node')
             :height="HEIGHT"
             rx="4"
         />
-        <text :class="nodeUi('text')" y="1" :font-size="FONT_SIZE" text-anchor="middle" dominant-baseline="central">{{ text }}</text>
+        <text v-fit-text="TEXT_ROOM" :class="nodeUi('text')" y="1" :font-size="FONT_SIZE" text-anchor="middle" dominant-baseline="central">{{ text }}</text>
     </g>
     <NodePenPorts :node :template plain :content-width="WIDTH" />
 </template>

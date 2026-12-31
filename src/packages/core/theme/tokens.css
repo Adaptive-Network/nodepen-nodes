@@ -24,10 +24,11 @@
     /* How much of someone's colour a node gets when they select it. The rest is the surface. */
     --np-presence-strength: 100%;
 
-    --np-font-sans: Barlow, ui-sans-serif;
-    --np-font-panel: Overpass;
-    /* Port widths are calculated for a monospace font. */
-    --np-font-mono: 'Overpass Mono', monospace;
+    /* Any font works. Load it in your app, unless it is on everyone's computer. */
+    --np-font-sans: Barlow, ui-sans-serif, sans-serif; /* menus, dialogs and small values */
+    --np-font-panel: Overpass, ui-sans-serif, sans-serif; /* node names, panels and side panels */
+    --np-font-panel-weight: 800;
+    --np-font-mono: 'Overpass Mono', ui-monospace, monospace; /* port names and data */
 }
 
 /* Dark preset. Add the class to `<html>`, so that dialogs outside the editor pick it up too. */

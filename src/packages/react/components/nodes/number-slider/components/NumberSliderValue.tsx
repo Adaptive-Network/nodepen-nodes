@@ -5,6 +5,7 @@ import { COLORS, DIMENSIONS } from '@core/constants'
 import { tryGetSingleValue } from '@core/utils/data-trees'
 import { useNumberSliderValuePosition } from '@/utils/node-dimensions/getNumberSliderValueExtents'
 import { useNodeInternalState } from '../../context/node-state'
+import { useFitText } from '@/hooks'
 import { useIsEditable } from '@/hooks/useIsEditable'
 
 type NumberSliderValueProps = {
@@ -58,6 +59,8 @@ export const NumberSliderValue = ({ node, onClick }: NumberSliderValueProps) => 
         y: start.y
     }
 
+    const valueRef = useFitText(currentValue, width - NODE_INTERNAL_PADDING * 2)
+
     const pathId = `number-slider-value-${node.instanceId}`
 
     const handlePointerDown = useCallback((e: React.PointerEvent<SVGRectElement>) => {
@@ -82,7 +85,8 @@ export const NumberSliderValue = ({ node, onClick }: NumberSliderValueProps) => 
         <rect x={x} y={y + 1} width={width} height={height} rx={4} ry={4} stroke={COLORS.DARK} strokeWidth={2} fill={COLORS.LIGHT} className={`${isEditable ? 'hover:cursor-pointer hover:np-fill-grey' : ''}`} onPointerDown={handlePointerDown} />
         <path id={pathId} d={`M ${start.x} ${start.y} L ${end.x} ${end.y}`} stroke="none" className='np-pointer-events-none' />
         <text
-            className="np-font-panel np-font-[800] np-select-none np-pointer-events-none"
+            ref={valueRef}
+            className="np-font-panel np-font-panel-weight np-select-none np-pointer-events-none"
             fill={COLORS.DARK}
             fontSize={NODE_VALUE_FONT_SIZE}
         >

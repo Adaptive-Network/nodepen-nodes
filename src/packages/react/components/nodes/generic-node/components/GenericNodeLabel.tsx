@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react'
 import type * as NodePen from '@core/types'
 import { COLORS, DIMENSIONS } from '@core/constants'
-import { useLongHover, usePageSpaceToOverlaySpace } from '@/hooks'
+import { useFitText, useLongHover, usePageSpaceToOverlaySpace } from '@/hooks'
 import { useDispatch, useStore } from '$'
 import { usePresenceSelectionColor } from '@/hooks/usePresenceSelectionColor'
 import { useNodeInternalState } from '../../context/node-state'
@@ -59,6 +59,8 @@ export const GenericNodeLabel = ({ node, template }: GenericNodeLabelProps) => {
     const nodeWidth = node.dimensions.width
     const nodeHeight = node.dimensions.height
 
+    const nameRef = useFitText(template.nickName, nodeHeight - NODE_INTERNAL_PADDING * 4)
+
     // Only `GenericNode` reads this -- every other node type keeps drawing its own fixed label.
     const componentLabels = useStore((state) => state.ui.preferences.componentLabels)
     const showIcon = componentLabels === 'icons'
@@ -98,7 +100,8 @@ export const GenericNodeLabel = ({ node, template }: GenericNodeLabelProps) => {
                             } ${position.y}`}
                     />
                     <text
-                        className="np-font-panel np-font-[800] np-select-none np-pointer-events-none"
+                        ref={nameRef}
+                        className="np-font-panel np-font-panel-weight np-select-none np-pointer-events-none"
                         fill={COLORS.DARK}
                         fontSize={NODE_LABEL_FONT_SIZE}
                     >

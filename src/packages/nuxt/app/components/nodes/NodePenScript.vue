@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { DIMENSIONS, getScriptNodeLanguage } from '@nodepen/nodes/core'
 import type { DocumentNode, NodeTemplate } from '@nodepen/nodes/core'
 import { useNodePenUi } from '../../composables/useNodePenUi'
+import { vFitText } from '../../lib/fitText'
 
 const props = defineProps<{ node: DocumentNode; template: NodeTemplate }>()
 
@@ -22,7 +23,7 @@ const ui = useNodePenUi('node')
     <NodePenNodeBody :node />
     <g data-node-label :transform="`translate(${node.anchors.labelDeltaX.dx} ${node.dimensions.height / 2})`">
         <rect :class="ui('label')" :x="-SIZE / 2" :y="-SIZE / 2" :width="SIZE" :height="SIZE" rx="7" />
-        <text :class="ui('text')" :font-size="FONT_SIZE" text-anchor="middle" dominant-baseline="central">{{ label }}</text>
+        <text v-fit-text="SIZE - 8" :class="ui('text')" :font-size="FONT_SIZE" text-anchor="middle" dominant-baseline="central">{{ label }}</text>
     </g>
     <NodePenPorts :node :template plain />
 </template>

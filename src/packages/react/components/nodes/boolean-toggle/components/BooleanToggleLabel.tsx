@@ -1,5 +1,6 @@
 import type * as NodePen from '@core/types'
 import { COLORS, DIMENSIONS } from '@core/constants'
+import { useFitText } from '@/hooks'
 import { usePortLabel } from '@/hooks/usePortLabel'
 import { useNodeInternalState } from '../../context/node-state'
 
@@ -21,11 +22,14 @@ export const BooleanToggleLabel = ({ node }: BooleanToggleLabelProps) => {
     const switchX = position.x + dimensions.width - NODE_INTERNAL_PADDING - BOOLEAN_TOGGLE_SWITCH_SIZE
     const labelEndX = switchX - NODE_INTERNAL_PADDING
 
+    const labelRef = useFitText(currentLabel, dimensions.width - BOOLEAN_TOGGLE_SWITCH_SIZE - NODE_INTERNAL_PADDING * 5)
+
     return (
         <>
             <path id={`boolean-toggle-label-path-${id}`} d={`M ${labelStartX} ${labelY} L ${labelEndX} ${labelY}`} />
             <text
-                className="np-font-panel np-font-[800] np-select-none np-pointer-events-none"
+                ref={labelRef}
+                className="np-font-panel np-font-panel-weight np-select-none np-pointer-events-none"
                 fill={COLORS.DARK}
                 fontSize={NODE_LABEL_FONT_SIZE}
                 dominantBaseline="middle"

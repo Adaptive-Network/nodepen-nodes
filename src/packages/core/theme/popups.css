@@ -218,7 +218,7 @@
     flex-direction: column;
     min-width: 0;
     font-family: var(--np-font-panel);
-    font-weight: 800;
+    font-weight: var(--np-font-panel-weight);
 }
 
 .np-search-details {
@@ -436,5 +436,5 @@
     width: max-content;
     padding: 4px 8px;
     border-radius: 9999px;
-    font: 800 12px / 16px var(--np-font-panel);
+    font: var(--np-font-panel-weight) 12px / 16px var(--np-font-panel);
 }

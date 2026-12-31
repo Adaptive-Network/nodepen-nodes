@@ -118,6 +118,21 @@ There are three ways, and each works without the others.
 
 The base variables are in [`tokens.css`](../core/theme/tokens.css) and the parts in [`parts.css`](../core/theme/parts.css) and [`popups.css`](../core/theme/popups.css). A radius needs a unit, such as `12px`, and node corners look best up to about `20px`, because ports stay where they are. The variables sit in the `nodes` CSS layer, so your normal CSS wins without `!important`. For the dark preset, add the class `np-theme-dark` to `<html>`.
 
+**Fonts.** The editor uses three fonts, and each can be any font that your page has loaded:
+
+```css
+@import '@fontsource-variable/inter';
+
+:root {
+    --np-font-sans: 'Inter Variable', sans-serif; /* menus, dialogs and small values */
+    --np-font-panel: 'Inter Variable', sans-serif; /* node names, panels and side panels */
+    --np-font-panel-weight: 600; /* 800 unless you change it */
+    --np-font-mono: 'JetBrains Mono', monospace; /* port names and data */
+}
+```
+
+Nodes keep their size in every font. Where a wide font has too little room, the text on a node gets smaller. [Nuxt Fonts](https://fonts.nuxt.com) does not look inside `--np-*` variables unless you set `fonts: { processCSSVariables: true }`.
+
 **2. Classes.** Every part has a fixed class, such as `np-node-body`. You can add your own next to it:
 
 ```ts

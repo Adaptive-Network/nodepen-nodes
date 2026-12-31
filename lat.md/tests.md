@@ -50,6 +50,10 @@ That the copies of the theme stay equal.
 
 The colours in the stylesheet and in the code are equal, in the default and dark themes, so that the 3D view matches the canvas.
 
+### Wide fonts shrink to fit
+
+Text in a font that is wider than the default gets smaller until it fits, while a long text in a normal font keeps its size.
+
 ### Port icons match between versions
 
 Each port icon in the Nuxt layer has the same shapes as the React component, which is where upstream changes them.

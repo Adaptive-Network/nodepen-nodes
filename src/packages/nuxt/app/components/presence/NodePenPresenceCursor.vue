@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, shallowRef, useTemplateRef, watch } from 'vue'
 import type { DocumentPresence } from '@nodepen/nodes/core'
 import { useInterpolatedPoint } from '../../composables/useInterpolatedPoint'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodesStore } from '../../composables/useNodesStore'
+import { useTextLength } from '../../composables/useTextLength'
 
 /** Someone else's pointer. An agent's also sparkles, and can say something. */
 const props = defineProps<{ id: string; session: DocumentPresence['sessions'][string] }>()
@@ -35,15 +36,7 @@ watch(
     { immediate: true }
 )
 
-const text = useTemplateRef<SVGTextElement>('text')
-const textWidth = shallowRef(0)
-
-const measure = (): void => {
-    textWidth.value = text.value?.getComputedTextLength() ?? 0
-}
-
-onMounted(measure)
-watch([message, text], measure, { flush: 'post' })
+const textWidth = useTextLength(useTemplateRef<SVGTextElement>('text'), () => message.value)
 
 const ui = useNodePenUi('presence')
 </script>

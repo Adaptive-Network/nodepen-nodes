@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, shallowRef, useTemplateRef } from 'vue'
 import {
     clamp,
     createSingleValue,
@@ -14,6 +14,7 @@ import type { DocumentNode, MDSliderConfig } from '@nodepen/nodes/core'
 import { useIsEditable } from '../../composables/useIsEditable'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { usePointerDrag } from '../../composables/usePointerDrag'
+import { useTextLength } from '../../composables/useTextLength'
 import type { Point } from '../../lib/canvas'
 
 const props = defineProps<{ node: DocumentNode }>()
@@ -117,15 +118,8 @@ const labelY = computed(() =>
     getDomainParameter(domains.value.y, point.value.y) > 0.5 ? INSET / 2 + 6 : size.value.height - INSET
 )
 
-const labelElement = useTemplateRef<SVGTextElement>('text')
-const labelWidth = shallowRef(0)
-
-const measure = (): void => {
-    labelWidth.value = (labelElement.value?.getComputedTextLength() ?? 0) + 4
-}
-
-onMounted(measure)
-watch(label, measure, { flush: 'post' })
+const labelLength = useTextLength(useTemplateRef<SVGTextElement>('text'), () => label.value)
+const labelWidth = computed(() => labelLength.value + 4)
 
 const ui = useNodePenUi('control')
 </script>
