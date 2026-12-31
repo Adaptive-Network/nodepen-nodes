@@ -1,6 +1,6 @@
 # NodePen Nuxt layer
 
-A Vue version of the NodePen editor. It shares its store and its theme with the React version in `../src`. It draws the grid, groups, generic nodes and wires, and you can select, move, copy, connect and delete them. Other node types are named boxes for now, and there are no menus yet.
+A Vue version of the NodePen editor. It shares its store and its theme with the React version in `../src`. It draws the grid, groups, wires and all 14 node types, and you can select, move, copy, connect and delete them. There are no menus or dialogs yet, so you can't change the options of a value list, the text of an expression, a colour or the range of a slider.
 
 ## Run the playground
 
@@ -26,6 +26,8 @@ Every edit gives you a new document, so keep it in a `shallowRef`. Add `:editabl
 
 **Undo and redo.** Your app holds the history. The editor emits `undo` and `redo` for Ctrl+Z and Ctrl+Y, and you answer by changing `document`. The playground does this in [`useHistory.ts`](.playground/app/useHistory.ts).
 
+**Added ports.** The editor emits `port-added` and `port-removed` with the node, the direction and the index. A new port has no name yet, so ask your compute server for it.
+
 ## Controls
 
 | Do this | To |
@@ -33,6 +35,11 @@ Every edit gives you a new document, so keep it in a `shallowRef`. Add `:editabl
 | Click, Shift+click, Ctrl+click | Select a node, add it, remove it |
 | Drag on the canvas | Select what is inside. From right to left, also what it touches |
 | Drag a node | Move the selection. Press Alt on the way to copy it instead |
+| Drag an edge of a panel, slider or parameter | Resize it |
+| Drag a slider handle, or a point in a graph | Change the value |
+| Click a toggle | Switch it |
+| Double-click a panel | Type in it. Enter or Escape saves, Shift+Enter starts a new line |
+| Click + or - beside a port, zoomed in | Add or remove a port, if the solution says you can |
 | Drag from port to port | Replace the wire. With Shift, add one. With Ctrl, remove it |
 | Ctrl+A, C, V, Z, Y | Select all, copy, paste, undo, redo |
 | Ctrl+G, Ctrl+Shift+G | Group, ungroup |
@@ -44,12 +51,16 @@ Every edit gives you a new document, so keep it in a `shallowRef`. Add `:editabl
 
 There are three ways, and each works without the others.
 
-**1. Variables.** Change a base colour to restyle everything, or a part's own variable to restyle one thing:
+**1. Variables.** Change a base colour to restyle everything, or a part's own variable to restyle one thing. Each node also has its type on it, so you can restyle one type:
 
 ```css
 :root {
     --np-ink: #312e81;
     --np-node-fill: #fde68a;
+}
+
+[data-node-type='panel'] {
+    --np-node-fill: #fef9c3;
 }
 ```
 
@@ -64,4 +75,4 @@ export default defineAppConfig({
 })
 ```
 
-**3. Components.** A component in your app replaces the layer's one of the same name. For example, `app/components/NodePenNodeLabel.vue` replaces the name in the middle of each node.
+**3. Components.** A component in your app replaces the layer's one of the same name. For example, `app/components/NodePenNodeLabel.vue` replaces the name in the middle of each node, and `NodePenPanel.vue` replaces every panel. A node type gets the props `node` and, where it needs one, `template`.

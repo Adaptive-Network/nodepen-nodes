@@ -1,28 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { getFallbackPortTemplate } from '@nodepen/nodes/core'
-import type { DocumentNode, GenericConfiguration, NodeTemplate, PortTemplate } from '@nodepen/nodes/core'
+import type { DocumentNode, GenericConfiguration, NodeTemplate } from '@nodepen/nodes/core'
 import { useNodePenUi } from '../composables/useNodePenUi'
 
 const props = defineProps<{ node: DocumentNode; template: NodeTemplate }>()
 
 const ui = useNodePenUi('node')
-
-const ports = computed(() => {
-    const { inputs, outputs } = props.node
-
-    const getPorts = (direction: 'input' | 'output', ids: Record<string, number>, templates: PortTemplate[]) =>
-        Object.entries(ids).map(([id, order]) => ({
-            id,
-            direction,
-            template: templates[order] ?? getFallbackPortTemplate(props.template, direction, order),
-        }))
-
-    return [
-        ...getPorts('input', inputs, props.template.inputs),
-        ...getPorts('output', outputs, props.template.outputs),
-    ]
-})
 
 /** The option chosen in the node's menu, shown underneath it. */
 const toggle = computed(() => {
@@ -33,16 +16,10 @@ const toggle = computed(() => {
 </script>
 
 <template>
+    <NodePenNodeMessage :node />
     <NodePenNodeBody :node />
     <NodePenNodeLabel :node :template />
-    <NodePenPort
-        v-for="port in ports"
-        :key="port.id"
-        :node
-        :port-id="port.id"
-        :direction="port.direction"
-        :template="port.template"
-    />
+    <NodePenPorts :node :template />
     <text
         v-if="toggle"
         :class="ui('toggle')"

@@ -3,23 +3,23 @@ import { computed } from 'vue'
 import { DIMENSIONS } from '@nodepen/nodes/core'
 import type { DocumentNode } from '@nodepen/nodes/core'
 import { useNodePenUi } from '../composables/useNodePenUi'
+import { getNodeOutline } from '../lib/shapes'
 
-const props = defineProps<{ node: DocumentNode }>()
+const props = defineProps<{
+    node: DocumentNode
+    /** Svg path data. Leave it out for the usual rounded box. */
+    outline?: string
+}>()
 
 const ui = useNodePenUi('node')
 
-const R = 7
 const PORT_R = DIMENSIONS.NODE_PORT_RADIUS
 
-const outline = computed(() => {
-    const { width: w, height: h } = props.node.dimensions
-    const left = `M ${R} 0 H`
-    const corners = `H ${R} A ${R} ${R} 0 0 1 0 ${h - R} V ${R} A ${R} ${R} 0 0 1 ${R} 0 Z`
+const shape = computed(() => {
+    const { dimensions, outputs } = props.node
 
     // A node with no outputs has a square right side.
-    return Object.keys(props.node.outputs).length > 0
-        ? `${left} ${w - R} A ${R} ${R} 0 0 1 ${w} ${R} V ${h - R} A ${R} ${R} 0 0 1 ${w - R} ${h} ${corners}`
-        : `${left} ${w} V ${h} ${corners}`
+    return props.outline ?? getNodeOutline(dimensions.width, dimensions.height, 7, Object.keys(outputs).length === 0)
 })
 
 const ports = computed(() =>
@@ -31,7 +31,7 @@ const ports = computed(() =>
 </script>
 
 <template>
-    <path :class="ui('shadow')" :d="outline" transform="translate(0 2)" />
+    <path :class="ui('shadow')" :d="shape" transform="translate(0 2)" />
     <rect
         v-for="{ id, dx, dy } in ports"
         :key="id"
@@ -42,5 +42,5 @@ const ports = computed(() =>
         :height="PORT_R * 2 + 2"
         :rx="PORT_R"
     />
-    <path :class="ui('body')" :d="outline" />
+    <path :class="ui('body')" :d="shape" />
 </template>
