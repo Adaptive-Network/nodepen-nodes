@@ -1,0 +1,51 @@
+/*
+ * The base look, as css variables. Override any of them on `:root`, or on any element around the
+ * editor. Colours must match `theme.ts`.
+ */
+:root {
+    --np-ink: #414141;
+    --np-ink-muted: #a8a8a8;
+    --np-surface: #ffffff;
+    --np-surface-muted: #e7e7e7;
+    --np-surface-muted-2: #d8d8d8;
+    --np-surface-muted-3: #c9c9c9;
+    --np-canvas: #eff2f2;
+    --np-accent: #98e2c6;
+    --np-accent-strong: #7bbfa5;
+    --np-accent-ink: #093824;
+    --np-info: #3fccdd;
+    --np-error: #ff7171;
+    --np-error-strong: #dd6363;
+    --np-warn: #ffbe71;
+    --np-warn-strong: #e3af71;
+
+    --np-shadow-color: rgba(123, 191, 165, 0.3);
+
+    --np-font-sans: Barlow, ui-sans-serif;
+    --np-font-panel: Overpass;
+    /* Port widths are calculated for a monospace font. */
+    --np-font-mono: 'Overpass Mono', monospace;
+}
+
+/* Dark preset. Add the class to `<html>`, so that dialogs outside the editor pick it up too. */
+.np-theme-dark {
+    color-scheme: dark;
+
+    --np-ink: #e4e9e7;
+    --np-ink-muted: #7f8886;
+    --np-surface: #2b3130;
+    --np-surface-muted: #3b4341;
+    --np-surface-muted-2: #4a5350;
+    --np-surface-muted-3: #5e6865;
+    --np-canvas: #1c2120;
+    --np-accent: #2f7d62;
+    --np-accent-strong: #5fb394;
+    --np-accent-ink: #98e2c6;
+    --np-info: #23808c;
+    --np-error: #b84848;
+    --np-error-strong: #d66a6a;
+    --np-warn: #96682c;
+    --np-warn-strong: #c28d48;
+
+    --np-shadow-color: rgba(0, 0, 0, 0.35);
+}

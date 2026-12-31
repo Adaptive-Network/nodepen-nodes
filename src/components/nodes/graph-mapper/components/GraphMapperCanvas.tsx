@@ -128,7 +128,8 @@ export const GraphMapperCanvas = ({ node, config }: GraphMapperCanvasProps) => {
             width={w + 2}
             height={h + 2}
         >
-            <rect x={x} y={y} width={w} height={h} fill={COLORS.LIGHT} stroke={COLORS.LIGHT} strokeWidth={2} />
+            {/* In a mask, white means visible. It is not a theme colour. */}
+            <rect x={x} y={y} width={w} height={h} fill="#FFFFFF" stroke="#FFFFFF" strokeWidth={2} />
         </mask>
         {(() => {
             switch (graphType) {

@@ -1,8 +1,8 @@
 import type * as NodePen from '@/types'
-import { COLORS } from '@/constants'
+import { DEFAULT_THEME } from '@/theme/theme'
 
 export const TEMPLATE_ICON_FALLBACK = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="${COLORS.DARK}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="${DEFAULT_THEME.ink}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`
 )}`
 
 const isBase64 = /^[A-Za-z0-9+/]+={0,2}$/

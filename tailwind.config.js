@@ -1,26 +1,32 @@
+// Colours come from src/theme/tokens.css. `np-text-dark/60` still works, by mixing with transparent.
+const token = (name) => ({ opacityValue }) =>
+  opacityValue === undefined || String(opacityValue).startsWith('var(')
+    ? `var(--np-${name})`
+    : `color-mix(in srgb, var(--np-${name}) calc(${opacityValue} * 100%), transparent)`
+
 module.exports = {
   prefix: "np-",
   content: ["./src/**/*.tsx"],
   theme: {
     colors: {
-      "dark": "#414141",
-      "light": "#FFFFFF",
-      "grey": "#E7E7E7",
-      "grey-2": "#D8D8D8",
-      "grey-3": "#C9C9C9",
-      "pale": "#EFF2F2",
-      "green": "#98E2C6",
-      "swampgreen": "#7BBFA5",
-      "darkgreen": "#093824",
-      "error": "#FF7171",
-      "error-2": "#DD6363",
-      "warn": "#FFBE71",
-      "warn-2": "#E3AF71",
+      "dark": token('ink'),
+      "light": token('surface'),
+      "grey": token('surface-muted'),
+      "grey-2": token('surface-muted-2'),
+      "grey-3": token('surface-muted-3'),
+      "pale": token('canvas'),
+      "green": token('accent'),
+      "swampgreen": token('accent-strong'),
+      "darkgreen": token('accent-ink'),
+      "error": token('error'),
+      "error-2": token('error-strong'),
+      "warn": token('warn'),
+      "warn-2": token('warn-strong'),
     },
     fontFamily: {
-      'sans': ['Barlow', 'ui-sans-serif'],
-      'mono': ['Overpass Mono', 'monospace'],
-      'panel': ['Overpass']
+      'sans': ['var(--np-font-sans)'],
+      'mono': ['var(--np-font-mono)'],
+      'panel': ['var(--np-font-panel)']
     },
     extend: {
       animation: {
@@ -42,9 +48,9 @@ module.exports = {
         }
       },
       boxShadow: {
-        main: '0px 4px 0 0 rgba(123, 191, 165, 0.3)',
+        main: '0px 4px 0 0 var(--np-shadow-color)',
         modal: 'px 4px 0 0 rgba(65, 65, 65, 0.3)',
-        input: 'inset 0px 2px 0px 0px rgba(123, 191, 165, 0.3)'
+        input: 'inset 0px 2px 0px 0px var(--np-shadow-color)'
       },
       padding: {
         '0.5': '2px'

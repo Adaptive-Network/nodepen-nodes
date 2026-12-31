@@ -7,7 +7,7 @@ import { SelectGroupButton, UngroupButton, AddToGroupButton, RemoveFromGroupButt
 import { useDispatch, useStore } from '$'
 import { Dialog, ColorPicker } from '@/views/components'
 import { saveDocument } from '@/store/utils/saveDocument'
-import { COLORS } from '@/constants'
+import { DEFAULT_THEME } from '@/theme/theme'
 import { hexToRgb, rgbToHex, type RGB } from '@/utils/color'
 
 type GroupContextMenuProps = {
@@ -16,7 +16,7 @@ type GroupContextMenuProps = {
 }
 
 // Matches the group's own default (see `Ctrl+G` in useGlobalHotkeys).
-const DEFAULT_COLOR: RGB = hexToRgb(COLORS.DARK) ?? { r: 0, g: 0, b: 0 }
+const DEFAULT_COLOR: RGB = hexToRgb(DEFAULT_THEME.ink) ?? { r: 0, g: 0, b: 0 }
 
 const GroupContextMenu = ({ position, context }: GroupContextMenuProps) => {
     const { groupId } = context

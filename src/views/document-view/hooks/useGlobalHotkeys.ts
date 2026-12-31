@@ -9,7 +9,7 @@ import { saveDocument } from '@/store/utils/saveDocument'
 import { isCtrl } from '@/utils/dom/isCtrl'
 import { useIsEditable } from '@/hooks/useIsEditable'
 import { newGuid } from '@/utils/common'
-import { COLORS } from '@/constants'
+import { DEFAULT_THEME } from '@/theme/theme'
 import { getClusterByNodeInstanceId } from '@/utils/clusters/getClusterForNode'
 import { isLiveCluster } from '@/utils/clusters/isLiveCluster'
 import { copySelectionToClipboard } from '@/store/utils/clipboard'
@@ -216,7 +216,8 @@ export const useGlobalHotkeys = () => {
                     }
 
                     state.document.groups[newGuid()] = {
-                        color: COLORS.DARK,
+                        // Saved with the document, so it has to be a plain colour.
+                        color: DEFAULT_THEME.ink,
                         items: {
                             nodes: currentSelection
                         }
