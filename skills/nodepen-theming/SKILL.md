@@ -38,7 +38,7 @@ The others are `--np-surface-muted-2`, `--np-surface-muted-3`, `--np-info`, `--n
 Then change single parts with their own variables, which win over the base ones. They are named after the part, such as `--np-node-fill`, `--np-node-radius`, `--np-wire-stroke`, `--np-grid-stroke`, `--np-menu-fill` and `--np-sidebar-width`. **Don't guess a name: a wrong one does nothing, and nothing warns you.** List them all from the checkout:
 
 ```sh
-grep -oh 'var(--np-[a-z0-9-]*' ../nodepen-nodes/src/theme/*.css | sort -u
+grep -oh 'var(--np-[a-z0-9-]*' ../nodepen-nodes/src/packages/core/theme/*.css | sort -u
 ```
 
 **One type of node.** Every node has its type in an attribute:
@@ -89,7 +89,7 @@ A component in the app replaces the layer's one of the same name. Put it **direc
 - `NodePenNodeLabel.vue` is the name in the middle of each node.
 - `NodePenPanel.vue`, `NodePenNumberSlider.vue` and so on are one type of node each.
 
-Copy the original from `nuxt/app/components` in the checkout and change that, and keep the same props. In the copy, change the relative imports: composables are auto-imported in the app, and types and helpers come from `@nodepen/nodes/core`. Files in the layer's `lib` folder are not auto-imported.
+Copy the original from `src/packages/nuxt/app/components` in the checkout and change that, and keep the same props. In the copy, change the relative imports: composables are auto-imported in the app, and types and helpers come from `@nodepen/nodes/core`. Files in the layer's `lib` folder are not auto-imported.
 
 ```vue
 <!-- app/components/NodePenColorSwatch.vue -->

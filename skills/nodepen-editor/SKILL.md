@@ -13,7 +13,7 @@ Two related skills: `nodepen-documents` for creating or changing documents in co
 
 ## Install
 
-The package is not on npm, and its build output is not in git. The app extends a checkout that you build first. Look for an existing checkout before you make one, and check that it has a `nuxt/` folder: some branches only have the React version.
+The package is not on npm, and its build output is not in git. The app extends a checkout that you build first. Look for an existing checkout before you make one, and check that it has a `src/packages/nuxt` folder: some branches only have the React version.
 
 ```sh
 cd nodepen-nodes && npm install && npm run build
@@ -25,7 +25,7 @@ Repeat the root `npm run build` after every update of the checkout. Then, in the
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-    extends: ['../nodepen-nodes/nuxt'],
+    extends: ['../nodepen-nodes/src/packages/nuxt'],
 })
 ```
 

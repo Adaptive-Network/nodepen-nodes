@@ -3,7 +3,13 @@ import { execSync } from 'child_process'
 import fs from "node:fs"
 
 export default defineConfig({
-    entry: ["src/index.ts", "src/core.ts", "src/model.ts", "src/constants.ts", "src/utils/index.ts"],
+    entry: {
+        "index": "src/packages/react/index.ts",
+        "core": "src/packages/core/index.ts",
+        "model": "src/packages/core/model.ts",
+        "constants": "src/packages/core/constants.ts",
+        "utils/index": "src/packages/core/utils/index.ts",
+    },
     format: ["esm"],
     dts: true,
     sourcemap: true,
@@ -15,14 +21,14 @@ export default defineConfig({
     esbuildPlugins: [],
     esbuildOptions: (options) => {
         options.alias = {
-            "@": "./src",
-            "@types": "./src/types/index.ts",
-            "$": "./src/store",
+            "@core": "./src/packages/core",
+            "@": "./src/packages/react",
+            "$": "./src/packages/react/store",
         };
     },
     onSuccess: async () => {
         fs.mkdirSync("dist", { recursive: true })
-        fs.cpSync("src/assets", "dist/assets", { recursive: true })
+        fs.cpSync("src/packages/core/assets", "dist/assets", { recursive: true })
         execSync('npm run postbuild', { stdio: 'inherit' })
     },
     watch: process.env.WATCH === "1",

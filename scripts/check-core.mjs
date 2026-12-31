@@ -1,28 +1,18 @@
-// Lists every file reachable from src/core.ts or src/model.ts that still depends on React.
-import { build } from 'esbuild'
-import { readFileSync } from 'node:fs'
+// Lists every file in src/packages/core that depends on React or on the React package.
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const root = fileURLToPath(new URL('..', import.meta.url))
+const core = fileURLToPath(new URL('../src/packages/core', import.meta.url))
 
 // 'zustand' is React-bound, but 'zustand/vanilla' and 'zustand/middleware/*' are not.
-const REACT_IMPORT = /from\s+['"](react|react-dom|zustand)(\/client|\/jsx-runtime)?['"]/
+// '@/' and '$' are the React package's own aliases.
+const REACT_IMPORT = /(?:from|import)\s*\(?\s*['"]((?:react|react-dom|zustand)(?:\/client|\/jsx-runtime)?|\$|@\/[^'"]*|(?:\.\.\/)+react(?:\/[^'"]*)?)['"]/
 
-const { metafile } = await build({
-    absWorkingDir: root,
-    entryPoints: ['src/core.ts', 'src/model.ts'],
-    outdir: 'dist',
-    bundle: true,
-    format: 'esm',
-    packages: 'external',
-    alias: { '@': './src', $: './src/store' },
-    metafile: true,
-    write: false,
-    logLevel: 'error',
-})
+const files = readdirSync(core, { recursive: true }).filter((file) => /\.tsx?$/.test(file) && !/\.spec\.tsx?$/.test(file))
 
-const offenders = Object.keys(metafile.inputs)
-    .map((file) => [file, readFileSync(`${root}/${file}`, 'utf8').match(REACT_IMPORT)?.[1]])
+const offenders = files
+    .map((file) => [file, readFileSync(join(core, file), 'utf8').match(REACT_IMPORT)?.[1]])
     .filter(([, dependency]) => dependency)
 
 if (offenders.length > 0) {

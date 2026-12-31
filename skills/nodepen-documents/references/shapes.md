@@ -1,6 +1,6 @@
 # Shapes
 
-The source of truth is `src/types` in the NodePen checkout.
+The source of truth is `src/packages/core/types` in the NodePen checkout.
 
 ## Document
 
@@ -150,4 +150,4 @@ type DocumentSolutionData = {
 
 - `messages` appear as a bubble above components, scripts, expressions, gradients and parameters. Sliders, panels and the other special nodes don't show them.
 - A panel shows the data of the **output port that its wire comes from**, so fill in the outputs and not only the inputs.
-- `solutionModelUrl` is the url of a JSON file with the geometry, in the display format of `@selvajs/visualization`. Rhino `.3dm` files don't work here. `nuxt/.playground/app/model.ts` in the checkout has a small example with curves.
+- `solutionModelUrl` is the url of a JSON file with the geometry, in the display format of `@selvajs/visualization`. Rhino `.3dm` files don't work here. `src/packages/nuxt/.playground/app/model.ts` in the checkout has a small example with curves.

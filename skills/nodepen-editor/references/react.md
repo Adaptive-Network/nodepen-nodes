@@ -40,6 +40,6 @@ export function Editor({ initial, templates }: { initial: Document; templates: N
 - `solution` and `attachments` are required. Pass `null` and an empty object if you have none.
 - Keep `document`, `templates`, `solution` and `attachments` stable between renders. A new object loads again.
 - The app holds the history: answer `onUndo` and `onRedo` by changing `document`.
-- `flags` turns parts on and off, such as `{ isEditable: false }` or `{ hideInterface: true }`. `features` does the same for buttons, such as `{ enableShareButton: false }`. The lists are in `src/types/App.ts` in the checkout.
-- All callbacks are in `NodesAppCallbacks` in `src/store/state.ts`.
+- `flags` turns parts on and off, such as `{ isEditable: false }` or `{ hideInterface: true }`. `features` does the same for buttons, such as `{ enableShareButton: false }`. The lists are in `src/packages/core/types/App.ts` in the checkout.
+- All callbacks are in `NodesAppCallbacks` in `src/packages/core/store/state.ts`.
 - Themes work through the same CSS variables as in the Nuxt layer. The classes in `app.config.ts` and replacing components are for Nuxt only.

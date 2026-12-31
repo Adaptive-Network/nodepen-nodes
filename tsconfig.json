@@ -1,6 +1,7 @@
 {
     "include": [
-        "src/**/*"
+        "src/packages/core/**/*",
+        "src/packages/react/**/*"
     ],
     "exclude": [
         "dist",
@@ -8,17 +9,20 @@
         "src/**/*.spec.ts"
     ],
     "compilerOptions": {
-        "rootDir": "src",
+        "rootDir": "src/packages",
         "outDir": "dist",
         "paths": {
-            "@/*": [
-                "./src/*"
+            "@core": [
+                "./src/packages/core/index.ts"
             ],
-            "@/types": [
-                "./src/types/index.ts"
+            "@core/*": [
+                "./src/packages/core/*"
+            ],
+            "@/*": [
+                "./src/packages/react/*"
             ],
             "$": [
-                "./src/store"
+                "./src/packages/react/store"
             ],
         },
         "lib": [

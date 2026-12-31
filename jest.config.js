@@ -3,7 +3,7 @@
 module.exports = {
     // collectCoverage: true,
     collectCoverageFrom: [
-        'src/**/*.{ts,tsx}'
+        'src/packages/{core,react}/**/*.{ts,tsx}'
     ],
     coveragePathIgnorePatterns: [
         'constants.ts',
@@ -11,13 +11,14 @@ module.exports = {
         'types.ts'
     ],
     moduleNameMapper: {
-        '^@/types$': '<rootDir>/src/types/index.ts',
-        '^@/(.*)$': '<rootDir>/src/$1',
-        '^\\$$': '<rootDir>/src/store'
+        '^@core$': '<rootDir>/src/packages/core/index.ts',
+        '^@core/(.*)$': '<rootDir>/src/packages/core/$1',
+        '^@/(.*)$': '<rootDir>/src/packages/react/$1',
+        '^\\$$': '<rootDir>/src/packages/react/store'
     },
     modulePathIgnorePatterns: [
         '<rootDir>/dist/',
-        '<rootDir>/nuxt/'
+        '<rootDir>/src/packages/nuxt/'
     ],
     preset: 'ts-jest',
     testEnvironment: 'node',

@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const dist = path.resolve(__dirname, 'dist');
-const theme = path.resolve(__dirname, 'src/theme');
+const theme = path.resolve(__dirname, 'src/packages/core/theme');
 
 const inLayer = (css) => `@layer nodes {\n${css}\n}`;
 
