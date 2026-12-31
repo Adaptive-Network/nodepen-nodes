@@ -1,7 +1,10 @@
-# Publishes core, React and Nuxt to GitHub Packages. Only runs when someone starts it from the Actions tab.
+# Publishes core, React and Nuxt to GitHub Packages when someone publishes a GitHub release.
+# The release's tag has to be the version in the packages, such as v1.2.0.
 name: publish
 
-on: workflow_dispatch
+on:
+  release:
+    types: [published]
 
 permissions:
   contents: read
@@ -19,11 +22,30 @@ jobs:
           node-version: 24
           registry-url: https://npm.pkg.github.com
           scope: "@adaptive-network"
+      - name: Check that the release matches the packages
+        id: release
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+        run: |
+          npm_tag=$(node scripts/check-release.mjs "$TAG" "$PRERELEASE")
+          echo "npm_tag=$npm_tag" >> "$GITHUB_OUTPUT"
       - run: npm ci
       - run: npm run build
       - run: npm run typecheck
       - run: npm run check:core && npm test
       # Core goes first, because the other two need that exact version of it.
-      - run: npm publish -w src/packages/core -w src/packages/react -w src/packages/nuxt
+      # What is already published is skipped, so a run that failed halfway can be run again.
+      - name: Publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TAG: ${{ steps.release.outputs.npm_tag }}
+        run: |
+          for folder in core react nuxt; do
+            package=$(node -p "const p = require('./src/packages/$folder/package.json'); p.name + '@' + p.version")
+            if npm view "$package" version > /dev/null 2>&1; then
+              echo "$package is already published"
+            else
+              npm publish -w "src/packages/$folder" --tag "$NPM_TAG"
+            fi
+          done
