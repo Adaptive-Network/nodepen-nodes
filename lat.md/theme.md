@@ -30,6 +30,8 @@ All theme CSS sits in `@layer nodes`, so an app's normal CSS wins without `!impo
 
 Sizes that the layout depends on, such as font sizes and port spacing, are attributes set by components. Changing them in CSS would move text away from the ports that the shared maths placed.
 
+Corners are only looks, so variables such as `--np-node-radius` set them. That is why [[nuxt/app/components/NodePenNodeBody.vue]] draws a node as a rectangle: CSS can round one, but it cannot change part of a path.
+
 ## Port icons
 
 React draws port icons as components, and the Nuxt layer uses the same shapes as SVG strings in [[src/theme/portTypeGlyphs.ts#PORT_TYPE_GLYPHS]]. A test fails and prints the new markup when the two differ.

@@ -114,7 +114,7 @@ There are three ways, and each works without the others.
 }
 ```
 
-The base variables are in [`tokens.css`](../src/theme/tokens.css) and the parts in [`parts.css`](../src/theme/parts.css) and [`popups.css`](../src/theme/popups.css). They sit in the `nodes` CSS layer, so your normal CSS wins without `!important`. For the dark preset, add the class `np-theme-dark` to `<html>`.
+The base variables are in [`tokens.css`](../src/theme/tokens.css) and the parts in [`parts.css`](../src/theme/parts.css) and [`popups.css`](../src/theme/popups.css). A radius needs a unit, such as `12px`, and node corners look best up to about `20px`, because ports stay where they are. The variables sit in the `nodes` CSS layer, so your normal CSS wins without `!important`. For the dark preset, add the class `np-theme-dark` to `<html>`.
 
 **2. Classes.** Every part has a fixed class, such as `np-node-body`. You can add your own next to it:
 
@@ -132,7 +132,8 @@ export default defineAppConfig({
 | Group | What it is | Some of its variables |
 | --- | --- | --- |
 | `editor`, `region` | The canvas, the selection rectangle | `--np-canvas-fill` |
-| `node`, `wire` | Nodes and wires | `--np-node-fill`, `--np-wire-stroke` |
+| `node`, `wire` | Nodes and wires | `--np-node-fill`, `--np-node-radius`, `--np-node-label-radius`, `--np-wire-stroke` |
+| `control`, `group` | The boxes inside nodes, such as a slider's value, and groups | `--np-control-radius`, `--np-group-radius` |
 | `panels`, `sidebar` | The side panels: where they are, and what is in them | `--np-sidebar-fill` |
 | `library`, `people` | The libraries and the list of people. They take the colours of `sidebar` | `--np-people-text` |
 | `presence` | Other people's cursors and selections | `--np-presence-cursor-stroke`, `--np-presence-strength` |

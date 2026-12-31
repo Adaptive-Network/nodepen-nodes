@@ -72,6 +72,25 @@
     stroke-width: var(--np-node-stroke-width, 2);
 }
 
+/* Corners. The components also have these sizes as attributes, for browsers without `rx` in css. */
+.np-node-box,
+.np-node-provisional,
+.np-cluster-label {
+    rx: var(--np-node-radius, 7px);
+}
+
+[data-node-type='relay'] > .np-node-box {
+    rx: var(--np-node-radius, 4px);
+}
+
+.np-node-label,
+.np-cluster-preview,
+.np-cluster-preview-border,
+.np-cluster-preview-inset,
+.np-cluster-preview-clip {
+    rx: var(--np-node-label-radius, 7px);
+}
+
 /* The two lines on the right of a parameter, which only show while the pointer is on it. */
 .np-node-resize > * {
     visibility: hidden;
@@ -253,6 +272,11 @@
 [data-clickable],
 [data-clickable] > .np-control-box {
     cursor: pointer;
+}
+
+/* The boxes inside a node. */
+rect:is(.np-control-target, .np-panel-target, .np-control-box[rx]) {
+    rx: var(--np-control-radius, 4px);
 }
 
 /* Panel */
@@ -474,6 +498,13 @@
 }
 
 /* Group. Its own colour is saved in the document, as `--np-group-color`. */
+.np-group-backdrop,
+.np-group-fill,
+.np-group-border,
+.np-group-label {
+    rx: var(--np-group-radius, 6px);
+}
+
 .np-group-backdrop {
     fill: var(--np-group-backdrop-fill, var(--np-canvas));
     fill-opacity: 0.5;
