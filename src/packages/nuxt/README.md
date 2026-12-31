@@ -4,6 +4,8 @@ A Vue version of the NodePen editor. It shares its store and its theme with the 
 
 The React version's home bar, profile button, agent panel and tests panel are not in this layer. The document's name is in the Info panel, and you can add panels of your own.
 
+How data flows in and out of the editor, and how to run scripts, is in the [main README](../../../README.md#how-the-editor-works).
+
 ## Run the playground
 
 ```sh

@@ -2,6 +2,8 @@
 
 What every version of the NodePen editor shares: the store, document types, layout maths, theme and 3D view. It has no React or Vue in it. The [React](../react) and [Nuxt](../nuxt) packages are built on it.
 
+How data flows in and out of the editor, and how to run scripts, is in the [main README](../../../README.md#how-the-editor-works).
+
 You only need to install it yourself to work with documents in code, or to build another version of the editor. If your app also has `nodepen-react` or `nodepen-nuxt`, use the same version of all of them, because two cores would mean two stores.
 
 | Import | What it has |

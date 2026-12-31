@@ -2,6 +2,8 @@
 
 The NodePen editor for React 19. It is built on [`nodepen-core`](../core), which npm installs with it.
 
+How data flows in and out of the editor, and how to run scripts, is in the [main README](../../../README.md#how-the-editor-works).
+
 ```sh
 npm install @adaptive-network/nodepen-react
 ```
