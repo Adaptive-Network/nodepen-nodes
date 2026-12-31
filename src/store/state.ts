@@ -1,4 +1,3 @@
-import React from 'react'
 import { freeze } from 'immer'
 import type * as NodePen from '@/types'
 import type { ContextMenu, Tooltip } from '@/views/document-view/layers/transient-element-overlay/types'
@@ -6,6 +5,11 @@ import type { NodePortReference, WireEditMode } from '@/types'
 import type { ModelGeometryType } from '@/types/geometry'
 import type { InterfacePanelTarget } from '@/types/Interface'
 import { DEFAULT_DOCUMENT_PREFERENCES } from '@/constants'
+
+/** Same shape as a React ref, so React can fill it directly and Vue can assign `current`. */
+export type ElementRef<T> = { current: T }
+
+const createElementRef = () => ({ current: null })
 
 export type NodesAppState = {
     document: NodePen.Document
@@ -119,23 +123,23 @@ export type NodesAppState = {
     registry: {
         /** Performance optimization: kept in sync by `addDocumentNode`/`removeDocumentNode`/`setDocumentNodes` */
         documentNodeIds: string[]
-        canvasRoot: React.RefObject<HTMLDivElement | null>
-        numberSliderInputRef: React.RefObject<HTMLInputElement | null>
+        canvasRoot: ElementRef<HTMLDivElement | null>
+        numberSliderInputRef: ElementRef<HTMLInputElement | null>
         contextMenus: {
             [menuKey: string]: ContextMenu
         }
         documentControls: {
             activeDrawer: 'components' | 'params' | null
         }
-        dialogRoot: React.RefObject<HTMLDivElement | null>
+        dialogRoot: ElementRef<HTMLDivElement | null>
         shadows: {
-            containerRef: React.RefObject<HTMLDivElement | null> | null
+            containerRef: ElementRef<HTMLDivElement | null> | null
             proxyRefs: {
-                [proxyKey: string]: React.RefObject<HTMLDivElement | null>
+                [proxyKey: string]: ElementRef<HTMLDivElement | null>
             }
             targets: {
                 [shadowId: string]: {
-                    ref: React.RefObject<HTMLDivElement | null>
+                    ref: ElementRef<HTMLDivElement | null>
                     /** The optional alternate element to observe for resize. */
                     resizeProxyKey?: string
                 }
@@ -191,9 +195,9 @@ export type NodesAppState = {
             }
         }
         wires: {
-            underlayContainerRef: React.RefObject<SVGGElement | null>
+            underlayContainerRef: ElementRef<SVGGElement | null>
             underlayContainerReady: boolean
-            maskRef: React.RefObject<SVGMaskElement | null>
+            maskRef: ElementRef<SVGMaskElement | null>
             maskReady: boolean
             live: {
                 /** The current position of the cursor pointer in page space. */
@@ -219,18 +223,18 @@ export type NodesAppState = {
             }
         }
         annotations: {
-            overlayContainerRef: React.RefObject<SVGGElement | null>
+            overlayContainerRef: ElementRef<SVGGElement | null>
             overlayContainerReady: boolean
-            underlayContainerRef: React.RefObject<SVGGElement | null>
+            underlayContainerRef: ElementRef<SVGGElement | null>
             underlayContainerReady: boolean
-            nodeLabelsContainerRef: React.RefObject<SVGGElement | null>
+            nodeLabelsContainerRef: ElementRef<SVGGElement | null>
             nodeLabelsContainerReady: boolean
         }
         agent: {
             bubbles: {
                 [bubbleId: string]: {
                     type: 'ask' | 'edit'
-                    ref: React.RefObject<HTMLDivElement | null>
+                    ref: ElementRef<HTMLDivElement | null>
                     position: {
                         x: number
                         y: number
@@ -239,7 +243,7 @@ export type NodesAppState = {
                 }
             }
         }
-        interface: Record<InterfacePanelTarget, React.RefObject<HTMLDivElement | null> | null>
+        interface: Record<InterfacePanelTarget, ElementRef<HTMLDivElement | null> | null>
     }
     callbacks: NodesAppCallbacks
 }
@@ -480,17 +484,17 @@ export const initialState: NodesAppState = {
     },
     registry: {
         documentNodeIds: [],
-        canvasRoot: React.createRef<HTMLDivElement>(),
-        numberSliderInputRef: React.createRef<HTMLInputElement>(),
+        canvasRoot: createElementRef(),
+        numberSliderInputRef: createElementRef(),
         contextMenus: {},
         documentControls: {
             activeDrawer: null
         },
-        dialogRoot: React.createRef<HTMLDivElement>(),
+        dialogRoot: createElementRef(),
         shadows: {
             containerRef: null,
             proxyRefs: {
-                controls: React.createRef<HTMLDivElement>(),
+                controls: createElementRef(),
             },
             targets: {},
         },
@@ -517,9 +521,9 @@ export const initialState: NodesAppState = {
         tooltips: {},
         views: {},
         wires: {
-            underlayContainerRef: React.createRef<SVGGElement>(),
+            underlayContainerRef: createElementRef(),
             underlayContainerReady: false,
-            maskRef: React.createRef<SVGMaskElement>(),
+            maskRef: createElementRef(),
             maskReady: false,
             live: {
                 cursor: null,
@@ -529,11 +533,11 @@ export const initialState: NodesAppState = {
             },
         },
         annotations: {
-            overlayContainerRef: React.createRef<SVGGElement>(),
+            overlayContainerRef: createElementRef(),
             overlayContainerReady: false,
-            underlayContainerRef: React.createRef<SVGGElement>(),
+            underlayContainerRef: createElementRef(),
             underlayContainerReady: false,
-            nodeLabelsContainerRef: React.createRef<SVGGElement>(),
+            nodeLabelsContainerRef: createElementRef(),
             nodeLabelsContainerReady: false,
         },
         agent: {
@@ -541,8 +545,8 @@ export const initialState: NodesAppState = {
         },
         interface: {
             agent: null,
-            controls: React.createRef<HTMLDivElement>(),
-            versions: React.createRef<HTMLDivElement>(),
+            controls: createElementRef(),
+            versions: createElementRef(),
             tests: null
         }
     },

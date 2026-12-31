@@ -1,4 +1,4 @@
-import { useStore } from '$'
+import { store } from '@/store/vanilla'
 import type * as NodePen from '@/types'
 import { CLUSTER_TEMPLATE } from '../clusters/clusterTemplate'
 
@@ -11,5 +11,5 @@ export const tryGetTemplate = (templateId: string): NodePen.NodeTemplate | undef
         }
     }
 
-    return useStore.getState().templates[templateId]
+    return store.getState().templates[templateId]
 }
