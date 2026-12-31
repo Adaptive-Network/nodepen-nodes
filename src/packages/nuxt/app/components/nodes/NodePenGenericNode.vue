@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { DocumentNode, GenericConfiguration, NodeTemplate } from '@nodepen/nodes/core'
+import type { DocumentNode, GenericConfiguration, NodeTemplate } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 
 const props = defineProps<{ node: DocumentNode; template: NodeTemplate }>()

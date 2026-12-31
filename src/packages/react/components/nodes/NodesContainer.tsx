@@ -2,7 +2,7 @@ import React from 'react'
 import { useStore } from '$'
 
 import { GenericNode } from './generic-node'
-import { getNodeTypeForTemplate } from '@core/utils/templates/getNodeTypeForTemplate'
+import { getNodeTypeForTemplate, tryGetTemplate } from '@adaptive-network/nodepen-core'
 import { GenericParameter } from './generic-parameter'
 import NumberSlider from './number-slider/NumberSlider'
 import MDSlider from './md-slider/MDSlider'
@@ -17,7 +17,6 @@ import { Cluster } from './cluster'
 import { Expression } from './expression'
 import { ScriptNode } from './script'
 import { useFlag } from '@/hooks/useFlag'
-import { tryGetTemplate } from '@core/utils/templates/tryGetTemplate'
 
 const NodesContainer = (): React.ReactElement | null => {
     const nodeIds = useStore((store) => store.registry.documentNodeIds)

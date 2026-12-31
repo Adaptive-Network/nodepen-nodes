@@ -97,12 +97,12 @@ A component in the app replaces the layer's one of the same name. Put it **direc
 - `NodePenNodeLabel.vue` is the name in the middle of each node.
 - `NodePenPanel.vue`, `NodePenNumberSlider.vue` and so on are one type of node each.
 
-Copy the original from `src/packages/nuxt/app/components` in the checkout and change that, and keep the same props. In the copy, change the relative imports: composables are auto-imported in the app, and types and helpers come from `@nodepen/nodes/core`. Files in the layer's `lib` folder are not auto-imported.
+Copy the original from `src/packages/nuxt/app/components` in the checkout and change that, and keep the same props. In the copy, change the relative imports: composables are auto-imported in the app, and types and helpers come from `@adaptive-network/nodepen-core`. Files in the layer's `lib` folder are not auto-imported.
 
 ```vue
 <!-- app/components/NodePenColorSwatch.vue -->
 <script setup lang="ts">
-import type { DocumentNode } from '@nodepen/nodes/core'
+import type { DocumentNode } from '@adaptive-network/nodepen-core'
 
 defineProps<{ node: DocumentNode }>()
 </script>

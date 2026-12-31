@@ -11,7 +11,7 @@ import {
     saveDocument,
     store,
     tryGetTemplate,
-} from '@nodepen/nodes/core'
+} from '@adaptive-network/nodepen-core'
 import type {
     DocumentNode,
     GenericConfiguration,
@@ -20,7 +20,7 @@ import type {
     NodeTemplate,
     PortAccess,
     ValueListConfig,
-} from '@nodepen/nodes/core'
+} from '@adaptive-network/nodepen-core'
 import type { FormName, MenuTarget } from '../composables/useNodesPopup'
 import { editGroup, editNode, pickFile } from './edit'
 import type { FlagName, IconName } from './icons'

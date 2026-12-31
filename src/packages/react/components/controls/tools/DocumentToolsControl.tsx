@@ -4,9 +4,8 @@ import DocumentViewToggle from './DocumentViewToggle'
 import DocumentMetadata from './DocumentMetadata'
 import DocumentModelSlider from './DocumentModelSlider'
 import { useDocumentRef, useImperativeEvent } from '@/hooks'
-import { targetIsChildOf } from '@core/utils/dom/targetIsChildOf'
+import { targetIsChildOf, COLORS } from '@adaptive-network/nodepen-core'
 import { useDispatch, useStore } from '@/store'
-import { COLORS } from '@core/constants'
 import { CircleButton } from '@/components/layout/CircleButton'
 
 type ReducerState = {

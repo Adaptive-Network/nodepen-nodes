@@ -1,10 +1,8 @@
-import type * as NodePen from '@core/types'
-import { COLORS, DIMENSIONS } from '@core/constants'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { COLORS, DIMENSIONS, getDomainParameter, getDomainValue, remap, clamp } from '@adaptive-network/nodepen-core'
 import { useNodeInternalState } from '../../context/node-state'
-import { getDomainParameter, getDomainValue, remap } from '@core/utils/numerics/domain'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { usePageSpaceToWorldSpace, useTextLength } from '@/hooks'
-import { clamp } from '@core/utils'
 
 const { NODE_INTERNAL_PADDING, NODE_PORT_RADIUS, NODE_VALUE_FONT_SIZE } = DIMENSIONS
 

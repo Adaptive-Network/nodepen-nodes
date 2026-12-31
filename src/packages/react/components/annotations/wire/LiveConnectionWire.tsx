@@ -1,5 +1,5 @@
 import React from 'react'
-import type { NodePortReference } from '@core/types'
+import type { NodePortReference } from '@adaptive-network/nodepen-core'
 import { useStore } from '$'
 import { useNodeAnchorPosition } from '@/hooks'
 import { usePageSpaceToWorldSpace } from '@/hooks'

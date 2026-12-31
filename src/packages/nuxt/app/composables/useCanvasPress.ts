@@ -1,6 +1,6 @@
 import { onMounted, onScopeDispose } from 'vue'
-import { getNodeTypeForTemplate, store, tryGetTemplate } from '@nodepen/nodes/core'
-import type { NodePenNodeType } from '@nodepen/nodes/core'
+import { getNodeTypeForTemplate, store, tryGetTemplate } from '@adaptive-network/nodepen-core'
+import type { NodePenNodeType } from '@adaptive-network/nodepen-core'
 import type { FormName, MenuTarget } from './useNodesPopup'
 import { useNodesPopup } from './useNodesPopup'
 

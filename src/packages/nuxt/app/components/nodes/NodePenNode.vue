@@ -6,7 +6,7 @@ import {
     PARAMS,
     store,
     tryGetTemplate,
-} from '@nodepen/nodes/core'
+} from '@adaptive-network/nodepen-core'
 import { useNodePosition } from '../../composables/useNodePosition'
 import { useNodesStore } from '../../composables/useNodesStore'
 import { useSelectionDrag } from '../../composables/useSelectionDrag'

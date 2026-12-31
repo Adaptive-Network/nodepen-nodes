@@ -1,8 +1,7 @@
 import { CircleButton } from '@/components/layout/CircleButton'
 import { AgentIcon } from '@/components/icons/AgentIcon'
-import { COLORS } from '@core/constants'
+import { COLORS, clamp } from '@adaptive-network/nodepen-core'
 import { useCallbacks, useStore } from '@/store'
-import { clamp } from '@core/utils/numerics'
 import React, { useCallback } from 'react'
 import { shallow } from 'zustand/shallow'
 

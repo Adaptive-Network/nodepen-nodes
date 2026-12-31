@@ -1,4 +1,4 @@
-import { STYLES } from "@core/constants"
+import { STYLES } from '@adaptive-network/nodepen-core'
 import { MenuButton } from "../../../common"
 
 type Props = {

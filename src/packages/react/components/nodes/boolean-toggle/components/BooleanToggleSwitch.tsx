@@ -1,11 +1,10 @@
 import type React from 'react'
-import type * as NodePen from '@core/types'
-import { COLORS, DIMENSIONS } from '@core/constants'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { COLORS, DIMENSIONS, getBooleanToggleConfig } from '@adaptive-network/nodepen-core'
 import { useNodeInternalState } from '../../context/node-state'
 import { useDraggableNode, useSelectableNode } from '../../hooks'
 import { useIsEditable } from '@/hooks/useIsEditable'
 import { useCallback } from 'react'
-import { getBooleanToggleConfig } from '@core/utils/nodes/getControlConfigs'
 
 const { NODE_INTERNAL_PADDING, BOOLEAN_TOGGLE_SWITCH_SIZE } = DIMENSIONS
 

@@ -1,8 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { COLORS } from '@core/constants'
+import { COLORS, saveDocument } from '@adaptive-network/nodepen-core'
 import { useDispatch, useStore } from '@/store'
 import { useIsEditable } from '@/hooks/useIsEditable'
-import { saveDocument } from '@core/store/utils/saveDocument'
 
 export const DocumentInfoIcon = ({ className = 'np-size-4' }: { className?: string }) => (
     <svg aria-hidden="true" fill="none" strokeWidth={2} stroke={COLORS.DARK} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className={className}>

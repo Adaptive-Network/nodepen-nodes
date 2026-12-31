@@ -1,10 +1,8 @@
 import { CircleButton } from '@/components/layout/CircleButton'
-import { COLORS } from '@core/constants'
+import { COLORS, saveDocument, getLanguageLabel } from '@adaptive-network/nodepen-core'
 import { useFlag } from '@/hooks/useFlag'
 import { useIsEditable } from '@/hooks/useIsEditable'
 import { useCallbacks, useDispatch, useStore } from '@/store'
-import { saveDocument } from '@core/store/utils/saveDocument'
-import { getLanguageLabel } from '@core/utils/documents/getLanguageLabel'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 
 const ActiveDocumentControl = () => {

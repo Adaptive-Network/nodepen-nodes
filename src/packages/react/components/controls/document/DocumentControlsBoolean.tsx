@@ -1,9 +1,7 @@
 import { useCallback } from 'react'
-import { COLORS } from '@core/constants'
+import { COLORS, createSingleValue, getDataTreeSummary, tryGetSingleValue, expireSolution } from '@adaptive-network/nodepen-core'
 import { useDispatch } from '@/store'
 import { usePortValues } from '@/hooks'
-import { createSingleValue, getDataTreeSummary, tryGetSingleValue } from '@core/utils/data-trees'
-import { expireSolution } from '@core/store/utils'
 
 type DocumentControlsBooleanProps = {
     nodeInstanceId: string

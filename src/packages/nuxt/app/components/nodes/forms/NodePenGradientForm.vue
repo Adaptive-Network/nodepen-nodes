@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, shallowRef, useId, useTemplateRef } from 'vue'
-import { clamp, DIMENSIONS, getGradientColorAtPosition, hexToRgb, rgbToHex } from '@nodepen/nodes/core'
-import type { DocumentNode, GradientConfig, GradientGrip } from '@nodepen/nodes/core'
+import { clamp, DIMENSIONS, getGradientColorAtPosition, hexToRgb, rgbToHex } from '@adaptive-network/nodepen-core'
+import type { DocumentNode, GradientConfig, GradientGrip } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../../composables/useNodePenUi'
 import { editNode } from '../../../lib/edit'
 import { ICONS } from '../../../lib/icons'

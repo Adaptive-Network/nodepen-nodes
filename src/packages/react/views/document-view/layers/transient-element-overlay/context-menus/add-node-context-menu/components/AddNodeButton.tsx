@@ -1,10 +1,9 @@
 import React, { useCallback, useRef } from 'react'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useLongHover, usePageSpaceToOverlaySpace } from '@/hooks'
 import { MenuButton } from '../../../common'
-import { getIconAsImage, applyFallbackIcon } from '@core/utils/templates'
+import { getIconAsImage, applyFallbackIcon, KEYS } from '@adaptive-network/nodepen-core'
 import { useDispatch } from '@/store'
-import { KEYS } from '@core/constants'
 
 type AddNodeButtonProps = {
   template: NodePen.NodeTemplate

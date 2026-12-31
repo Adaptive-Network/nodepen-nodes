@@ -1,7 +1,7 @@
 import { onScopeDispose, shallowRef, watch } from 'vue'
 import type { ShallowRef } from 'vue'
-import { store } from '@nodepen/nodes/core'
-import type { NodesAppStore } from '@nodepen/nodes/core'
+import { store } from '@adaptive-network/nodepen-core'
+import type { NodesAppStore } from '@adaptive-network/nodepen-core'
 
 // @lat: [[store#Subscriptions in Vue]]
 /**

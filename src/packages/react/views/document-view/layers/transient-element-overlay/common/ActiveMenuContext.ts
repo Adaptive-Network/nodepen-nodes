@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext } from 'react'
 import { useDispatch, useStore } from '$'
-import type { ContextMenu } from '@core/types/overlay'
+import type { ContextMenu } from '@adaptive-network/nodepen-core'
 
 /** The entry in `registry.contextMenus` that is being drawn, for whatever is inside it. */
 export const ActiveMenuContext = createContext<{ key: string; menu: ContextMenu } | null>(null)

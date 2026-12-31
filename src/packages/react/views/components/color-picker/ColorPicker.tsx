@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react'
-import { COLORS } from '@core/constants'
-import { hexToRgb, rgbToHex, type RGB } from '@core/utils/color'
+import { COLORS, hexToRgb, rgbToHex } from '@adaptive-network/nodepen-core'
+import type { RGB } from '@adaptive-network/nodepen-core'
 import { ColorWheel } from './ColorWheel'
 
 type ColorPickerProps = {

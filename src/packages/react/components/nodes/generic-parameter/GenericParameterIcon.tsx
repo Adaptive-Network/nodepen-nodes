@@ -1,10 +1,9 @@
 import React, { useCallback } from 'react'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useStore } from '$'
-import { COLORS } from '@core/constants'
+import { COLORS, getGenericParameterPortTemplate } from '@adaptive-network/nodepen-core'
 import { PortTypeIcon } from '@/components/icons'
 import { useNodeInternalState } from '../context/node-state'
-import { getGenericParameterPortTemplate } from '@core/utils/templates/getGenericParameterDefinition'
 
 type GenericParameterIconProps = {
     node: NodePen.DocumentNode,

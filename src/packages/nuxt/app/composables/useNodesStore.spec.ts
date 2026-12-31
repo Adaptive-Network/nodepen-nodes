@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { effectScope, isReactive, ref } from 'vue'
-import { store } from '@nodepen/nodes/core'
+import { store } from '@adaptive-network/nodepen-core'
 import { useNodesStore } from './useNodesStore'
 
 const { apply } = store.getState().dispatch

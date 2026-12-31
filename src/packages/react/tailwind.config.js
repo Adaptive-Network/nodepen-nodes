@@ -1,4 +1,4 @@
-// Colours come from src/packages/core/theme/tokens.css. `np-text-dark/60` still works, by mixing with transparent.
+// Colours come from ../core/theme/tokens.css. `np-text-dark/60` still works, by mixing with transparent.
 const token = (name) => ({ opacityValue }) =>
   opacityValue === undefined || String(opacityValue).startsWith('var(')
     ? `var(--np-${name})`
@@ -6,7 +6,7 @@ const token = (name) => ({ opacityValue }) =>
 
 module.exports = {
   prefix: "np-",
-  content: ["./src/packages/react/**/*.tsx"],
+  content: ["./*.tsx", "./{components,hooks,store,utils,views}/**/*.tsx"],
   theme: {
     colors: {
       "dark": token('ink'),

@@ -1,5 +1,5 @@
 import { useCallback, useState, type RefCallback } from 'react'
-import { watchTextLength } from '@core/utils/dom/watchTextLength'
+import { watchTextLength } from '@adaptive-network/nodepen-core'
 
 /** A ref for a `<text>` that shows `text`, and how long it is in the theme's font. */
 export const useTextLength = (text: string | undefined): [ref: RefCallback<SVGTextElement>, length: number] => {

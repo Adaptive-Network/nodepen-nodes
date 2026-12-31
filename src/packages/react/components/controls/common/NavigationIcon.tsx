@@ -1,5 +1,5 @@
 import React from 'react'
-import { COLORS } from '@core/constants'
+import { COLORS } from '@adaptive-network/nodepen-core'
 
 type NavigationIconProps = {
   d: string

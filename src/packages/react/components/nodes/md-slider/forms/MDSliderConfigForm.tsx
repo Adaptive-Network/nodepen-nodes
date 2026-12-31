@@ -1,12 +1,8 @@
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import React, { useCallback } from 'react'
 import { useForm, type SubmitHandler } from 'react-hook-form'
 import { useDispatch } from '@/store'
-import { expireSolution } from '@core/store/utils'
-import { tryGetSingleValue } from '@core/utils/data-trees'
-import { createSingleValue } from '@core/utils/data-trees/createSingleValue'
-import { clamp } from '@core/utils/numerics'
-import { COLORS } from '@core/constants'
+import { expireSolution, tryGetSingleValue, createSingleValue, clamp, COLORS } from '@adaptive-network/nodepen-core'
 
 type ConfigFormData = {
     xMin: string

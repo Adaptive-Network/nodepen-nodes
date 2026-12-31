@@ -1,11 +1,10 @@
 import React, { useCallback } from 'react'
 import { MenuItem } from '@ui-sdk/react/menu'
 import { MenuBody, MenuButton } from '../../common'
-import type { ContextMenu } from '@core/types/overlay'
-import type { PortDisconnectContextMenuContext } from '@core/types/overlay/ContextMenuContext'
+import type { ContextMenu, PortDisconnectContextMenuContext } from '@adaptive-network/nodepen-core'
 import { useDispatch } from '$'
 import { PortTypeIcon } from '@/components/icons'
-import { expireSolution } from '@core/store/utils'
+import { expireSolution } from '@adaptive-network/nodepen-core'
 import { usePortConnections, type PortConnection } from '@/hooks'
 
 type PortDisconnectContextMenuProps = {

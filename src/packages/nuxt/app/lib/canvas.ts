@@ -1,4 +1,4 @@
-import { store } from '@nodepen/nodes/core'
+import { store } from '@adaptive-network/nodepen-core'
 
 export type Point = { x: number; y: number }
 

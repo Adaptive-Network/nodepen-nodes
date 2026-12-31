@@ -1,8 +1,5 @@
 import { useStore } from '$'
-import { COLORS, PARAMS } from '@core/constants'
-import { getNodeTypeForTemplate } from '@core/utils/templates/getNodeTypeForTemplate'
-import { tryGetTemplate } from '@core/utils/templates/tryGetTemplate'
-import { getGenericParameterPortTemplate } from '@core/utils/templates/getGenericParameterDefinition'
+import { COLORS, PARAMS, getNodeTypeForTemplate, tryGetTemplate, getGenericParameterPortTemplate } from '@adaptive-network/nodepen-core'
 
 type SelectionColorData = {
     sessionColor: string

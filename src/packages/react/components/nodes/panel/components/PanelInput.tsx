@@ -1,9 +1,8 @@
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useStore } from '$'
-import { COLORS, DIMENSIONS } from '@core/constants'
+import { COLORS, DIMENSIONS, getPanelConfig } from '@adaptive-network/nodepen-core'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useNodeInternalState } from '../../context/node-state'
-import { getPanelConfig } from '@core/utils/nodes/getControlConfigs'
 
 const {
     NODE_INTERNAL_PADDING

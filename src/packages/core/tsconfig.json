@@ -1,0 +1,21 @@
+{
+    "extends": "../../../tsconfig.base.json",
+    "include": [
+        "**/*.ts"
+    ],
+    "exclude": [
+        "dist",
+        "node_modules",
+        "**/*.spec.ts"
+    ],
+    "compilerOptions": {
+        "paths": {
+            "@core": [
+                "./index.ts"
+            ],
+            "@core/*": [
+                "./*"
+            ]
+        }
+    }
+}

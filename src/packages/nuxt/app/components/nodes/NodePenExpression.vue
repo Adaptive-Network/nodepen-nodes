@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { DIMENSIONS } from '@nodepen/nodes/core'
-import type { DocumentNode, ExpressionConfig, NodeTemplate } from '@nodepen/nodes/core'
+import { DIMENSIONS } from '@adaptive-network/nodepen-core'
+import type { DocumentNode, ExpressionConfig, NodeTemplate } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { vFitText } from '../../lib/fitText'
 

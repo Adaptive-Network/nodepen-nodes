@@ -3,12 +3,9 @@ import { usePageSpaceToOverlaySpace, useWorldSpaceToPageSpace } from "@/hooks"
 import { useStore, useStoreRef } from "@/store"
 import { useEffect, useState } from "react"
 import { useLerpState } from '@/hooks/useLerpState'
-import { COLORS } from '@core/constants'
+import { COLORS, getRandomInteger, getRandomFloat, pickRandomItem, newGuid } from '@adaptive-network/nodepen-core'
 import { lerpPoint2d, useInterpolatedState } from '@/hooks/useInterpolatedState'
 import { AgentIcon } from '@/components/icons/AgentIcon'
-import { getRandomInteger } from '@core/utils/numerics'
-import { getRandomFloat, pickRandomItem } from '@core/utils/numerics/random'
-import { newGuid } from '@core/utils/common'
 
 type Props = {
     sessionId: string

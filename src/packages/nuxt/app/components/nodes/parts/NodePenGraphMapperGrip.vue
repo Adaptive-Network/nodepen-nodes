@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { clamp, DIMENSIONS } from '@nodepen/nodes/core'
-import type { GraphMapperGrip } from '@nodepen/nodes/core'
+import { clamp, DIMENSIONS } from '@adaptive-network/nodepen-core'
+import type { GraphMapperGrip } from '@adaptive-network/nodepen-core'
 import { useIsEditable } from '../../../composables/useIsEditable'
 import { useNodePenUi } from '../../../composables/useNodePenUi'
 import { usePointerDrag } from '../../../composables/usePointerDrag'

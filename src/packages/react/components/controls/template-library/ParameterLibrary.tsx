@@ -1,7 +1,7 @@
 import { useStore } from "@/store"
 import TemplateLibraryDraggable from "./TemplateLibraryDraggable"
-import { COMPONENTS } from "@core/constants"
-import type { NodeTemplate } from "@core/types"
+import { COMPONENTS } from '@adaptive-network/nodepen-core'
+import type { NodeTemplate } from '@adaptive-network/nodepen-core'
 
 export const ParameterLibrary = () => {
     const [primitiveParams, geometricParams, specialParams] = useStore((state) => {

@@ -1,4 +1,4 @@
-import { NodesAppPanel, useNodesApp } from "../dist/index.mjs"
+import { NodesAppPanel, useNodesApp } from "@adaptive-network/nodepen-react"
 
 export const Agent = () => {
     const { apply } = useNodesApp()

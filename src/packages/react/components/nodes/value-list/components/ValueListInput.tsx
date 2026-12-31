@@ -1,11 +1,10 @@
 import type React from 'react'
-import type * as NodePen from '@core/types'
-import { COLORS, DIMENSIONS } from '@core/constants'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { COLORS, DIMENSIONS, getValueListConfig } from '@adaptive-network/nodepen-core'
 import { useNodeInternalState } from '../../context/node-state'
 import { useDraggableNode, useSelectableNode } from '../../hooks'
 import { useFitText } from '@/hooks'
 import { useIsEditable } from '@/hooks/useIsEditable'
-import { getValueListConfig } from '@core/utils/nodes/getControlConfigs'
 
 const { NODE_INTERNAL_PADDING, NODE_LABEL_FONT_SIZE } = DIMENSIONS
 

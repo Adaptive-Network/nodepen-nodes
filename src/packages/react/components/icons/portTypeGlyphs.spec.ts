@@ -1,8 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { getPortTypeGlyph } from '@/components/icons/PortTypeIcon'
-import { COLORS } from '@core/constants'
-import type { DataTreeValueType } from '@core/types'
-import { PORT_TYPE_GLYPHS } from '@core/theme/portTypeGlyphs'
+import { COLORS, PORT_TYPE_GLYPHS } from '@adaptive-network/nodepen-core'
+import type { DataTreeValueType } from '@adaptive-network/nodepen-core'
 
 /** The React glyph as plain svg, with the two colours swapped for the ones that the css part sets. */
 const render = (type: string): string =>

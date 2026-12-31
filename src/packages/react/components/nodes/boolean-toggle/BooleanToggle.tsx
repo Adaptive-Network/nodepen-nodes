@@ -1,7 +1,7 @@
 import React, { useCallback } from "react"
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useDispatch, useStore } from "@/store"
-import { expireSolution } from '@core/store/utils'
+import { expireSolution, getBooleanTogglePortTemplate } from '@adaptive-network/nodepen-core'
 import { NodeInternalStateProvider, useBuildNodeInternalState } from "../context/node-state"
 import { useDebugRender, useDraggableNode, useSelectableNode } from "../hooks"
 import { GenericNodeSkeleton } from "../generic-node/components"
@@ -13,7 +13,6 @@ import { BooleanTogglePorts } from "./components/BooleanTogglePorts"
 import { GenericNodeWires } from "../wire"
 import { usePageSpaceToOverlaySpace } from "@/hooks"
 import { useRightClick } from "@/hooks/useRightClick"
-import { getBooleanTogglePortTemplate } from "@core/utils/templates/getGenericParameterDefinition"
 import { useIsEditable } from "@/hooks/useIsEditable"
 
 type BooleanToggleProps = {

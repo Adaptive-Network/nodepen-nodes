@@ -1,4 +1,4 @@
-import { handleHotkeyDown, handleHotkeyUp } from '@nodepen/nodes/core'
+import { handleHotkeyDown, handleHotkeyUp } from '@adaptive-network/nodepen-core'
 import { useDocumentEvent } from '../lib/useDocumentEvent'
 
 const isBusy = ({ key, target }: KeyboardEvent): boolean =>

@@ -1,5 +1,5 @@
 import React from "react"
-import { COLORS } from "@core/constants"
+import { COLORS } from '@adaptive-network/nodepen-core'
 
 type ModelErrorBoundaryProps = React.PropsWithChildren<{
     /** Boundary resets automatically whenever any value in this list changes (e.g. a new model url). */

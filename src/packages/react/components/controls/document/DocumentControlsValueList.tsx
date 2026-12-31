@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react'
-import type * as NodePen from '@core/types'
-import { COLORS } from '@core/constants'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { COLORS } from '@adaptive-network/nodepen-core'
 import { useDispatch } from '@/store'
 import { usePageSpaceToOverlaySpace } from '@/hooks'
 

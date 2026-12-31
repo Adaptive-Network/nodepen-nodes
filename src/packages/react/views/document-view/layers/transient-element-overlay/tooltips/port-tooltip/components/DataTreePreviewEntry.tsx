@@ -1,5 +1,5 @@
 import React from 'react'
-import type { DataTreeValue } from '@core/types'
+import type { DataTreeValue } from '@adaptive-network/nodepen-core'
 
 type DataTreePreviewEntryProps = {
   entryKey?: string | number

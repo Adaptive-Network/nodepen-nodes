@@ -1,12 +1,9 @@
 import React, { useCallback } from 'react'
-import type * as NodePen from '@core/types'
-import type { ContextMenu } from '@core/types/overlay'
-import type { GraphMapperContextMenuContext } from '@core/types/overlay/ContextMenuContext'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import type { ContextMenu, GraphMapperContextMenuContext } from '@adaptive-network/nodepen-core'
 import { MenuBody, MenuButton, MenuDivider, MenuHeader } from '../../common'
-import { getIconAsImage, applyFallbackIcon } from '@core/utils/templates'
+import { getIconAsImage, applyFallbackIcon, STYLES, expireSolution } from '@adaptive-network/nodepen-core'
 import { useDispatch, useStore } from '$'
-import { STYLES } from '@core/constants'
-import { expireSolution } from '@core/store/utils'
 
 const GRAPH_TYPE_OPTIONS: { graphType: NodePen.GraphMapperGraphType; label: string }[] = [
     { graphType: 'linear', label: 'Linear' },

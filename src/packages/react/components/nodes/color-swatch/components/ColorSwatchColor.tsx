@@ -1,7 +1,6 @@
-import type * as NodePen from '@core/types'
-import { DIMENSIONS } from '@core/constants'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { DIMENSIONS, getColorSwatchConfig } from '@adaptive-network/nodepen-core'
 import { useNodeInternalState } from '../../context/node-state'
-import { getColorSwatchConfig } from '@core/utils/nodes/getControlConfigs'
 
 const { NODE_INTERNAL_PADDING } = DIMENSIONS
 

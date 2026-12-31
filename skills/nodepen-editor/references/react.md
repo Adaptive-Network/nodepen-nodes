@@ -2,19 +2,19 @@
 
 `<NodesApp>` needs React 19. It takes the same documents, templates and solutions as the Nuxt layer, but its events are `on…` props, and most of them get the editor's whole state.
 
-Build the checkout first (`npm install && npm run build` in its root), then install it by path:
+Set up the registry as the main skill explains, then:
 
 ```sh
-npm install ../nodepen-nodes
+npm install @adaptive-network/nodepen-react
 ```
 
-A path install is a symlink with a React of its own beside it, so make the bundler use the app's. In Vite, that is `resolve: { dedupe: ['react', 'react-dom'] }`.
+It also exports the types. For other helpers, add `@adaptive-network/nodepen-core` in the same version.
 
 ```tsx
 import { useCallback, useState } from 'react'
-import { NodesApp } from '@nodepen/nodes'
-import type { Document, DocumentAttachments, NodesAppState, NodeTemplate } from '@nodepen/nodes'
-import '@nodepen/nodes/styles.css'
+import { NodesApp } from '@adaptive-network/nodepen-react'
+import type { Document, DocumentAttachments, NodesAppState, NodeTemplate } from '@adaptive-network/nodepen-react'
+import '@adaptive-network/nodepen-react/styles.css'
 
 // Outside the component, so that its identity never changes.
 const attachments: DocumentAttachments = {}

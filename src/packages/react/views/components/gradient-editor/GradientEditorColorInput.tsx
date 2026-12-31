@@ -1,7 +1,6 @@
 import React, { useCallback, useState } from 'react'
-import type * as NodePen from '@core/types'
-import { COLORS } from '@core/constants'
-import { hexToRgb, rgbToHex } from '@core/utils/color'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { COLORS, hexToRgb, rgbToHex } from '@adaptive-network/nodepen-core'
 
 type GradientEditorColorInputProps = {
     color: NodePen.GradientGripColor | null

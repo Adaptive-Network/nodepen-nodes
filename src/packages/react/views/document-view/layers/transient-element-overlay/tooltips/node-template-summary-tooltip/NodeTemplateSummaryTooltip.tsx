@@ -1,7 +1,7 @@
 import React from 'react'
-import type { TooltipConfiguration, NodeTemplateSummaryTooltipContext } from '@core/types/overlay'
+import type { TooltipConfiguration, NodeTemplateSummaryTooltipContext } from '@adaptive-network/nodepen-core'
 import { MenuSection } from '../../common'
-import { getIconAsImage, applyFallbackIcon } from '@core/utils/templates'
+import { getIconAsImage, applyFallbackIcon } from '@adaptive-network/nodepen-core'
 import { useTooltip } from '../hooks'
 import { TooltipBody } from '../TooltipBody'
 

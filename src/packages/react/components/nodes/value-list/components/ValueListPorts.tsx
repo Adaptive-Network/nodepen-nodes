@@ -1,6 +1,6 @@
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import ValueListPort from './ValueListPort'
-import { getValueListPortTemplate } from '@core/utils/templates/getGenericParameterDefinition'
+import { getValueListPortTemplate } from '@adaptive-network/nodepen-core'
 
 type ValueListPortsProps = {
     node: NodePen.DocumentNode

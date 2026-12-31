@@ -55,7 +55,7 @@ A component inside the editor can read its state and change the document. Read w
 ```vue
 <!-- app/components/SelectionPanel.vue -->
 <script setup lang="ts">
-import { expireSolution, store } from '@nodepen/nodes/core'
+import { expireSolution, store } from '@adaptive-network/nodepen-core'
 
 const selected = useNodesStore((state) => state.registry.selection.nodes)
 
@@ -103,7 +103,7 @@ It draws `solution.solutionModelUrl` and the files in `attachments.reference_mod
 The names don't match one to one. For most fields, `presence` has the plural, by session id:
 
 ```ts
-import type { DocumentPresence } from '@nodepen/nodes/core'
+import type { DocumentPresence } from '@adaptive-network/nodepen-core'
 
 const presence: Partial<DocumentPresence> = {
     sessionId: 'me',

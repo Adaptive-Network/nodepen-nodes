@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { applyFallbackIcon, getIconAsImage } from '@nodepen/nodes/core'
-import type { NodeTemplate } from '@nodepen/nodes/core'
+import { applyFallbackIcon, getIconAsImage } from '@adaptive-network/nodepen-core'
+import type { NodeTemplate } from '@adaptive-network/nodepen-core'
 
 defineProps<{ template: NodeTemplate }>()
 </script>

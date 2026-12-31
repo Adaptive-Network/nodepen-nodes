@@ -1,7 +1,6 @@
 import { useNodeInternalState } from '@/components/nodes/context/node-state'
-import { COLORS } from '@core/constants'
-import type * as NodePen from '@core/types'
-import { getDomainValue } from '@core/utils/numerics/domain'
+import { COLORS, getDomainValue } from '@adaptive-network/nodepen-core'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { getMaskKey } from '../../utils/getMaskKey'
 
 type Props = {

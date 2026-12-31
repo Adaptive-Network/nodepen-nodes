@@ -1,7 +1,7 @@
 import { lerpPoint2d, useInterpolatedState } from "@/hooks/useInterpolatedState";
 import { useDispatch, useStore } from "@/store";
 import React, { useEffect, useMemo } from "react"
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 
 export type NodeInternalState = {
     nodeInstanceId: string

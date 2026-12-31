@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useDispatch, useStore } from '$'
-import { commitCameraAnchor } from '@core/store/utils'
+import { commitCameraAnchor } from '@adaptive-network/nodepen-core'
 
 /**
  * Keeps `camera.viewport` in sync with the container div (resize).

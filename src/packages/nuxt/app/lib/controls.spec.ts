@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { COMPONENTS, initialState, store, tryCreateSingleValue } from '@nodepen/nodes/core'
-import type { DocumentNode, NodeTemplate } from '@nodepen/nodes/core'
+import { COMPONENTS, initialState, store, tryCreateSingleValue } from '@adaptive-network/nodepen-core'
+import type { DocumentNode, NodeTemplate } from '@adaptive-network/nodepen-core'
 import { getControlEditor, getControlText, getControlType, getPortValues } from './controls'
 
 const node = (templateId: string, rest: Partial<DocumentNode> = {}) =>

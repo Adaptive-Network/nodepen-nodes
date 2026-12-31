@@ -1,5 +1,5 @@
-import { clamp, saveDocument, store } from '@nodepen/nodes/core'
-import type { DocumentNode } from '@nodepen/nodes/core'
+import { clamp, saveDocument, store } from '@adaptive-network/nodepen-core'
+import type { DocumentNode } from '@adaptive-network/nodepen-core'
 import { usePointerDrag } from './usePointerDrag'
 
 type Side = -1 | 0 | 1

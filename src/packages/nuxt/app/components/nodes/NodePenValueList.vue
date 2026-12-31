@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { DIMENSIONS, getValueListConfig } from '@nodepen/nodes/core'
-import type { DocumentNode } from '@nodepen/nodes/core'
+import { DIMENSIONS, getValueListConfig } from '@adaptive-network/nodepen-core'
+import type { DocumentNode } from '@adaptive-network/nodepen-core'
 import { useIsEditable } from '../../composables/useIsEditable'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodesPopup } from '../../composables/useNodesPopup'

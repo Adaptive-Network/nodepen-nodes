@@ -1,0 +1,29 @@
+# Publishes core, React and Nuxt to GitHub Packages. Only runs when someone starts it from the Actions tab.
+name: publish
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          scope: "@adaptive-network"
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm run check:core && npm test
+      # Core goes first, because the other two need that exact version of it.
+      - run: npm publish -w src/packages/core -w src/packages/react -w src/packages/nuxt
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

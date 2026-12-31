@@ -1,7 +1,6 @@
-import { COLORS } from "@core/constants"
+import { COLORS, distance } from '@adaptive-network/nodepen-core'
 import { useDocumentRef, useImperativeEvent } from "@/hooks"
 import { useLerpState } from "@/hooks/useLerpState"
-import { distance } from "@core/utils/numerics"
 import React, { useCallback, useRef, useState } from "react"
 import { AgentIcon } from "../icons/AgentIcon"
 import { CircleButton } from "../layout/CircleButton"

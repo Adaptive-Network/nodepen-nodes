@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DocumentNode, NodeTemplate } from '@nodepen/nodes/core'
+import type { DocumentNode, NodeTemplate } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 
 /** A named box, for a node type that the layer does not know. */

@@ -1,7 +1,7 @@
 import { useLongHover } from "@/hooks"
 import { useDispatch } from "@/store"
-import { newGuid } from "@core/utils/common"
-import type { GenericTextTooltipContext } from "@core/types/overlay/TooltipContext"
+import { newGuid } from '@adaptive-network/nodepen-core'
+import type { GenericTextTooltipContext } from '@adaptive-network/nodepen-core'
 import React, { useCallback, useEffect, useId, useRef } from "react"
 
 type Props = React.PropsWithChildren<{

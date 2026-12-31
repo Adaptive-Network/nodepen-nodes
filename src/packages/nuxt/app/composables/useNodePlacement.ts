@@ -7,8 +7,8 @@ import {
     removeDocumentNode,
     resetNodePlacement,
     store,
-} from '@nodepen/nodes/core'
-import type { NodeTemplate } from '@nodepen/nodes/core'
+} from '@adaptive-network/nodepen-core'
+import type { NodeTemplate } from '@adaptive-network/nodepen-core'
 import { fromCentre, toWorld } from '../lib/canvas'
 import type { Point } from '../lib/canvas'
 

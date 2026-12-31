@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { getWirePath } from '@nodepen/nodes/core'
-import type { DocumentPresence, NodePortReference } from '@nodepen/nodes/core'
+import { getWirePath } from '@adaptive-network/nodepen-core'
+import type { DocumentPresence, NodePortReference } from '@adaptive-network/nodepen-core'
 import { useInterpolatedPoint } from '../../composables/useInterpolatedPoint'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodePosition } from '../../composables/useNodePosition'

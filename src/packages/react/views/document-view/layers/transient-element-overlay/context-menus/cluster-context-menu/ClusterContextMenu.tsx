@@ -1,7 +1,6 @@
 import React from 'react'
 import { useStore } from '$'
-import type { ContextMenu } from '@core/types/overlay'
-import type { ClusterContextMenuContext } from '@core/types/overlay/ContextMenuContext'
+import type { ContextMenu, ClusterContextMenuContext } from '@adaptive-network/nodepen-core'
 import { MenuBody, MenuDivider } from '../../common'
 import { EditClusterButton, ViewClusterButton } from './buttons'
 

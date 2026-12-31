@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useLongHover, useNodeContextAnchorPosition, usePageSpaceToOverlaySpace } from '@/hooks'
-import { COLORS, DIMENSIONS } from '@core/constants'
+import { COLORS, DIMENSIONS } from '@adaptive-network/nodepen-core'
 import { usePort } from '../hooks'
 import { useDispatch } from '$'
 

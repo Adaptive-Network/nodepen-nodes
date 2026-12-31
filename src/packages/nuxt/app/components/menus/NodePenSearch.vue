@@ -11,7 +11,7 @@ import {
     isTemplateVisible,
     store,
     tryMatchTextSearch,
-} from '@nodepen/nodes/core'
+} from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useOpenOnMount } from '../../composables/useOpenOnMount'
 import type { NodesPopup } from '../../composables/useNodesPopup'

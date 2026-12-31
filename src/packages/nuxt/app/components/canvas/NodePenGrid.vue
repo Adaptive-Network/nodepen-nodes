@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { CAMERA } from '@nodepen/nodes/core'
+import { CAMERA } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodesStore } from '../../composables/useNodesStore'
 

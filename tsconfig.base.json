@@ -1,33 +1,8 @@
 {
-    "include": [
-        "src/packages/core/**/*",
-        "src/packages/react/**/*"
-    ],
-    "exclude": [
-        "dist",
-        "node_modules",
-        "src/**/*.spec.ts"
-    ],
     "compilerOptions": {
-        "rootDir": "src/packages",
-        "outDir": "dist",
-        "paths": {
-            "@core": [
-                "./src/packages/core/index.ts"
-            ],
-            "@core/*": [
-                "./src/packages/core/*"
-            ],
-            "@/*": [
-                "./src/packages/react/*"
-            ],
-            "$": [
-                "./src/packages/react/store"
-            ],
-        },
         "lib": [
             "DOM",
-            "ES2022",
+            "ES2022"
         ],
         "module": "esnext",
         "target": "esnext",
@@ -53,6 +28,7 @@
             "jest"
         ],
         "verbatimModuleSyntax": true,
-        "skipLibCheck": true
+        "skipLibCheck": true,
+        "noEmit": true
     }
 }

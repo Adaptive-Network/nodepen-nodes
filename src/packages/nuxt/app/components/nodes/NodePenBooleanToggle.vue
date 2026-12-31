@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { DIMENSIONS, expireSolution, getBooleanToggleConfig, store } from '@nodepen/nodes/core'
-import type { BooleanToggleConfig, DocumentNode, NodeTemplate } from '@nodepen/nodes/core'
+import { DIMENSIONS, expireSolution, getBooleanToggleConfig, store } from '@adaptive-network/nodepen-core'
+import type { BooleanToggleConfig, DocumentNode, NodeTemplate } from '@adaptive-network/nodepen-core'
 import { useIsEditable } from '../../composables/useIsEditable'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { usePress } from '../../composables/usePress'

@@ -1,8 +1,7 @@
 import { useCallback } from 'react'
-import { COLORS } from '@core/constants'
+import { COLORS, expireSolution } from '@adaptive-network/nodepen-core'
 import { useDispatch, useStore } from '@/store'
-import { expireSolution } from '@core/store/utils'
-import type { BooleanToggleConfig } from '@core/types'
+import type { BooleanToggleConfig } from '@adaptive-network/nodepen-core'
 
 type DocumentControlsBooleanToggleProps = {
     nodeInstanceId: string

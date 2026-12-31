@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { clamp, createSingleValue, tryGetSingleValue } from '@nodepen/nodes/core'
-import type { DocumentNode, MDSliderConfig } from '@nodepen/nodes/core'
+import { clamp, createSingleValue, tryGetSingleValue } from '@adaptive-network/nodepen-core'
+import type { DocumentNode, MDSliderConfig } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../../composables/useNodePenUi'
 import { parseDomain, toText } from '../../../lib/domain'
 import { editNode } from '../../../lib/edit'

@@ -1,22 +1,43 @@
 {
-    "name": "@nodepen/nuxt",
-    "private": true,
+    "name": "@adaptive-network/nodepen-nuxt",
+    "version": "1.0.0",
+    "description": "The NodePen editor as a Nuxt layer.",
+    "license": "MIT",
+    "author": "@cdriesler",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Adaptive-Network/nodepen-nodes.git",
+        "directory": "src/packages/nuxt"
+    },
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com",
+        "access": "restricted"
+    },
     "type": "module",
     "main": "./nuxt.config.ts",
+    "files": [
+        "app",
+        "nuxt.config.ts",
+        "!**/*.spec.ts"
+    ],
     "scripts": {
-        "postinstall": "nuxt prepare .playground",
         "dev": "nuxt dev .playground",
         "build": "nuxt build .playground",
         "typecheck": "nuxt typecheck .playground",
         "test": "vitest run"
     },
     "dependencies": {
+        "@adaptive-network/nodepen-core": "1.0.0",
         "@ui-sdk/core": "0.1.0-beta.26",
-        "@ui-sdk/vue": "0.1.0-beta.26",
-        "nuxt": "4.7.1",
-        "vue": "3.5.48"
+        "@ui-sdk/vue": "0.1.0-beta.26"
+    },
+    "peerDependencies": {
+        "nuxt": "^4.7.1",
+        "vue": "^3.5.48"
     },
     "devDependencies": {
+        "nuxt": "4.7.1",
+        "vue": "3.5.48",
         "typescript": "6.0.3",
         "vitest": "5.1.2",
         "vue-tsc": "3.4.5"

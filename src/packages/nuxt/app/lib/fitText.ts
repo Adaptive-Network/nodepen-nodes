@@ -1,5 +1,5 @@
 import type { ObjectDirective } from 'vue'
-import { fitText } from '@nodepen/nodes/core'
+import { fitText } from '@adaptive-network/nodepen-core'
 
 type Fitted = { text: string | null; room: number; stop: () => void }
 

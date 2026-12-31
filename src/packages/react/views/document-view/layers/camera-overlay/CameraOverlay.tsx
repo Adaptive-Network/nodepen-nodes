@@ -1,11 +1,7 @@
 import React, { useRef, useEffect, useCallback } from 'react'
 import { rafBatcher, useStore, useStoreRef, useDispatch } from '$'
-import { CAMERA } from '@core/constants'
-import { clamp } from '@core/utils/numerics'
-import { commitCameraAnchor, handleOverdrawLimit } from '@core/store/utils'
+import { CAMERA, clamp, commitCameraAnchor, handleOverdrawLimit, distance, targetIsScrollable } from '@adaptive-network/nodepen-core'
 import { usePageSpaceToOverlaySpace, usePageSpaceToWorldSpace } from '@/hooks'
-import { distance } from '@core/utils/numerics'
-import { targetIsScrollable } from '@core/utils/dom/targetIsScrollable'
 import { useIsEditable } from '@/hooks/useIsEditable'
 import { useRightClick } from '@/hooks/useRightClick'
 

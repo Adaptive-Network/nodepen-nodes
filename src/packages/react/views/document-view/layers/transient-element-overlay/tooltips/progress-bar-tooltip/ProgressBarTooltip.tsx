@@ -1,8 +1,8 @@
 import React from 'react'
-import type { TooltipConfiguration, ProgressBarTooltipContext } from '@core/types/overlay'
+import type { TooltipConfiguration, ProgressBarTooltipContext } from '@adaptive-network/nodepen-core'
 import { usePseudoShadow } from '@/views/common/pseudo-shadow'
 import { useTooltip } from '../hooks'
-import { COLORS } from '@core/constants'
+import { COLORS } from '@adaptive-network/nodepen-core'
 import { getViewIcon } from '@/utils/icons'
 
 type ProgressBarTooltipProps = {

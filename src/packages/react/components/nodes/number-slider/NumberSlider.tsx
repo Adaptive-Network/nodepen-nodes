@@ -1,4 +1,4 @@
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useDispatch, useStore } from '$'
 import { useDebugRender, useDraggableNode, useSelectableNode } from '../hooks'
 import React, { useCallback, useRef, useState } from 'react'
@@ -13,12 +13,10 @@ import { NumberSliderConfigForm } from './forms/NumberSliderConfigForm'
 import { useResizableNode } from '../hooks/useResizableNode'
 import { NodeInternalStateProvider, useNodeInternalState, useBuildNodeInternalState } from '../context/node-state'
 import { useRightClick } from '@/hooks/useRightClick'
-import { getPortContextMenuKey } from '@core/utils/keys/getPortContextMenuKey'
+import { getPortContextMenuKey, getNumberSliderPortTemplate, getNumberSliderConfig } from '@adaptive-network/nodepen-core'
 import { usePageSpaceToOverlaySpace } from '@/hooks'
-import { getNumberSliderPortTemplate } from '@core/utils/templates/getGenericParameterDefinition'
 import { GenericNodeSkeleton } from '../generic-node/components'
 import { useIsEditable } from '@/hooks/useIsEditable'
-import { getNumberSliderConfig } from '@core/utils/nodes/getNumberSliderConfig'
 
 type NumberSliderProps = {
     id: string

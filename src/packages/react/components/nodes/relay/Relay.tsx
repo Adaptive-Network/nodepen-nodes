@@ -1,5 +1,5 @@
 import React from 'react'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useStore } from '$'
 import { useDraggableNode, useSelectableNode } from '../hooks'
 import { RelayShadow } from './components/RelayShadow'

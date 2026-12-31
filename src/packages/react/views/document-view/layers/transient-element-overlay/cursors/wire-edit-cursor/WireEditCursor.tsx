@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react'
 import { useDocumentRef, useImperativeEvent, usePageSpaceToOverlaySpace } from '@/hooks'
-import type { CursorConfiguration, WireEditCursorContext } from '@core/types/overlay'
+import type { CursorConfiguration, WireEditCursorContext } from '@adaptive-network/nodepen-core'
 import { getWireEditIcon, getWireEditModalityFromEvent } from '@/utils/wires'
 import { useDispatch } from '@/store'
 

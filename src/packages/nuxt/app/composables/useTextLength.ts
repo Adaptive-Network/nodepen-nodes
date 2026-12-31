@@ -1,6 +1,6 @@
 import { shallowRef, watch } from 'vue'
 import type { ShallowRef } from 'vue'
-import { watchTextLength } from '@nodepen/nodes/core'
+import { watchTextLength } from '@adaptive-network/nodepen-core'
 
 type ElementRef = Readonly<ShallowRef<SVGTextElement | null>>
 

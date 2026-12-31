@@ -4,20 +4,28 @@ A Vue version of the NodePen editor. It shares its store and its theme with the 
 
 The React version's home bar, profile button, agent panel and tests panel are not in this layer. The document's name is in the Info panel, and you can add panels of your own.
 
+How data flows in and out of the editor, and how to run scripts, is in the [main README](../../../README.md#how-the-editor-works).
+
 ## Run the playground
 
 ```sh
-npm install && npm run build   # in the repo root: the layer uses its dist folder
-cd src/packages/nuxt
+# in the repo root
 npm install
-npm run dev
+npm run build       # the layer uses the built core
+npm run dev:nuxt
 ```
 
 ## Use it in an app
 
+Set up [the registry](../../../README.md#install) first, then:
+
+```sh
+npm install @adaptive-network/nodepen-nuxt @adaptive-network/nodepen-core
+```
+
 ```ts
 // nuxt.config.ts
-export default defineNuxtConfig({ extends: ['../nodepen-nodes/src/packages/nuxt'] })
+export default defineNuxtConfig({ extends: ['@adaptive-network/nodepen-nuxt'] })
 ```
 
 ```vue
@@ -164,3 +172,7 @@ Each person's colour comes from `presence.sessions`. The 3D view takes its line 
 const popup = useNodesPopup()
 popup.value = { type: 'form', form: 'color', id: node.instanceId }
 ```
+
+## Credit
+
+NodePen was created by [Chuck Driesler](https://github.com/cdriesler). This package is part of [an overhaul](https://github.com/Adaptive-Network/nodepen-nodes#where-this-comes-from) of the structure of the original, [nodepen/nodes](https://github.com/nodepen/nodes), and isn't intended to be merged into it any time soon. MIT licensed.

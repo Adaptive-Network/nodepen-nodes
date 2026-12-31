@@ -1,7 +1,7 @@
 import { inject, onScopeDispose, provide, shallowReactive } from 'vue'
 import type { InjectionKey } from 'vue'
-import { getPresenceDrag, store } from '@nodepen/nodes/core'
-import type { NodesAppStore } from '@nodepen/nodes/core'
+import { getPresenceDrag, store } from '@adaptive-network/nodepen-core'
+import type { NodesAppStore } from '@adaptive-network/nodepen-core'
 import type { Point } from '../lib/canvas'
 import { createInterpolation } from '../lib/interpolation'
 

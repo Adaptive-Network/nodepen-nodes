@@ -9,8 +9,8 @@ import {
     getDomainValue,
     store,
     tryGetSingleValue,
-} from '@nodepen/nodes/core'
-import type { DocumentNode, MDSliderConfig } from '@nodepen/nodes/core'
+} from '@adaptive-network/nodepen-core'
+import type { DocumentNode, MDSliderConfig } from '@adaptive-network/nodepen-core'
 import { useIsEditable } from '../../composables/useIsEditable'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { usePointerDrag } from '../../composables/usePointerDrag'

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { NodeTemplate } from '@nodepen/nodes/core'
+import type { NodeTemplate } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodePlacement } from '../../composables/useNodePlacement'
 import { ICONS } from '../../lib/icons'

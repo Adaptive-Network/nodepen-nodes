@@ -1,13 +1,12 @@
 import React from 'react'
-import type { TooltipConfiguration, PortTooltipContext } from '@core/types/overlay'
+import type { TooltipConfiguration, PortTooltipContext } from '@adaptive-network/nodepen-core'
 import { MenuSection } from '../../common'
 import { useTooltip } from '../hooks'
 import { TooltipBody } from '../TooltipBody'
 import { PortTypeIcon } from '@/components/icons'
 import { usePortValues } from '@/hooks'
-import { COLORS } from '@core/constants'
+import { COLORS, getDataTreeSummary } from '@adaptive-network/nodepen-core'
 import { DataTreePreview } from './components'
-import { getDataTreeSummary } from '@core/utils/data-trees'
 import { usePortLabel } from '@/hooks/usePortLabel'
 
 type PortTooltipProps = {

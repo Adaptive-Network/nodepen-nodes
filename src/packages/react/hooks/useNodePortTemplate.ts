@@ -1,8 +1,7 @@
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { shallow } from 'zustand/shallow'
 import { useStore } from '$'
-import { getNodePortTemplate } from '@core/utils/ports/getNodePortTemplate'
-import { getPortTemplateFromConfiguration } from '@core/utils/ports/getPortTemplateFromConfiguration'
+import { getNodePortTemplate, getPortTemplateFromConfiguration } from '@adaptive-network/nodepen-core'
 
 export const useNodePortTemplate = (nodeInstanceId: string, portInstanceId: string): NodePen.PortTemplate | null => {
     const template = useStore((state) => {

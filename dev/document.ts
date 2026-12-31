@@ -1,4 +1,4 @@
-import type { Document as NodePenDocument } from "../dist/index.mjs";
+import type { Document as NodePenDocument } from "@adaptive-network/nodepen-react";
 
 const emptyDoc: NodePenDocument = {
     id: 'empty',

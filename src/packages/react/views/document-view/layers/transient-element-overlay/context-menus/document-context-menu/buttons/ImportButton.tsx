@@ -1,5 +1,4 @@
-import { STYLES } from "@core/constants"
-import { clearMenus } from "@core/store/utils/clearMenus"
+import { STYLES, clearMenus } from '@adaptive-network/nodepen-core'
 import React, { useCallback } from "react"
 import { useCallbacks, useDispatch, useStore } from "$"
 import { MenuButton } from "../../../common"

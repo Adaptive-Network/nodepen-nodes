@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { store } from '@nodepen/nodes/core'
+import { store } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodesPopup } from '../../composables/useNodesPopup'
 import { useNodesStore } from '../../composables/useNodesStore'

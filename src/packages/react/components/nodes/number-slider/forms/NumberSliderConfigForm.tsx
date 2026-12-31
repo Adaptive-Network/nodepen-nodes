@@ -1,13 +1,9 @@
-import type * as NodePen from '@core/types'
-import { tryGetSingleValue } from '@core/utils/data-trees'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { tryGetSingleValue, clamp, createSingleValue, expireSolution, COLORS } from '@adaptive-network/nodepen-core'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useForm, type SubmitHandler } from "react-hook-form"
 import { PrecisionInput } from './PrecisionInput'
-import { clamp } from '@core/utils/numerics'
 import { useDispatch } from '@/store'
-import { createSingleValue } from '@core/utils/data-trees/createSingleValue'
-import { expireSolution } from '@core/store/utils'
-import { COLORS } from '@core/constants'
 
 type ConfigFormData = {
     min: string

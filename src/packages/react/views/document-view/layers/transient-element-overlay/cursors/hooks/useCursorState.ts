@@ -1,4 +1,4 @@
-import type { Cursor } from '@core/types/overlay'
+import type { Cursor } from '@adaptive-network/nodepen-core'
 import { useStore } from '$'
 
 /** Composes correct cursor to display given all of current state. */

@@ -1,7 +1,7 @@
 import { onMounted, onScopeDispose } from 'vue'
 import type { Ref } from 'vue'
-import { deepEqual, store } from '@nodepen/nodes/core'
-import type { DocumentPresence, NodesAppStore } from '@nodepen/nodes/core'
+import { deepEqual, store } from '@adaptive-network/nodepen-core'
+import type { DocumentPresence, NodesAppStore } from '@adaptive-network/nodepen-core'
 import { fromCentre, toWorld } from '../lib/canvas'
 
 /** What the user is doing now, in the form that `presence` takes for each session. */

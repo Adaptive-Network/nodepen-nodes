@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { shallow } from 'zustand/shallow'
 import { useDispatch, useStore } from '@/store'
 import { useIsEditable } from '@/hooks/useIsEditable'
-import { saveDocument } from '@core/store/utils/saveDocument'
+import { saveDocument } from '@adaptive-network/nodepen-core'
 
 export const DocumentSelection = () => {
     const { apply } = useDispatch()

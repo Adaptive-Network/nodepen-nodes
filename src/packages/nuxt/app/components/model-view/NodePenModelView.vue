@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onScopeDispose, shallowRef, useTemplateRef, watch } from 'vue'
-import { clamp, internalCallbacksRef, store } from '@nodepen/nodes/core'
+import { clamp, internalCallbacksRef, store } from '@adaptive-network/nodepen-core'
 import { useIsEditable } from '../../composables/useIsEditable'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodesPopup } from '../../composables/useNodesPopup'
@@ -40,7 +40,7 @@ let isGone = false
 onMounted(async () => {
     try {
         // Three.js is large, so it comes after the canvas.
-        const { createModelViewer } = await import('@nodepen/nodes/model')
+        const { createModelViewer } = await import('@adaptive-network/nodepen-core/model')
 
         if (!isGone && scene.value) {
             dispose = createModelViewer(scene.value).dispose

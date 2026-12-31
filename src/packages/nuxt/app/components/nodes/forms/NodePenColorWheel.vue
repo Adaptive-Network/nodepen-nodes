@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { shallowRef, useTemplateRef, watch } from 'vue'
-import { hsvToRgb, rgbToHex, rgbToHsv } from '@nodepen/nodes/core'
-import type { RGB } from '@nodepen/nodes/core'
+import { hsvToRgb, rgbToHex, rgbToHsv } from '@adaptive-network/nodepen-core'
+import type { RGB } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../../composables/useNodePenUi'
 import type { Point } from '../../../lib/canvas'
 

@@ -1,12 +1,9 @@
 import React, { useCallback } from 'react'
-import type { ContextMenu } from '@core/types/overlay'
-import type { DocumentCanvasContextMenuContext } from '@core/types/overlay/ContextMenuContext'
+import type { ContextMenu, DocumentCanvasContextMenuContext } from '@adaptive-network/nodepen-core'
 import { MenuBody, MenuDivider } from '../../common'
 import { CreateClusterButton, ShowSelectionButton, HideSelectionButton } from './buttons'
 import { useDispatch } from '@/store'
-import { addDocumentNode, expireSolution } from '@core/store/utils'
-import { clearMenus } from '@core/store/utils/clearMenus'
-import { createEmptyCluster } from '@core/utils/clusters'
+import { addDocumentNode, expireSolution, clearMenus, createEmptyCluster } from '@adaptive-network/nodepen-core'
 import { useFeatureFlag } from '@/hooks/useFeatureFlag'
 
 type Props = {

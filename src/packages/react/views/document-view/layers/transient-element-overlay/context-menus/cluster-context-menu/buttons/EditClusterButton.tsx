@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react'
 import { useDispatch, useStore } from '$'
 import { MenuButton } from '../../../common'
-import { STYLES } from '@core/constants'
+import { STYLES } from '@adaptive-network/nodepen-core'
 
 type ButtonProps = {
     clusterInstanceId: string

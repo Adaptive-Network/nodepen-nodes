@@ -1,4 +1,4 @@
-import { COLORS } from "@core/constants"
+import { COLORS } from '@adaptive-network/nodepen-core'
 import { useStore } from "@/store"
 
 export const usePresenceSelectionColor = (nodeInstanceId: string): string | null => {

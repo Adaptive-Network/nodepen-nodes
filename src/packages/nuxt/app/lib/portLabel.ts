@@ -1,5 +1,5 @@
-import { getNodeTypeForTemplate, getPortTemplate } from '@nodepen/nodes/core'
-import type { NodesAppState } from '@nodepen/nodes/core'
+import { getNodeTypeForTemplate, getPortTemplate } from '@adaptive-network/nodepen-core'
+import type { NodesAppState } from '@adaptive-network/nodepen-core'
 
 /** The name and description of a port: the ones the user gave it, or else the ones of its template. */
 export const getPortText = (

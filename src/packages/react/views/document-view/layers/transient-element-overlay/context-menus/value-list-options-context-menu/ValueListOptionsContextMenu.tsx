@@ -1,12 +1,9 @@
 import React, { useCallback } from 'react'
-import type * as NodePen from '@core/types'
-import type { ContextMenu } from '@core/types/overlay'
-import type { ValueListOptionsContextMenuContext } from '@core/types/overlay/ContextMenuContext'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import type { ContextMenu, ValueListOptionsContextMenuContext } from '@adaptive-network/nodepen-core'
 import { MenuBody, MenuButton } from '../../common'
 import { useDispatch, useStore } from '$'
-import { STYLES } from '@core/constants'
-import { expireSolution } from '@core/store/utils'
-import { getValueListConfig } from '@core/utils/nodes/getControlConfigs'
+import { STYLES, expireSolution, getValueListConfig } from '@adaptive-network/nodepen-core'
 
 type ValueListOptionsContextMenuProps = {
     position: ContextMenu['position']

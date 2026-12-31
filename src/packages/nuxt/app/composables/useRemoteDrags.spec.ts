@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { effectScope } from 'vue'
 import type { EffectScope } from 'vue'
-import { createInstance, initialState, store, syncPresence } from '@nodepen/nodes/core'
-import type { NodeTemplate } from '@nodepen/nodes/core'
+import { createInstance, initialState, store, syncPresence } from '@adaptive-network/nodepen-core'
+import type { NodeTemplate } from '@adaptive-network/nodepen-core'
 import { followRemoteDrags } from './useRemoteDrags'
 
 const { apply, loadDocument } = store.getState().dispatch

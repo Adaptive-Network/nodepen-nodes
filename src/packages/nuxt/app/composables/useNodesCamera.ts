@@ -10,7 +10,7 @@ import {
     rafBatcher,
     store,
     targetIsScrollable,
-} from '@nodepen/nodes/core'
+} from '@adaptive-network/nodepen-core'
 import { fromCentre, toWorld } from '../lib/canvas'
 import type { Point } from '../lib/canvas'
 import { useNodesStore } from './useNodesStore'

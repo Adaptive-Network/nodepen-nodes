@@ -2,10 +2,7 @@ import type React from 'react'
 import { useCallback, useRef } from 'react'
 import { rafBatcher, useDispatch, useStore, useStoreRef } from '$'
 import { useImperativeEvent, usePageSpaceToWorldSpace } from '@/hooks'
-import { saveDocument } from '@core/store/utils/saveDocument'
-import { targetIsScrollable } from '@core/utils/dom/targetIsScrollable'
-import { targetIsScrolling } from '@core/utils/dom/targetIsScrolling'
-import { getProvisionalId } from '@core/utils/nodes/getProvisionalId'
+import { saveDocument, targetIsScrollable, targetIsScrolling, getProvisionalId } from '@adaptive-network/nodepen-core'
 import { useIsEditable } from '@/hooks/useIsEditable'
 
 export const useDraggableNode = (nodeInstanceId: string): React.RefObject<SVGGElement | null> => {

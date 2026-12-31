@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useStore } from '$'
-import { getCameraFrame, getCameraTranslation } from '@core/store/utils'
+import { getCameraFrame, getCameraTranslation } from '@adaptive-network/nodepen-core'
 
 type CameraProps = {
     width: string

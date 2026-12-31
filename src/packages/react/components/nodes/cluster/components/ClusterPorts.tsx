@@ -1,7 +1,7 @@
 import React from 'react'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import GenericNodePort from '../../generic-node/components/GenericNodePort'
-import { getPortTemplateFromConfiguration } from '@core/utils/ports/getPortTemplateFromConfiguration'
+import { getPortTemplateFromConfiguration } from '@adaptive-network/nodepen-core'
 
 type ClusterPortsProps = {
     node: NodePen.DocumentNode

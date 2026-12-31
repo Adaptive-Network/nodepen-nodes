@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { DataTree } from '@nodepen/nodes/core'
+import type { DataTree } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../../composables/useNodePenUi'
 
 /** A table of every value in a data tree, with the path of each branch in front of its first value. */

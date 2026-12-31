@@ -1,5 +1,5 @@
 import { useDocumentRef, useImperativeEvent } from '@/hooks'
-import { newGuid } from '@core/utils/common'
+import { newGuid } from '@adaptive-network/nodepen-core'
 import type React from 'react'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 

@@ -1,7 +1,6 @@
 import { useStore } from "@/store"
 import { MenuBody, MenuDivider } from "../../common"
-import type { ContextMenu } from "@core/types/overlay"
-import type { DocumentContextMenuContext } from "@core/types/overlay/ContextMenuContext"
+import type { ContextMenu, DocumentContextMenuContext } from '@adaptive-network/nodepen-core'
 import { ExportButton, ImportButton, NewScriptButton, SaveCopyButton, SettingsButton, VersionsButton } from "./buttons"
 import { useFeatureFlag } from "@/hooks/useFeatureFlag"
 import { useIsEditable } from "@/hooks/useIsEditable"

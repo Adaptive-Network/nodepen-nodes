@@ -1,13 +1,9 @@
 import { MenuInput, MenuPopover } from "../../common"
-import type { ContextMenu } from "@core/types/overlay"
-import type { PortValueContextMenuContext } from "@core/types/overlay/ContextMenuContext"
+import type { ContextMenu, PortValueContextMenuContext } from '@adaptive-network/nodepen-core'
 import { useDispatch, useStore } from '$'
-import { tryGetSingleValue } from "@core/utils/data-trees"
-import { getDataTreeValueString } from "@core/utils/data-trees/getDataTreeValueString"
+import { tryGetSingleValue, getDataTreeValueString, createSingleValue, expireSolution } from '@adaptive-network/nodepen-core'
 import { useCallback } from "react"
-import { createSingleValue } from "@core/utils/data-trees/createSingleValue"
-import type * as NodePen from '@core/types'
-import { expireSolution } from "@core/store/utils"
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 
 type PortValueContextMenuProps = {
     position: ContextMenu['position']

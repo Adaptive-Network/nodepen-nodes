@@ -1,8 +1,7 @@
 import React from 'react'
-import type { DataTree } from '@core/types'
-import { tryGetSingleValue } from '@core/utils/data-trees'
+import type { DataTree } from '@adaptive-network/nodepen-core'
+import { tryGetSingleValue, COLORS } from '@adaptive-network/nodepen-core'
 import { DataTreePreviewEntry } from './DataTreePreviewEntry'
-import { COLORS } from '@core/constants'
 
 type DataTreePreviewProps = {
   dataTree: DataTree

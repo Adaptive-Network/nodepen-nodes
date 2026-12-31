@@ -1,8 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef } from "react"
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useCallbacks, useDispatch, useStore, useStoreRef } from "$"
-import { clamp } from "@core/utils/numerics"
-import { saveDocument } from "@core/store/utils/saveDocument"
+import { clamp, saveDocument } from '@adaptive-network/nodepen-core'
 import { useIsEditable } from "@/hooks/useIsEditable"
 
 type ResizeConfig = {

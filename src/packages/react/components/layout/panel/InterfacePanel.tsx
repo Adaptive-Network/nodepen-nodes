@@ -1,7 +1,7 @@
 import type React from "react"
 import { createPortal } from 'react-dom'
 import { useStore } from '@/store'
-import type { InterfacePanelTarget } from "@core/types/Interface"
+import type { InterfacePanelTarget } from '@adaptive-network/nodepen-core'
 import { shallow } from "zustand/shallow"
 
 type InterfacePanelProps = React.PropsWithChildren<{

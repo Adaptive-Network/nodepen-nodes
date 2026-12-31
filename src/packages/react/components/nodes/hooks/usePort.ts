@@ -1,15 +1,14 @@
 import type React from 'react'
 import { useCallback, useRef } from 'react'
 import { rafBatcher, useDispatch } from '$'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useImperativeEvent, usePageSpaceToOverlaySpace } from '@/hooks'
 import { getWireEditModalityFromEvent } from '@/utils/wires'
-import { getPortContextMenuKey } from '@core/utils/keys/getPortContextMenuKey'
+import { getPortContextMenuKey, getNodeTypeForTemplate, tryGetTemplate } from '@adaptive-network/nodepen-core'
 import { current } from 'immer'
 import { useIsEditable } from '@/hooks/useIsEditable'
 import { useRightClick } from '@/hooks/useRightClick'
-import { getNodeTypeForTemplate, type NodePenNodeType } from '@core/utils/templates/getNodeTypeForTemplate'
-import { tryGetTemplate } from '@core/utils/templates/tryGetTemplate'
+import type { NodePenNodeType } from '@adaptive-network/nodepen-core'
 import { useStore } from '$'
 
 export const usePort = (

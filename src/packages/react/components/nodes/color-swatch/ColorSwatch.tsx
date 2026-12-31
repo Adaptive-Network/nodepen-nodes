@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from "react"
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useDispatch, useStore } from "@/store"
-import { expireSolution } from '@core/store/utils'
+import { expireSolution, getColorSwatchConfig } from '@adaptive-network/nodepen-core'
 import { NodeInternalStateProvider, useBuildNodeInternalState } from "../context/node-state"
 import { useDebugRender, useDraggableNode, useSelectableNode } from "../hooks"
 import { GenericNodeSkeleton } from "../generic-node/components"
@@ -14,10 +14,9 @@ import { usePageSpaceToOverlaySpace } from "@/hooks"
 import { useRightClick } from "@/hooks/useRightClick"
 import { useIsEditable } from "@/hooks/useIsEditable"
 import { Dialog, ColorPicker } from "@/views/components"
-import type { RGB } from "@core/utils/color"
+import type { RGB } from '@adaptive-network/nodepen-core'
 import { GenericParameterIcon } from "../generic-parameter/GenericParameterIcon"
 import { ColorSwatchIcon } from "./components/ColorSwatchIcon"
-import { getColorSwatchConfig } from '@core/utils/nodes/getControlConfigs'
 
 type ColorSwatchProps = {
     id: string

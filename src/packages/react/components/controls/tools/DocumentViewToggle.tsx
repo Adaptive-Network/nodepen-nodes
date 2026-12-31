@@ -1,11 +1,9 @@
-import { COLORS, DIMENSIONS } from '@core/constants'
+import { COLORS, DIMENSIONS, getDomainParameter, clamp } from '@adaptive-network/nodepen-core'
 import { useLerpState } from '@/hooks/useLerpState'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useDispatch } from '$'
 import { useDocumentRef, useImperativeEvent } from '@/hooks'
 import { CircleButton } from '@/components/layout/CircleButton'
-import { getDomainParameter } from '@core/utils/numerics/domain'
-import { clamp } from '@core/utils/numerics'
 
 const {
     NUMBER_SLIDER_HANDLE_WIDTH,

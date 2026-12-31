@@ -1,10 +1,8 @@
-import { COLORS, DIMENSIONS } from "@core/constants"
-import { getDomainParameter, getDomainValue } from "@core/utils/numerics/domain"
+import { COLORS, DIMENSIONS, getDomainParameter, getDomainValue, clamp } from '@adaptive-network/nodepen-core'
 import React, { useCallback, useEffect, useRef, useState } from "react"
 import { useNodeInternalState } from "../../context/node-state"
 import { getMaskKey } from "../utils/getMaskKey"
 import { usePageSpaceToWorldSpace } from "@/hooks"
-import { clamp } from "@core/utils"
 
 const { NODE_PORT_RADIUS } = DIMENSIONS
 

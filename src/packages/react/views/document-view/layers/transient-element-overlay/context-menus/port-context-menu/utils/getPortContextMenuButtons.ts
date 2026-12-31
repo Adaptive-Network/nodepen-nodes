@@ -1,9 +1,7 @@
-import { getNodeTypeForTemplate } from '@core/utils/templates/getNodeTypeForTemplate'
-import { tryGetTemplate } from '@core/utils/templates/tryGetTemplate'
-import type { PortContextMenuContext } from '@core/types/overlay'
+import { getNodeTypeForTemplate, tryGetTemplate, COMPONENTS, PARAMS } from '@adaptive-network/nodepen-core'
+import type { PortContextMenuContext } from '@adaptive-network/nodepen-core'
 import { useStore } from '$'
-import { COMPONENTS, PARAMS } from '@core/constants'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 
 type PortContextMenuButtons = {
     enableSetLabel: boolean

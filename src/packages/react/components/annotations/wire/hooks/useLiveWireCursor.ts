@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { useDocumentRef, useImperativeEvent } from '@/hooks'
-import type { NodePortReference } from '@core/types'
+import type { NodePortReference } from '@adaptive-network/nodepen-core'
 import { useDispatch } from '$'
 
 export const useLiveWireCursor = (anchors: NodePortReference[]) => {

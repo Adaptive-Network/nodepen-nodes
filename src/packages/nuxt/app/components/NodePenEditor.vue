@@ -14,7 +14,7 @@ import type {
     NodeTemplate,
     PortMutationContext,
     ScriptEditorContext,
-} from '@nodepen/nodes/core'
+} from '@adaptive-network/nodepen-core'
 import type { NodePenActivity } from '../composables/useActivity'
 import { useNodePenUi } from '../composables/useNodePenUi'
 import { provideNodesPopup } from '../composables/useNodesPopup'

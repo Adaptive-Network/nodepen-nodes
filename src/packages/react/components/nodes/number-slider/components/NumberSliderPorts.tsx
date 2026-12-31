@@ -1,7 +1,7 @@
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import { useStore } from '$'
 import NumberSliderPort from './NumberSliderPort'
-import { getNumberSliderPortTemplate } from '@core/utils/templates/getGenericParameterDefinition'
+import { getNumberSliderPortTemplate } from '@adaptive-network/nodepen-core'
 
 type NumberSliderPortsProps = {
     node: NodePen.DocumentNode

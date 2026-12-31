@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DocumentControl, NodesAppState } from '@nodepen/nodes/core'
+import type { DocumentControl, NodesAppState } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodesStore } from '../../composables/useNodesStore'
 import { ICONS } from '../../lib/icons'

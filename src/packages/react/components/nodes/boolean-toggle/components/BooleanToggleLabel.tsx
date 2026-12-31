@@ -1,5 +1,5 @@
-import type * as NodePen from '@core/types'
-import { COLORS, DIMENSIONS } from '@core/constants'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { COLORS, DIMENSIONS } from '@adaptive-network/nodepen-core'
 import { useFitText } from '@/hooks'
 import { usePortLabel } from '@/hooks/usePortLabel'
 import { useNodeInternalState } from '../../context/node-state'

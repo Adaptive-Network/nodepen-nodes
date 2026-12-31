@@ -1,9 +1,8 @@
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 import React, { useCallback, useEffect } from 'react'
 import { useForm, type SubmitHandler } from 'react-hook-form'
 import { useDispatch } from '@/store'
-import { expireSolution } from '@core/store/utils'
-import { COLORS } from '@core/constants'
+import { expireSolution, COLORS } from '@adaptive-network/nodepen-core'
 import { useIsEditable } from '@/hooks/useIsEditable'
 
 type ExpressionFormData = {

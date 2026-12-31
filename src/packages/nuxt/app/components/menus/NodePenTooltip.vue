@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, onScopeDispose, shallowRef, watch } from 'vue'
 import { Tooltip, TooltipContent } from '@ui-sdk/vue/tooltip'
-import { getDataTreeSummary, getNodeTypeForTemplate, store, tryGetSingleValue, tryGetTemplate } from '@nodepen/nodes/core'
-import type { DataTree, NodeTemplate } from '@nodepen/nodes/core'
+import { getDataTreeSummary, getNodeTypeForTemplate, store, tryGetSingleValue, tryGetTemplate } from '@adaptive-network/nodepen-core'
+import type { DataTree, NodeTemplate } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodesPopup } from '../../composables/useNodesPopup'
 import { ICONS } from '../../lib/icons'

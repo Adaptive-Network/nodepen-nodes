@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { DocumentNode, ExpressionConfig } from '@nodepen/nodes/core'
+import type { DocumentNode, ExpressionConfig } from '@adaptive-network/nodepen-core'
 import { useIsEditable } from '../../../composables/useIsEditable'
 import { useNodePenUi } from '../../../composables/useNodePenUi'
 import { editNode } from '../../../lib/edit'

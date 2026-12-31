@@ -1,8 +1,7 @@
 import React from 'react'
-import type * as NodePen from '@core/types'
-import { COLORS, DIMENSIONS } from '@core/constants'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { COLORS, DIMENSIONS, getClusterByNodeInstanceId } from '@adaptive-network/nodepen-core'
 import { useNodeInternalState } from '../../context/node-state'
-import { getClusterByNodeInstanceId } from '@core/utils/clusters/getClusterForNode'
 import { useStore } from '$'
 
 const { CLUSTER_PREVIEW_WIDTH, CLUSTER_PREVIEW_HEIGHT } = DIMENSIONS

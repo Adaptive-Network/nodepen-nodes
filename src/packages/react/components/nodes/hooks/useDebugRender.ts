@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import type * as NodePen from '@core/types'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
 
 export const useDebugRender = (node: NodePen.DocumentNode | undefined, template: NodePen.NodeTemplate): void => {
     useEffect(() => {

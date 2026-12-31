@@ -1,12 +1,11 @@
-import type * as NodePen from '@core/types'
-import { COLORS, DIMENSIONS } from '@core/constants'
+import type * as NodePen from '@adaptive-network/nodepen-core/types'
+import { COLORS, DIMENSIONS, expireSolution } from '@adaptive-network/nodepen-core'
 import { useNodeInternalState } from '../../context/node-state'
 import { useCallback, useEffect, useState } from 'react'
 import { LinearGraph } from './graphs/LinearGraph'
 import { GraphMapperCanvasGrip } from './GraphMapperCanvasGrip'
 import { useDispatch } from '@/store'
 import { getMaskKey } from '../utils/getMaskKey'
-import { expireSolution } from '@core/store/utils'
 import { BezierGraph } from './graphs/BezierGraph'
 
 const { NODE_INTERNAL_PADDING, NODE_PORT_RADIUS } = DIMENSIONS

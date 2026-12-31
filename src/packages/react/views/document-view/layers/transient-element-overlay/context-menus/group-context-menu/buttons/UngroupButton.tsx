@@ -1,8 +1,7 @@
 import React, { useCallback } from 'react'
 import { useDispatch } from '$'
 import { MenuButton } from '../../../common'
-import { saveDocument } from '@core/store/utils/saveDocument'
-import { STYLES } from '@core/constants'
+import { saveDocument, STYLES } from '@adaptive-network/nodepen-core'
 
 type Props = {
     groupId: string

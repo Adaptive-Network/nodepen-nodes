@@ -2,7 +2,7 @@ import React, { useCallback } from 'react'
 import { current } from 'immer'
 import { useDispatch, useStore } from '$'
 import { MenuButton } from '../../../common'
-import { STYLES } from '@core/constants'
+import { STYLES } from '@adaptive-network/nodepen-core'
 
 type Props = {
     groupId: string

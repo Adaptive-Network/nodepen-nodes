@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { DocumentNode, GraphMapperConfig } from '@nodepen/nodes/core'
+import type { DocumentNode, GraphMapperConfig } from '@adaptive-network/nodepen-core'
 import { useNodePenUi } from '../../../composables/useNodePenUi'
 import { parseDomain, toText } from '../../../lib/domain'
 import { editNode } from '../../../lib/edit'

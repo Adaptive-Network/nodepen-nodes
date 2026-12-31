@@ -1,6 +1,6 @@
 import React from 'react'
-import type { WireEditMode } from '@core/types'
-import { COLORS } from '@core/constants'
+import type { WireEditMode } from '@adaptive-network/nodepen-core'
+import { COLORS } from '@adaptive-network/nodepen-core'
 
 export const getWireEditIcon = (mode: WireEditMode) => {
   switch (mode) {
