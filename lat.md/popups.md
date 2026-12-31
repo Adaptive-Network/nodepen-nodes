@@ -8,7 +8,7 @@ UI SDK is in beta, so its version is pinned exactly in both packages. Upgrade th
 
 The Nuxt layer holds one open popup per editor, so opening one closes the last. Components open one by setting [[nuxt/app/composables/useNodesPopup.ts#useNodesPopup]], and apps can do the same from their own components.
 
-[[nuxt/app/components/NodePenPopups.vue]] draws whichever is open, and closes a form when its node disappears.
+[[nuxt/app/components/menus/NodePenPopups.vue]] draws whichever is open, and closes a form when its node disappears.
 
 ## Menus in React
 

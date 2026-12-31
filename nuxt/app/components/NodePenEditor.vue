@@ -18,7 +18,7 @@ import type {
 import type { NodePenActivity } from '../composables/useActivity'
 import { useNodePenUi } from '../composables/useNodePenUi'
 import { provideNodesPopup } from '../composables/useNodesPopup'
-import type { NodePenPanelName } from './NodePenPanels.vue'
+import type { NodePenPanelName } from './panels/NodePenPanels.vue'
 
 // The editor also renders its menus, so classes from the app go on the frame around the canvas.
 defineOptions({ inheritAttrs: false })

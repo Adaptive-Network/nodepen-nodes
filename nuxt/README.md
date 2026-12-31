@@ -125,7 +125,7 @@ export default defineAppConfig({
 })
 ```
 
-**3. Components.** A component in your app replaces the layer's one of the same name. For example, `app/components/NodePenNodeLabel.vue` replaces the name in the middle of each node, and `NodePenPanel.vue` replaces every panel. A node type gets the props `node` and, where it needs one, `template`.
+**3. Components.** A component in your app replaces the layer's one of the same name. For example, `app/components/NodePenNodeLabel.vue` replaces the name in the middle of each node, and `NodePenPanel.vue` replaces every panel. Put it directly in `app/components`, even though the layer keeps its own in folders: in your app, Nuxt adds a folder's name to the component's. A node type gets the props `node` and, where it needs one, `template`.
 
 **Which part is which.** The first word after `np-` is the part's group and the rest is the part, so `np-node-body` is `node: { body: '…' }`. A group's own class, such as `np-model`, is `root`.
 
