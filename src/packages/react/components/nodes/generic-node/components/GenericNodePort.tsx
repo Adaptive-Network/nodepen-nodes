@@ -1,7 +1,8 @@
 import React, { useCallback } from 'react'
 import type * as NodePen from '@core/types'
-import { useLongHover, useNodeContextAnchorPosition, usePageSpaceToOverlaySpace } from '@/hooks'
+import { useFitText, useLongHover, useNodeContextAnchorPosition, usePageSpaceToOverlaySpace } from '@/hooks'
 import { COLORS, DIMENSIONS } from '@core/constants'
+import { getLabelTextRoom } from '@core/utils/node-dimensions/getLabelWidth'
 import { usePort } from '../../hooks'
 import { useDispatch, useStore } from '$'
 import type { NodePenNodeType } from '@core/utils/templates/getNodeTypeForTemplate'
@@ -29,6 +30,8 @@ const GenericNodePort = ({ nodeInstanceId, portInstanceId, template, nodeType }:
         const internalLabel = state.document.nodes[nodeInstanceId]?.portConfigurations[portInstanceId]?.label
         return internalLabel ?? (useFullName ? template.name : template.nickName)
     })
+
+    const labelTextRef = useFitText(labelText, getLabelTextRoom(labelText))
 
     const parameterTypeIcons = useStore((state) => state.ui.preferences.parameterTypeIcons)
     const useTypeIcon = nodeType === 'generic-node' && parameterTypeIcons
@@ -118,6 +121,7 @@ const GenericNodePort = ({ nodeInstanceId, portInstanceId, template, nodeType }:
                 <PortTypeIcon position={typeIconPosition} r={NODE_PORT_TYPE_ICON_SIZE} typeName={template.typeName as NodePen.DataTreeValueType} />
             ) : null}
             <text
+                ref={labelTextRef}
                 x={labelPosition.x}
                 y={labelPosition.y}
                 className="np-font-mono np-select-none"

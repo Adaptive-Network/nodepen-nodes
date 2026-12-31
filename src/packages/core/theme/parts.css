@@ -116,7 +116,7 @@
 .np-node-placeholder {
     fill: var(--np-node-text, var(--np-ink));
     font-family: var(--np-font-panel);
-    font-weight: 800;
+    font-weight: var(--np-font-panel-weight);
 }
 
 .np-node-name,
@@ -310,7 +310,7 @@ rect:is(.np-control-target, .np-panel-target, .np-control-box[rx]) {
     resize: none;
     background: transparent;
     color: var(--np-panel-text, var(--np-ink));
-    font: 800 14px / 20px var(--np-font-panel);
+    font: var(--np-font-panel-weight) 14px / 20px var(--np-font-panel);
     text-align: center;
 }
 
@@ -329,7 +329,7 @@ rect:is(.np-control-target, .np-panel-target, .np-control-box[rx]) {
     display: grid;
     grid-template-columns: min-content min-content 1fr;
     color: var(--np-tree-text, var(--np-ink));
-    font: 800 14px / 20px var(--np-font-panel);
+    font: var(--np-font-panel-weight) 14px / 20px var(--np-font-panel);
 }
 
 .np-tree-row {
@@ -532,7 +532,7 @@ rect:is(.np-control-target, .np-panel-target, .np-control-box[rx]) {
 
 .np-group-name {
     font-family: var(--np-font-panel);
-    font-weight: 800;
+    font-weight: var(--np-font-panel-weight);
     dominant-baseline: middle;
 }
 
@@ -601,7 +601,7 @@ rect:is(.np-control-target, .np-panel-target, .np-control-box[rx]) {
     width: 100%;
     height: 40px;
     border-radius: 6px;
-    font: 800 14px / 20px var(--np-font-panel);
+    font: var(--np-font-panel-weight) 14px / 20px var(--np-font-panel);
     text-align: left;
 }
 
@@ -840,7 +840,7 @@ rect:is(.np-control-target, .np-panel-target, .np-control-box[rx]) {
 
 .np-presence-text {
     fill: var(--np-presence-message-text, var(--np-accent-ink));
-    font: 800 12px / 16px var(--np-font-panel);
+    font: var(--np-font-panel-weight) 12px / 16px var(--np-font-panel);
     dominant-baseline: central;
 }
 
@@ -1079,7 +1079,7 @@ rect:is(.np-control-target, .np-panel-target, .np-control-box[rx]) {
     background: var(--np-sidebar-fill, var(--np-surface));
     box-shadow: var(--np-sidebar-shadow, 0 4px 0 0 var(--np-shadow-color));
     color: var(--np-sidebar-text, var(--np-ink));
-    font: 800 12px / 16px var(--np-font-panel);
+    font: var(--np-font-panel-weight) 12px / 16px var(--np-font-panel);
     user-select: none;
 }
 

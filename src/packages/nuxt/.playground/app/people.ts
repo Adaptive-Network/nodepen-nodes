@@ -11,6 +11,9 @@ export function usePeople(getDocument: () => Document) {
     const presence = shallowRef<Presence>({})
     let time = 0
 
+    // Nuxt does not allow timers on the server.
+    if (import.meta.server) return presence
+
     const timer = setInterval(() => {
         time += 0.2
 

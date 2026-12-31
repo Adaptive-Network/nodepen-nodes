@@ -65,7 +65,7 @@ export const SidebarPanel = ({ children, ...props }: Props) => {
                         {icon}
                     </CircleButton>
                     <div aria-hidden={!isOpen} className='np-grow np-flex np-items-center'>
-                        <p className='np-ml-2 np-flex-grow np-text-[13px] np-text-dark np-font-panel np-font-[800] np-leading-tight np-translate-y-px np-select-none'>
+                        <p className='np-ml-2 np-flex-grow np-text-[13px] np-text-dark np-font-panel np-font-panel-weight np-leading-tight np-translate-y-px np-select-none'>
                             {label}
                         </p>
                         <div className='np-w-6 np-h-6 np-mr-2 np-flex np-justify-center np-items-center np-rounded-full hover:np-bg-grey hover:np-cursor-pointer' onClick={onClose}>

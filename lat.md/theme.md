@@ -32,6 +32,14 @@ Sizes that the layout depends on, such as font sizes and port spacing, are attri
 
 Corners are only looks, so variables such as `--np-node-radius` set them. That is why [[src/packages/nuxt/app/components/nodes/parts/NodePenNodeBody.vue]] draws a node as a rectangle: CSS can round one, but it cannot change part of a path.
 
+## Fonts
+
+Three variables name the fonts, and an app can set each to any font. Nodes keep their size, because sizes are saved in the document and people with different themes can share one.
+
+[[src/packages/core/utils/dom/fitText.ts#fitText]] makes the text on a node smaller when its font is too wide for the room. It only makes up for the font: a name that is too long in any font is cut off, not shrunk.
+
+[[src/packages/core/utils/dom/watchTextLength.ts#watchTextLength]] measures text again when a web font finishes loading or the theme changes. It watches one hidden sample per editor, because an observer on every text slows down zooming.
+
 ## Port icons
 
 React draws port icons as components, and the Nuxt layer uses the same shapes as SVG strings in [[src/packages/core/theme/portTypeGlyphs.ts#PORT_TYPE_GLYPHS]]. A test fails and prints the new markup when the two differ.

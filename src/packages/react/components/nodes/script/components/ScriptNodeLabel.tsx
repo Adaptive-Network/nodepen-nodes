@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react'
 import type * as NodePen from '@core/types'
 import { COLORS, DIMENSIONS } from '@core/constants'
-import { useLongHover, usePageSpaceToOverlaySpace } from '@/hooks'
+import { useFitText, useLongHover, usePageSpaceToOverlaySpace } from '@/hooks'
 import { useDispatch } from '$'
 import { useNodeInternalState } from '../../context/node-state'
 import { getScriptNodeLanguage } from '@core/utils/templates/getScriptNodeLanguage'
@@ -58,6 +58,8 @@ export const ScriptNodeLabel = ({ node, template }: ScriptNodeLabelProps) => {
     const language = getScriptNodeLanguage(template.guid)
     const label = language ? LANGUAGE_LABELS[language] : template.nickName.toUpperCase()
 
+    const labelRef = useFitText(label, NODE_LABEL_WIDTH - 8)
+
     const cx = position.x + dx
     const cy = position.y + node.dimensions.height / 2
 
@@ -77,9 +79,10 @@ export const ScriptNodeLabel = ({ node, template }: ScriptNodeLabelProps) => {
                 />
             </g>
             <text
+                ref={labelRef}
                 x={cx}
                 y={cy}
-                className="np-font-panel np-font-[800] np-select-none np-pointer-events-none"
+                className="np-font-panel np-font-panel-weight np-select-none np-pointer-events-none"
                 fill={COLORS.DARK}
                 fontSize={SCRIPTING_COMPONENT_LABEL_FONT_SIZE}
                 textAnchor="middle"

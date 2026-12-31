@@ -74,7 +74,7 @@ export const PanelInput = ({ node, isActive, isEditable, onSubmit }: PanelInputP
                     width={width}
                     height={height}>
                     <textarea ref={inputRef}
-                        className='np-w-full np-h-full np-overflow-hidden np-border-none focus:np-outline-none np-text-sm np-text-center np-font-panel np-font-[800]'
+                        className='np-w-full np-h-full np-overflow-hidden np-border-none focus:np-outline-none np-text-sm np-text-center np-font-panel np-font-panel-weight'
                         style={{ resize: 'none', background: 'transparent' }}
                         defaultValue={textContent ?? ''}
                         onKeyDown={handleKeyDown}
@@ -101,7 +101,7 @@ export const PanelInput = ({ node, isActive, isEditable, onSubmit }: PanelInputP
                     height={height}
                     className='np-pointer-events-none'>
                     <textarea ref={inputRef}
-                        className='np-w-full np-h-full np-overflow-hidden np-border-none np-pointer-events-none np-text-sm np-text-center np-font-panel np-font-[800] np-text-dark'
+                        className='np-w-full np-h-full np-overflow-hidden np-border-none np-pointer-events-none np-text-sm np-text-center np-font-panel np-font-panel-weight np-text-dark'
                         style={{ resize: 'none', background: 'transparent' }}
                         value={textContent ?? ''}
                         readOnly />
