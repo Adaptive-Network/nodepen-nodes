@@ -29,6 +29,13 @@ const popup = useNodesPopup()
 
 const getTip = (element: Element, x: number, y: number): Tip | null => {
     const state = store.getState()
+
+    const listed = state.templates[element.closest('[data-template-id]')?.getAttribute('data-template-id') ?? '']
+
+    if (listed) {
+        return { x, y, label: listed.name, description: listed.description, template: listed }
+    }
+
     const nodeId = element.closest('[data-node-id]')?.getAttribute('data-node-id')
     const node = nodeId ? state.document.nodes[nodeId] : undefined
     const template = node && tryGetTemplate(node.templateId)
@@ -89,7 +96,8 @@ const onPointermove = (e: PointerEvent): void => {
 const abort = new AbortController()
 
 onMounted(() => {
-    const root = store.getState().registry.canvasRoot.current
+    // Also around the libraries, which are beside the canvas.
+    const root = store.getState().registry.canvasRoot.current?.parentElement
 
     for (const [type, listener] of [['pointermove', onPointermove], ['pointerleave', hide], ['pointerdown', hide], ['wheel', hide]] as const) {
         root?.addEventListener(type, listener as EventListener, { signal: abort.signal, passive: true })

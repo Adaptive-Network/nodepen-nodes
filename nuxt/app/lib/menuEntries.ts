@@ -22,7 +22,7 @@ import type {
     ValueListConfig,
 } from '@nodepen/nodes/core'
 import type { FormName, MenuTarget } from '../composables/useNodesPopup'
-import { editGroup, editNode } from './edit'
+import { editGroup, editNode, pickFile } from './edit'
 import type { FlagName, IconName } from './icons'
 
 export type MenuEntry =
@@ -152,18 +152,6 @@ const getParameterEntries = ({ instanceId: id }: DocumentNode, template: NodeTem
 
     const openText = (field: 'label' | 'value') => () => open({ type: 'text', field, nodeId: id, portId: 'input' })
 
-    const pickFile = async (): Promise<void> => {
-        try {
-            const file = await getState().callbacks.onPickFile?.(getState(), { nodeInstanceId: id, portInstanceId: 'input' })
-
-            if (file) {
-                getState().dispatch.setFileValue(id, 'input', file)
-            }
-        } catch (error) {
-            console.warn('NodePen: could not pick a file.', error)
-        }
-    }
-
     return [
         { type: 'item', label: 'Set label', icon: 'label', onSelect: openText('label') },
         ...(isOneOf(PARAMS.PRIMITIVE)
@@ -178,7 +166,7 @@ const getParameterEntries = ({ instanceId: id }: DocumentNode, template: NodeTem
               } satisfies MenuEntry]
             : []),
         ...(template.guid === COMPONENTS.GH.FILE_PATH && getState().callbacks.onPickFile
-            ? [{ type: 'item', label: 'Pick file', icon: 'file', onSelect: () => void pickFile() } satisfies MenuEntry]
+            ? [{ type: 'item', label: 'Pick file', icon: 'file', onSelect: () => void pickFile(id, 'input') } satisfies MenuEntry]
             : []),
         DIVIDER,
         ...(isOneOf([...PARAMS.PRIMITIVE, ...PARAMS.GEOMETRY, ...PARAMS.SPECIAL]) ? pins : pins.slice(1)),

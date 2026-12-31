@@ -24,3 +24,17 @@ export const editGroup = (id: string, change: (group: DocumentGroup, state: Node
         }
     })
 }
+
+/** Asks the app for a file, and puts it in a File Path parameter. */
+export const pickFile = async (nodeInstanceId: string, portInstanceId: string): Promise<void> => {
+    try {
+        const state = store.getState()
+        const file = await state.callbacks.onPickFile?.(state, { nodeInstanceId, portInstanceId })
+
+        if (file) {
+            state.dispatch.setFileValue(nodeInstanceId, portInstanceId, file)
+        }
+    } catch (error) {
+        console.warn('NodePen: could not pick a file.', error)
+    }
+}
