@@ -3,6 +3,7 @@ import type * as NodePen from '@/types'
 import { getNodeTypeForTemplate } from '@/utils/templates/getNodeTypeForTemplate'
 import GenericNodePort from './GenericNodePort'
 import { GenericNodePortChip } from './GenericNodePortChip'
+import { getNodePortTemplate } from '@/utils/ports/getNodePortTemplate'
 import { getFallbackPortTemplate } from '@/utils/templates/getGenericParameterDefinition'
 
 type GenericNodePortsProps = {
@@ -22,7 +23,7 @@ export const GenericNodePorts = ({ node, template }: GenericNodePortsProps) => {
                     <GenericNodePort
                         nodeInstanceId={id}
                         portInstanceId={inputPortInstanceId}
-                        template={template.inputs[order] ?? getFallbackPortTemplate(template, 'input', order)}
+                        template={getNodePortTemplate(node, template, inputPortInstanceId, 'input') ?? getFallbackPortTemplate(template, 'input', order)}
                         nodeType={nodeType}
                     />
                     <GenericNodePortChip
@@ -48,12 +49,12 @@ export const GenericNodePorts = ({ node, template }: GenericNodePortsProps) => {
                     ) : null}
                 </React.Fragment>
             ))}
-            {Object.entries(outputs).map(([outputPortInstanceId, order], i) => (
+            {Object.entries(outputs).map(([outputPortInstanceId], i) => (
                 <React.Fragment key={`generic-node-output-port-${outputPortInstanceId}`}>
                     <GenericNodePort
                         nodeInstanceId={id}
                         portInstanceId={outputPortInstanceId}
-                        template={template.outputs[order] ?? getFallbackPortTemplate(template, 'output', i)}
+                        template={getNodePortTemplate(node, template, outputPortInstanceId, 'output') ?? getFallbackPortTemplate(template, 'output', i)}
                         nodeType={nodeType}
                     />
                     <GenericNodePortChip

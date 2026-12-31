@@ -1,4 +1,4 @@
-import { getFallbackPortTemplate } from '@nodepen/nodes/core'
+import { getFallbackPortTemplate, getNodePortTemplate } from '@nodepen/nodes/core'
 import type { DocumentNode, NodeTemplate, PortTemplate } from '@nodepen/nodes/core'
 
 export type PortDirection = 'input' | 'output'
@@ -15,6 +15,6 @@ export const getPorts = (
         Object.entries(node[`${direction}s`]).map(([id, order]) => ({
             id,
             direction,
-            template: template[`${direction}s`][order] ?? getFallbackPortTemplate(template, direction, order),
+            template: getNodePortTemplate(node, template, id, direction) ?? getFallbackPortTemplate(template, direction, order),
         }))
     )

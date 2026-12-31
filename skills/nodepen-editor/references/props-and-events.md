@@ -26,7 +26,7 @@ Boolean props that default to `true` must be turned off with a binding: `:model-
 | --- | --- | --- |
 | `update:document` | `Document` | Keeps it |
 | `undo`, `redo` | none | Changes `document` |
-| `port-added`, `port-removed` | `{ nodeInstanceId, portDirection, portIndex }` | Asks the compute server for the name of the new port, and updates the document. The document with the new port arrives through `update:document` |
+| `port-added`, `port-removed` | `{ nodeInstanceId, portDirection, portIndex }` | Asks the compute server for the name of the new port, and updates the document: set `label`, `description` and `typeName` in the port's configuration, and keep the rest, such as `templateIndex`. The document with the new port arrives through `update:document` |
 | `edit-script` | `{ nodeInstanceId }` | Opens a code editor. The code is in the node's `nodeConfiguration.source` |
 | `edit-cluster`, `view-cluster` | `{ clusterInstanceId }` | Opens the document in `document.clusters[id].ref` |
 | `select-locked-template` | `{ templateId }` | Explains why the component is locked |

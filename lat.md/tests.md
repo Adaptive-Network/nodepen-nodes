@@ -30,6 +30,10 @@ A saved document has no nodes that are still being placed, because the user can 
 
 Connecting ports marks the solution as expired and saves, because the results no longer match the graph.
 
+### Ports keep their template
+
+Removing or adding a port leaves the names and types of the later ones as they were, although their order changes.
+
 ### Updates apply once per frame
 
 Only the last update for each key applies, once per frame, so that fast pointer moves do not queue up.

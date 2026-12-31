@@ -5,6 +5,7 @@ import { DIMENSIONS } from '@/constants'
 import { regionContainsRegion, regionIntersectsRegion } from '@/utils/intersection'
 import { getNodeDimensions, getNodeExtents } from '@/utils/node-dimensions'
 import { getNodeTypeForTemplate } from '@/utils/templates/getNodeTypeForTemplate'
+import { recordTemplateIndices } from '@/utils/ports/getNodePortTemplate'
 import { tryGetTemplate } from '@/utils/templates/tryGetTemplate'
 import { expireSolution, resetNodePlacement, pruneDocumentReferences, getNodesIncludedInDrag, addDocumentNode, removeDocumentNode, setDocumentNodes, commitCameraAnchor } from './utils'
 import { commitPaste } from './utils/commitPaste'
@@ -595,6 +596,8 @@ export const createDispatch = (set: BaseSetter, get: BaseGetter) => {
 
             const context: PortMutationContext = { nodeInstanceId, portDirection, portIndex }
 
+            recordTemplateIndices(node, portDirection)
+
             const newPortInstanceId = newGuid()
 
             // Shift every existing port at or after the insertion point up by one, then splice in the new port.
@@ -610,7 +613,8 @@ export const createDispatch = (set: BaseSetter, get: BaseGetter) => {
             node.portConfigurations[newPortInstanceId] = {
                 label: ' ',
                 description: ' ',
-                flags: []
+                flags: [],
+                templateIndex: null
             }
 
             if (portDirection === 'input') {
@@ -661,6 +665,8 @@ export const createDispatch = (set: BaseSetter, get: BaseGetter) => {
                 console.log('🐍 Tried to remove a parameter at an index that does not exist!')
                 return
             }
+
+            recordTemplateIndices(node, portDirection)
 
             const [removedPortInstanceId] = target
 

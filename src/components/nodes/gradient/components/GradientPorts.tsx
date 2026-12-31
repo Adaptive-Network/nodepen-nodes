@@ -1,4 +1,5 @@
 import type * as NodePen from '@/types'
+import { getNodePortTemplate } from '@/utils/ports/getNodePortTemplate'
 import { getFallbackPortTemplate } from '@/utils/templates/getGenericParameterDefinition'
 import GenericNodePort from '../../generic-node/components/GenericNodePort'
 import GradientOutputPort from './GradientOutputPort'
@@ -16,7 +17,7 @@ export const GradientPorts = ({ node, template }: GradientPortsProps) => {
                     key={`gradient-input-${portInstanceId}`}
                     nodeInstanceId={node.instanceId}
                     portInstanceId={portInstanceId}
-                    template={template.inputs[order] ?? getFallbackPortTemplate(template, 'input', order)}
+                    template={getNodePortTemplate(node, template, portInstanceId, 'input') ?? getFallbackPortTemplate(template, 'input', order)}
                     nodeType="color-gradient"
                 />
             ))}
@@ -25,7 +26,7 @@ export const GradientPorts = ({ node, template }: GradientPortsProps) => {
                     key={`gradient-output-${portInstanceId}`}
                     nodeInstanceId={node.instanceId}
                     portInstanceId={portInstanceId}
-                    template={template.outputs[order] ?? getFallbackPortTemplate(template, 'output', order)}
+                    template={getNodePortTemplate(node, template, portInstanceId, 'output') ?? getFallbackPortTemplate(template, 'output', order)}
                 />
             ))}
         </>

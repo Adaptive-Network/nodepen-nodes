@@ -1,6 +1,7 @@
 import type * as NodePen from '@/types'
 import { getNodeTypeForTemplate } from '../templates/getNodeTypeForTemplate'
 import { getBooleanTogglePortTemplate, getColorSwatchPortTemplate, getFallbackPortTemplate, getGenericParameterPortTemplate, getGraphMapperPortTemplate, getMDSliderPortTemplate, getNumberSliderPortTemplate, getPanelPortTemplate, getRelayPortTemplate, getValueListPortTemplate } from '../templates/getGenericParameterDefinition'
+import { getNodePortTemplate } from './getNodePortTemplate'
 import { getPortTemplateFromConfiguration } from './getPortTemplateFromConfiguration'
 
 export type PortReference = {
@@ -26,8 +27,8 @@ export const getPortTemplate = (document: NodePen.Document, templates: NodePen.N
         case 'expression':
         case 'script':
         case 'color-gradient': {
-            const order = document.nodes[nodeInstanceId][`${direction}s`][portInstanceId]
-            return nodeTemplate[`${direction}s`][order] ?? getFallbackPortTemplate(nodeTemplate, direction, order)
+            return getNodePortTemplate(node, nodeTemplate, portInstanceId, direction)
+                ?? getFallbackPortTemplate(nodeTemplate, direction, node[`${direction}s`][portInstanceId])
         }
         case 'generic-parameter': {
             return getGenericParameterPortTemplate(nodeTemplate, direction)
