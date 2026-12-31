@@ -24,6 +24,10 @@ The root build writes `dist`, and the Nuxt layer reads its aliases from there. A
 
 [[tsup.config.ts]] builds the JavaScript, and [[postbuild.js]] writes two stylesheets: `styles.css` for React, with its Tailwind classes, and `theme.css` with only the shared [[theme]].
 
+## Skills
+
+The [[skills]] folder has guides for coding agents that work in an app which uses this package, not for work on this repo. They repeat parts of the public API, so update them when props, events, theme names or document types change.
+
 ## Checks
 
 Each half has its own tests and type check. Run both halves when you change `src`, because the layer's tests run against the built core.
