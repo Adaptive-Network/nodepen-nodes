@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { DIMENSIONS } from '@nodepen/nodes/core'
-import type { DocumentNode, PortFlag, PortTemplate } from '@nodepen/nodes/core'
+import type { DocumentNode, PortTemplate } from '@nodepen/nodes/core'
 import { useNodePenUi } from '../composables/useNodePenUi'
 import { useNodePort } from '../composables/useNodePort'
 import { useNodesStore } from '../composables/useNodesStore'
+import { FLAG_ICONS } from '../lib/icons'
 
 const props = defineProps<{
     node: DocumentNode
@@ -24,13 +25,6 @@ const {
     NODE_PORT_RADIUS: RADIUS,
     NODE_PORT_TYPE_ICON_SIZE: ICON_SIZE,
 } = DIMENSIONS
-
-const FLAG_ICONS: Partial<Record<PortFlag, string>> = {
-    flatten: 'M12 4.5v15m0 0l6.75-6.75M12 19.5l-6.75-6.75',
-    graft: 'M12 19.5v-15m0 0l-6.75 6.75M12 4.5l6.75 6.75',
-    simplify: 'M 18 12 H 12 L 6 6 M 12 12 L 6 18',
-    reparameterize: 'M 19.5 12 A 7.5 7.5 0 1 1 4.5 12 A 7.5 7.5 0 1 1 19.5 12',
-}
 
 const preferences = useNodesStore((state) => state.ui.preferences)
 const useFullName = computed(() => !props.plain && preferences.value.parameterLabels === 'fullname')

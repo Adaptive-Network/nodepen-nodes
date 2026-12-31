@@ -1,7 +1,19 @@
 <script setup lang="ts">
 import { computed, onScopeDispose, toRaw, useTemplateRef, watch } from 'vue'
 import { getLanguageDocumentPreferences, initialState, store } from '@nodepen/nodes/core'
-import type { Document, DocumentPreferences, DocumentSolutionData, NodeTemplate, PortMutationContext } from '@nodepen/nodes/core'
+import type {
+    ClusterEditContext,
+    ClusterViewContext,
+    Document,
+    DocumentPreferences,
+    DocumentSolutionData,
+    FilePickContext,
+    FilePickResult,
+    LockedTemplateContext,
+    NodeTemplate,
+    PortMutationContext,
+    ScriptEditorContext,
+} from '@nodepen/nodes/core'
 import { useNodePenUi } from '../composables/useNodePenUi'
 import { useNodesCamera } from '../composables/useNodesCamera'
 import { useNodesHotkeys } from '../composables/useNodesHotkeys'
@@ -14,6 +26,7 @@ const props = defineProps<{
     solution?: DocumentSolutionData | null
     preferences?: Partial<DocumentPreferences>
     editable: boolean
+    pickFile?: (parameter: FilePickContext) => Promise<FilePickResult | null>
 }>()
 
 const emit = defineEmits<{
@@ -22,6 +35,10 @@ const emit = defineEmits<{
     redo: []
     'port-added': [port: PortMutationContext]
     'port-removed': [port: PortMutationContext]
+    'edit-script': [script: ScriptEditorContext]
+    'edit-cluster': [cluster: ClusterEditContext]
+    'view-cluster': [cluster: ClusterViewContext]
+    'select-locked-template': [template: LockedTemplateContext]
 }>()
 
 const { apply, loadDocument, loadPreferences, loadSolutionData, loadTemplates } = store.getState().dispatch
@@ -70,8 +87,20 @@ apply((state) => {
         },
         onUndo: () => emit('undo'),
         onRedo: () => emit('redo'),
+        onOpenScriptEditor: (_, script) => emit('edit-script', script),
+        onEditCluster: (_, cluster) => emit('edit-cluster', cluster),
+        onViewCluster: (_, cluster) => emit('view-cluster', cluster),
+        onSelectLockedTemplate: (_, template) => emit('select-locked-template', template),
     }
 })
+
+watch(
+    () => props.pickFile,
+    (pickFile) => apply((state) => {
+        state.callbacks.onPickFile = pickFile && ((_, parameter) => pickFile(parameter))
+    }),
+    { immediate: true }
+)
 
 onScopeDispose(() => store.setState(initialState))
 
