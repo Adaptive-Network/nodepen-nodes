@@ -12,6 +12,7 @@ import type {
     FilePickContext,
     FilePickResult,
     LockedTemplateContext,
+    NodeHighlight,
     NodeTemplate,
     PortMutationContext,
     ScriptEditorContext,
@@ -33,6 +34,7 @@ const props = defineProps<{
     attachments?: DocumentAttachments
     presence?: Partial<DocumentPresence>
     preferences?: Partial<DocumentPreferences>
+    highlights?: readonly NodeHighlight[]
     editable: boolean
     controlsEditable?: boolean
     pickFile?: (parameter: FilePickContext) => Promise<FilePickResult | null>
@@ -175,6 +177,9 @@ const regionBox = computed(() => (region.value.isActive ? getRegionBox(region.va
             <rect v-if="regionBox" :class="regionUi('fill')" v-bind="regionBox" />
             <g>
                 <NodePenNodeWires v-for="id in nodeIds" :id :key="id" />
+            </g>
+            <g v-if="highlights?.length">
+                <NodePenHighlight v-for="(highlight, i) in highlights" :key="i" :highlight />
             </g>
             <g>
                 <NodePenNode v-for="id in nodeIds" :id :key="id" />

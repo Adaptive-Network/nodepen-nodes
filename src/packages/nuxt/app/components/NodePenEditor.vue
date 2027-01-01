@@ -11,6 +11,7 @@ import type {
     FilePickContext,
     FilePickResult,
     LockedTemplateContext,
+    NodeHighlight,
     NodeTemplate,
     PortMutationContext,
     ScriptEditorContext,
@@ -33,6 +34,8 @@ const props = withDefaults(
         /** What other people are doing. Send them your own user's `activity`. */
         presence?: Partial<DocumentPresence>
         preferences?: Partial<DocumentPreferences>
+        /** Nodes, ports and wires to point out. This changes neither the document nor the selection. */
+        highlights?: readonly NodeHighlight[]
         /** Turn off to only select, pan and zoom. */
         editable?: boolean
         /** Whether people can change the values in the script controls. Without it, this follows `editable`. */

@@ -531,6 +531,9 @@ export const createDispatch = (set: BaseSetter, get: BaseGetter) => {
                 false,
                 'node/arrange'
             ),
+        /** Moves the camera to these nodes, unless they are all in view already. The selection stays as it is. */
+        revealNodes: (nodeIds: string[]) =>
+            set((state) => revealNodes(state, nodeIds.filter((id) => state.document.nodes[id])), false, 'camera/reveal'),
         toggleFlag: (nodeInstanceId: string, portInstanceId: string, flag: NodePen.PortFlag) => set((state) => {
             const currentFlags = state.document.nodes[nodeInstanceId]?.portConfigurations[portInstanceId]?.flags
 

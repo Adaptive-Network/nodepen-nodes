@@ -247,6 +247,28 @@ describe('rafBatcher', () => {
     })
 })
 
+// @lat: [[tests#Store#Showing a node changes nothing else]]
+describe('revealNodes', () => {
+    test('moves only the camera, and ignores nodes that are gone', () => {
+        const onSaveDocument = jest.fn()
+        dispatch.loadDocument(createDocument(createNode('a'), createNode('b', { position: { x: 5000, y: 3000 } })))
+        dispatch.apply((draft) => {
+            draft.callbacks = { onSaveDocument }
+        })
+        dispatch.selectNodes(['a'], 'set')
+        const { document } = state()
+
+        dispatch.revealNodes(['gone'])
+        expect(state().camera.position).toEqual({ x: 0, y: 0 })
+
+        dispatch.revealNodes(['b', 'gone'])
+        expect(state().camera.position.x).toBeGreaterThan(4900)
+        expect(state().registry.selection.nodes).toEqual(['a'])
+        expect(state().document).toBe(document)
+        expect(onSaveDocument).not.toHaveBeenCalled()
+    })
+})
+
 describe('arrangeNodes', () => {
     const wire = { in: [{ nodeInstanceId: 'a', portInstanceId: 'out' }] }
     const onSaveDocument = jest.fn()

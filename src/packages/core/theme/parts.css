@@ -43,6 +43,39 @@
     pointer-events: none;
 }
 
+/* Highlights */
+[data-tone] {
+    --np-highlight-color: var(--np-highlight-info, var(--np-info));
+}
+
+[data-tone='success'] {
+    --np-highlight-color: var(--np-highlight-success, var(--np-accent-strong));
+}
+
+[data-tone='warning'] {
+    --np-highlight-color: var(--np-highlight-warning, var(--np-warn));
+}
+
+[data-tone='error'] {
+    --np-highlight-color: var(--np-highlight-error, var(--np-error));
+}
+
+.np-highlight-node,
+.np-highlight-port {
+    fill: var(--np-highlight-color);
+    fill-opacity: 0.25;
+    stroke: var(--np-highlight-color);
+    stroke-width: 4;
+}
+
+.np-highlight-wire {
+    fill: none;
+    stroke: var(--np-highlight-color);
+    stroke-opacity: 0.5;
+    stroke-width: 12;
+    stroke-linecap: round;
+}
+
 /* Over the panels, because instructions also show what to press in the library. */
 .np-overlay > .np-instructions {
     position: absolute;

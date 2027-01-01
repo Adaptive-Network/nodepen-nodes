@@ -38,6 +38,10 @@ Removing or adding a port leaves the names and types of the later ones as they w
 
 Only the last update for each key applies, once per frame, so that fast pointer moves do not queue up.
 
+### Showing a node changes nothing else
+
+Bringing nodes into view moves the camera. It keeps the selection, saves nothing, and ignores nodes that are gone.
+
 ### Read-only shortcuts
 
 With editing off, only shortcuts that leave the document alone work.
@@ -69,6 +73,26 @@ It is one save without a new solution, and no save at all when every node is alr
 ### Only the selection moves
 
 With two or more nodes selected, the others stay where they are.
+
+## Instructions
+
+Making instructions from two documents, and following them in another copy of the script.
+
+### Wires come after both of their nodes
+
+Recorded instructions add components from left to right, and connect each wire once both ends are there.
+
+### Added nodes are found by their component
+
+A node that someone adds has another id than in the instructions, and is still recognised. Nodes that were there from the start don't count as added.
+
+### Only the right wire counts
+
+Connecting to another input than the instruction asks for does not complete it.
+
+### Coming back goes on where you were
+
+Someone who reloads continues after the last instruction that the document has the result of, also when a click came before it.
 
 ## Theme
 

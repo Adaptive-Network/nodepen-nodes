@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from 'vue'
-import type { DocumentNode, Instruction } from '@adaptive-network/nodepen-core'
+import type { DocumentNode, Instruction, NodeHighlight } from '@adaptive-network/nodepen-core'
 import { modelUrl } from './model'
 import { createNodeTypes, createSolution, templates } from './nodeTypes'
 import { usePeople } from './people'
@@ -50,6 +50,21 @@ watch(showInstructions, () => {
         { id: '4', type: 'connect', from: end(to, 0), to: { id: 'new', templateId: template.guid, index: 0 } },
     ]
 })
+const showHighlights = ref(false)
+const highlights = computed((): NodeHighlight[] => {
+    const nodes = Object.values(document.value.nodes)
+    const wired = nodes.find(({ sources }) => Object.values(sources).some(({ length }) => length > 0))
+    const [portId, [source]] = Object.entries(wired?.sources ?? {}).find(([, { length }]) => length > 0) ?? ['', []]
+
+    return [
+        { nodeId: nodes[0]!.instanceId, tone: 'success' },
+        { nodeId: nodes[2]!.instanceId, tone: 'error' },
+        { nodeId: nodes[1]!.instanceId, portId: Object.keys(nodes[1]!.inputs)[0], tone: 'warning' },
+        ...(wired && source
+            ? [{ nodeId: wired.instanceId, portId, source: { nodeId: source.nodeInstanceId, portId: source.portInstanceId } }]
+            : []),
+    ]
+})
 const people = usePeople(() => document.value)
 
 useHead({ htmlAttrs: { class: () => (theme.value === 'dark' ? 'np-theme-dark' : '') } })
@@ -63,6 +78,7 @@ useHead({ htmlAttrs: { class: () => (theme.value === 'dark' ? 'np-theme-dark' : 
             :templates
             :solution
             :editable
+            :highlights="showHighlights ? highlights : undefined"
             :presence="showPeople ? people : undefined"
             :preferences="{ componentLabels: icons ? 'icons' : 'names' }"
             @update:document="save"
@@ -100,6 +116,7 @@ useHead({ htmlAttrs: { class: () => (theme.value === 'dark' ? 'np-theme-dark' : 
             <label><input v-model="editable" type="checkbox" name="editable"> Editable</label>
             <label><input v-model="showPeople" type="checkbox" name="people"> Other people</label>
             <label><input v-model="showNotes" type="checkbox" name="notes"> Notes</label>
+            <label><input v-model="showHighlights" type="checkbox" name="highlights"> Highlights</label>
             <label><input v-model="showInstructions" type="checkbox" name="instructions"> Instructions</label>
             <span v-if="notes > 0">Pressed {{ notes }} notes</span>
             <span v-if="runs > 0">Launched {{ runs }} times</span>
