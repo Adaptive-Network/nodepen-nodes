@@ -22,6 +22,7 @@ const ui = useNodePenUi('library')
         @dragstart.prevent
     >
         <NodePenTemplateIcon :template />
-        <NodePenIcon v-if="template.isLocked" :class="ui('lock')" :path="ICONS.lock" :size="10" />
+        <span :class="ui('name')">{{ template.name }}</span>
+        <NodePenIcon v-if="template.isLocked" :class="ui('lock')" :path="ICONS.lock" :size="12" />
     </button>
 </template>

@@ -48,6 +48,13 @@ const summary = (instructions: Instruction[]) => instructions.map((item) =>
 )
 
 describe('instructions', () => {
+    test('says how to add a component', () => {
+        const add: Instruction = { id: '1', type: 'add', node: { id: 'x', templateId: 'mul' } }
+
+        expect(getInstructionText(add, new Map(), byId)).toBe('Drag Multiplication onto the canvas')
+        expect(getInstructionText({ ...add, via: 'search' }, new Map(), byId)).toBe('Double-click the canvas, search for Multiplication and add it')
+    })
+
     // @lat: [[tests#Instructions#Wires come after both of their nodes]]
     test('records new nodes from left to right, and each wire once both ends are there', () => {
         expect(summary(recorded)).toEqual(['add x', 'a to x.1', 'add y', 'x to y.0'])

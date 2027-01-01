@@ -269,6 +269,23 @@ describe('revealNodes', () => {
     })
 })
 
+// @lat: [[tests#Store#Nodes under a panel are out of view]]
+test('revealNodes moves a node out from under a panel at the left', () => {
+    dispatch.apply((draft) => {
+        draft.camera.viewport = { width: 1000, height: 600 }
+    })
+    dispatch.loadDocument(createDocument(createNode('a', { position: { x: -450, y: 0 } })))
+    dispatch.revealNodes(['a'])
+    expect(state().camera.position.x).toBe(0)
+
+    dispatch.apply((draft) => {
+        draft.ui.sidebar.inset = 200
+    })
+    dispatch.revealNodes(['a'])
+    // In the middle of the 800 pixels that are free: 600 from the left, which is 100 right of the centre.
+    expect(state().camera.position.x).toBe(-400 - 100)
+})
+
 describe('arrangeNodes', () => {
     const wire = { in: [{ nodeInstanceId: 'a', portInstanceId: 'out' }] }
     const onSaveDocument = jest.fn()

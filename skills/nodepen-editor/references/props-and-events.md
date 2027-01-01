@@ -28,6 +28,7 @@ Boolean props that default to `true` must be turned off with a binding: `:model-
 | `update:document` | `Document` | Keeps it |
 | `undo`, `redo` | none | Changes `document` |
 | `port-added`, `port-removed` | `{ nodeInstanceId, portDirection, portIndex }` | Asks the compute server for the name of the new port, and updates the document: set `label`, `description` and `typeName` in the port's configuration, and keep the rest, such as `templateIndex`. The document with the new port arrives through `update:document` |
+| `node-added` | `{ nodeInstanceId, via }` | Optional. `via` is `library` or `search`. Comes before its `update:document` |
 | `edit-script` | `{ nodeInstanceId }` | Opens a code editor. The code is in the node's `nodeConfiguration.source` |
 | `edit-cluster`, `view-cluster` | `{ clusterInstanceId }` | Opens the document in `document.clusters[id].ref` |
 | `select-locked-template` | `{ templateId }` | Explains why the component is locked |
@@ -98,7 +99,7 @@ The forms are `color`, `expression`, `gradient`, `graph-mapper`, `md-slider`, `n
 The `overlay` slot draws your components over the canvas. These work in it:
 
 - `<NodePenNodeAnchor :node-id :port-id placement="top-right">` keeps its content at a node or port. `placement="cover"` makes it as large as the node.
-- `<NodePenInstructions :instructions :initial-node-ids :start-at @progress @finish @close>` demonstrates each `Instruction` with a pointer until the user has done it. The type is in `src/packages/core/types/Instruction.ts`. Make instructions from two documents with `getInstructionsBetween(before, after)`.
+- `<NodePenInstructions :instructions :initial-node-ids :start-at @progress @finish @close>` demonstrates each `Instruction` with a pointer until the user has done it. The type is in `src/packages/core/types/Instruction.ts`. An `add` with `via: 'search'` shows a double click on the canvas instead of a drag from the sidebar. Make instructions from two documents with `getInstructionsBetween(before, after)`.
 
 `useNodeReference(() => ({ nodeId, portId }))` is null without such a node. Otherwise it has `world` (in the document), `screen` (pixels from the editor's corner) and `getElement()`. Use it instead of `querySelector` and `getBoundingClientRect`.
 

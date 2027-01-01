@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, getCurrentInstance } from 'vue'
 import type {
+    AddNodeContext,
     ClusterEditContext,
     ClusterViewContext,
     Document,
@@ -64,6 +65,8 @@ defineEmits<{
     /** The user added or removed a port. A new port has no name yet: your compute server knows what to call it. */
     'port-added': [port: PortMutationContext]
     'port-removed': [port: PortMutationContext]
+    /** The user added a component out of the library or the search box. This comes before its `update:document`. */
+    'node-added': [node: AddNodeContext]
     /** The user asked for something that only your app can show. */
     'edit-script': [script: ScriptEditorContext]
     'edit-cluster': [cluster: ClusterEditContext]
@@ -111,6 +114,7 @@ const ui = useNodePenUi('editor')
                 @redo="$emit('redo')"
                 @port-added="$emit('port-added', $event)"
                 @port-removed="$emit('port-removed', $event)"
+                @node-added="$emit('node-added', $event)"
                 @edit-script="$emit('edit-script', $event)"
                 @edit-cluster="$emit('edit-cluster', $event)"
                 @view-cluster="$emit('view-cluster', $event)"

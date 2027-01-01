@@ -198,11 +198,24 @@ const missingName = computed(() => missing.value && getInstructionNames(missing.
 const POINTER = 'M1.954 1.303 14.783 5.356Q15.736 5.658 14.812 6.039L9.37 8.285C8.878 8.488 8.487 8.879 8.284 9.371L6.039 14.812Q5.657 15.737 5.356 14.783L1.302 1.955Q1.001 1.001 1.954 1.303Z'
 
 const ui = useNodePenUi('instructions')
+const searchUi = useNodePenUi('search')
 const wireUi = useNodePenUi('wire')
 </script>
 
 <template>
     <div :class="ui()">
+        <div v-if="scene.search" :style="{ position: 'absolute', left: `${scene.search.at.x}px`, top: `${scene.search.at.y}px` }" aria-hidden="true">
+            <div :class="[searchUi(), searchUi('wide'), ui('search')]">
+                <div :class="searchUi('input')">{{ scene.search.text }}</div>
+                <div v-if="ghostTemplate && scene.search.text.length > 2" :class="searchUi('option')" data-highlighted>
+                    <span :class="searchUi('icon')"><NodePenTemplateIcon :template="ghostTemplate" /></span>
+                    <span :class="searchUi('text')">
+                        <span :class="searchUi('name')">{{ ghostTemplate.name }}</span>
+                        <span :class="searchUi('details')">{{ ghostTemplate.category }} - {{ ghostTemplate.subcategory }}</span>
+                    </span>
+                </div>
+            </div>
+        </div>
         <svg :class="ui('scene')" aria-hidden="true">
             <g :transform>
                 <path v-if="wirePath" :class="wireUi('line')" :d="wirePath" />

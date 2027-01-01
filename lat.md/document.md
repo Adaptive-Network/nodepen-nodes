@@ -42,6 +42,8 @@ Instructions tell someone what to do in the editor, in order: add a component, c
 
 An [[src/packages/core/types/Instruction.ts#Instruction]] names a node by its id and template, and a port by its place among the inputs or outputs, because port ids differ between copies of a component. It can have a text of its own. Without one, [[src/packages/core/utils/instructions/instructions.ts#getInstructionText]] describes the action.
 
+Adding a component has two forms, in `via`: dragging it out of the library, or double-clicking the canvas and searching for it. This only changes the text and the demonstration. Adding it the other way counts as well, because the document is the same.
+
 Whether one is done follows from the document, so nobody has to store progress. A click leaves no trace, so it only counts at the moment it happens.
 
 ### Finding the nodes
@@ -54,7 +56,7 @@ So [[src/packages/core/utils/instructions/instructions.ts#findInstructionNodes]]
 
 Instructions can be made by comparing two documents, so an app can record what someone does. New components come from left to right, and each wire as soon as both of its ends are there.
 
-[[src/packages/core/utils/instructions/instructions.ts#getInstructionsBetween]] gives the instructions, and [[src/packages/core/utils/instructions/instructions.ts#applyInstructions]] follows them in a copy of the document. Changed values, removals and moves are not recorded.
+[[src/packages/core/utils/instructions/instructions.ts#getInstructionsBetween]] gives the instructions, and [[src/packages/core/utils/instructions/instructions.ts#applyInstructions]] follows them in a copy of the document. Changed values, removals and moves are not recorded. A document doesn't tell how a component was added, so an app that wants `via` listens to the editor's `node-added` event.
 
 ## Node types
 

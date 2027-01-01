@@ -7,9 +7,11 @@ export type GestureScene = {
     isPressed: boolean
     /** Whether the pointer holds what the instruction is about, or has already let go of it. */
     drag: 'none' | 'held' | 'dropped'
+    /** The search box, with its top middle half a line above `at`, and what is typed in it. */
+    search: { at: Point; text: string } | null
 }
 
-export const createScene = (): GestureScene => ({ cursor: null, isPressed: false, drag: 'none' })
+export const createScene = (): GestureScene => ({ cursor: null, isPressed: false, drag: 'none', search: null })
 
 const ease = (t: number): number => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2)
 
@@ -57,9 +59,9 @@ export function createHand(scene: GestureScene, signal: AbortSignal, isStill: bo
             animate(ms, () => {
                 scene.cursor = getTarget()
             }),
-        press: async (getTarget: () => Point): Promise<void> => {
+        press: async (getTarget: () => Point, ms = 250): Promise<void> => {
             scene.isPressed = true
-            await animate(isStill ? 0 : 250, () => {
+            await animate(isStill ? 0 : ms, () => {
                 scene.cursor = getTarget()
             })
         },

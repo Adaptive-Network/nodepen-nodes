@@ -95,6 +95,18 @@
     pointer-events: none;
 }
 
+/* A drawing of the search box, which the demonstration types in. */
+.np-instructions-search {
+    position: absolute;
+    top: -22px;
+    left: -150px;
+    overflow: visible;
+}
+
+.np-instructions-search > .np-search-input {
+    line-height: 36px;
+}
+
 .np-instructions-scene .np-wire-line {
     stroke: var(--np-instructions-stroke, var(--np-accent-strong));
 }
@@ -1502,95 +1514,137 @@ rect:is(.np-control-target, .np-panel-target, .np-control-box[rx]) {
 /* Component and parameter libraries */
 .np-library {
     position: absolute;
-    bottom: 38px;
-    left: 36px;
-    min-height: 220px;
-    max-height: 320px;
-    padding: 2px;
-    overflow-y: auto;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--np-library-width, 232px);
+    border-right: 2px solid var(--np-sidebar-stroke, var(--np-ink));
+    border-radius: 0;
+    box-shadow: none;
+    isolation: isolate;
 }
 
-.np-library-buttons {
+/* What you drag is behind it until the pointer is over the canvas. */
+.np-library[data-placing] {
+    opacity: 0.6;
+}
+
+.np-library[inert] > * {
+    opacity: 0.5;
+}
+
+.np-library-button {
     position: absolute;
     bottom: 42px;
     left: 44px;
-    display: flex;
-    gap: 4px;
 }
 
-.np-library + .np-library-buttons {
-    left: calc(44px + var(--np-sidebar-width, 272px));
-}
-
-.np-library-tabs {
+.np-library-search {
     display: flex;
     flex: none;
+    align-items: center;
     gap: 2px;
-    padding: 2px;
-    overflow-x: auto;
-    scrollbar-width: none;
+    margin: 0 8px 8px;
+    padding: 2px 6px;
+    border: 2px solid var(--np-sidebar-stroke, var(--np-ink));
+    border-radius: 6px;
 }
 
-.np-library-tab {
-    flex: none;
-    height: 24px;
-    padding: 2px 8px 0;
-    border: 2px solid transparent;
-    border-radius: 9999px;
+.np-library-search > .np-sidebar-field:is(:hover, :focus) {
+    outline: 0;
     background: none;
 }
 
-.np-library-tab[aria-pressed='true'] {
-    border-color: var(--np-sidebar-stroke, var(--np-ink));
+.np-library-search:focus-within {
+    outline: 2px solid var(--np-accent-strong);
+}
+
+.np-library-list {
+    flex: 1;
+    min-height: 0;
+    padding: 0 8px 8px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .np-library-heading {
-    margin: 4px 8px 2px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0;
+    background: var(--np-sidebar-fill, var(--np-surface));
     font: inherit;
 }
 
-.np-library-items {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
-    gap: 4px;
-    padding: 2px 4px;
+.np-library-toggle,
+.np-library-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 28px;
+    padding: 2px 6px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    text-align: left;
+}
+
+.np-library-chevron {
+    flex: none;
+}
+
+.np-library-toggle[aria-expanded='false'] > .np-library-chevron {
+    transform: rotate(-90deg);
+}
+
+.np-library-name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.np-library-count,
+.np-library-section {
+    color: var(--np-sidebar-muted-text, var(--np-ink-muted));
+}
+
+.np-library-section {
+    margin: 4px 6px 2px;
+    font-size: 11px;
 }
 
 .np-library-item {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    aspect-ratio: 1;
-    padding: 0;
-    border: 0;
-    border-radius: 2px;
-    background: none;
+    font-family: var(--np-font-sans);
+    font-weight: 500;
 }
 
 .np-library-item > img {
+    flex: none;
     width: 22px;
     height: 22px;
     pointer-events: none;
 }
 
 .np-library-lock {
-    position: absolute;
-    top: 0;
-    right: 0;
+    flex: none;
 }
 
-:is(.np-library-tab, .np-library-item):hover {
+:is(.np-library-toggle, .np-library-item):hover {
     background: var(--np-sidebar-hover-fill, var(--np-surface-muted));
 }
 
-/* The 3D view keeps its buttons to the right of this. */
-.np-editor:has(.np-library-buttons) {
-    --np-panels-gutter: 128px;
+/* Keeps the other panels and the toolbar of the 3D view beside it. */
+.np-editor:has(.np-library-button) {
+    --np-panels-gutter: 96px;
 }
 
 .np-editor:has(.np-library) {
-    --np-panels-gutter: 400px;
+    --np-panels-gutter: calc(var(--np-library-width, 232px) + 28px);
+}
+
+.np-editor:has(.np-library) .np-panels-side {
+    left: calc(var(--np-library-width, 232px) + 28px);
 }
 
 /* Who is here */
@@ -1647,7 +1701,7 @@ rect:is(.np-control-target, .np-panel-target, .np-control-box[rx]) {
 @media (max-width: 767px) {
     .np-panels-side,
     .np-library,
-    .np-library-buttons {
+    .np-library-button {
         display: none !important;
     }
 

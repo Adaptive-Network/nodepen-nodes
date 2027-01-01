@@ -37,3 +37,6 @@ export const getCanvasElement = (nodeId: string, portId?: string): SVGGElement |
 
     return store.getState().registry.canvasRoot.current?.querySelector<SVGGElement>(node + port) ?? null
 }
+
+/** The element around the canvas, the overlay and the panels. */
+export const getEditor = (): HTMLElement | null => store.getState().registry.canvasRoot.current?.parentElement ?? null

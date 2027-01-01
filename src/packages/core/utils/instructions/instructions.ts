@@ -276,8 +276,13 @@ export const getInstructionText = (
     }
 
     switch (instruction.type) {
-        case 'add':
-            return `Drag ${getInstructionNames(instruction.node, undefined, found, templates).node} onto the canvas`
+        case 'add': {
+            const { node } = getInstructionNames(instruction.node, undefined, found, templates)
+
+            return instruction.via === 'search'
+                ? `Double-click the canvas, search for ${node} and add it`
+                : `Drag ${node} onto the canvas`
+        }
         case 'click': {
             const { node, port } = instruction
 

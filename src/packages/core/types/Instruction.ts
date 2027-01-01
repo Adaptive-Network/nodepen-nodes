@@ -8,6 +8,9 @@ export type InstructionNode = {
 /** A port by its place among the inputs or outputs, because its id differs between copies of a component. */
 export type InstructionPort = { direction: 'input' | 'output'; index: number }
 
+/** Where someone takes a new component from. */
+export type AddMethod = 'library' | 'search'
+
 /** One thing for someone to do in the editor. */
 export type Instruction = {
     id: string
@@ -18,6 +21,8 @@ export type Instruction = {
         /** Drag a component onto the canvas. Later instructions name it by `node.id`. */
         type: 'add'
         node: InstructionNode
+        /** How to add it: drag it out of the library, which is the default, or double-click the canvas and search for it. */
+        via?: AddMethod
         /** Where it was when the instruction was made. */
         position?: { x: number; y: number }
     }

@@ -1,5 +1,5 @@
 export type { NodeHighlight } from './NodeHighlight'
-export type { Instruction, InstructionNode, InstructionPort } from './Instruction'
+export type { Instruction, AddMethod, InstructionNode, InstructionPort } from './Instruction'
 
 export type { Document, DocumentLanguage } from './Document'
 export type { DocumentGroup } from './DocumentGroup'

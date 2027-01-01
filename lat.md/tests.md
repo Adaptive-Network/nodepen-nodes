@@ -42,6 +42,10 @@ Only the last update for each key applies, once per frame, so that fast pointer 
 
 Bringing nodes into view moves the camera. It keeps the selection, saves nothing, and ignores nodes that are gone.
 
+### Nodes under a panel are out of view
+
+A node that the components sidebar covers counts as hidden, and comes to the middle of the part that is free.
+
 ### Read-only shortcuts
 
 With editing off, only shortcuts that leave the document alone work.
@@ -129,6 +133,10 @@ When the browser cancels the pointer, the selection goes back to where it was.
 ### Remote drags hold their place
 
 After someone else drops a node, it stays there until the document has the result, instead of jumping back.
+
+### Libraries follow Grasshopper
+
+The sidebar has Grasshopper's tabs in its own order and then those of plugins. It finds components by a part of their name or keywords.
 
 ### Menus act on the current selection
 

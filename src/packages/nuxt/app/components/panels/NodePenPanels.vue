@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { store } from '@adaptive-network/nodepen-core'
-import { useIsEditable } from '../../composables/useIsEditable'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodesStore } from '../../composables/useNodesStore'
 import { ICONS } from '../../lib/icons'
@@ -15,7 +14,6 @@ defineSlots<{ default?: () => unknown }>()
 
 const { apply } = store.getState().dispatch
 
-const isEditable = useIsEditable()
 const sidebar = useNodesStore((state) => state.ui.sidebar)
 const groupIds = useNodesStore((state) => state.registry.selection.groups)
 
@@ -57,7 +55,7 @@ const sidebarUi = useNodePenUi('sidebar')
             </NodePenSidePanel>
             <slot />
         </div>
-        <NodePenLibrary v-if="panels.includes('library') && isEditable" />
+        <NodePenLibrary v-if="panels.includes('library')" />
         <NodePenPeople v-if="panels.includes('people')" />
     </div>
 </template>

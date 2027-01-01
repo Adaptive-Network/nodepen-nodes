@@ -2,6 +2,7 @@
 import { computed, onScopeDispose, toRaw, useTemplateRef, watch } from 'vue'
 import { getLanguageDocumentPreferences, initialState, store, syncPresence } from '@adaptive-network/nodepen-core'
 import type {
+    AddNodeContext,
     ClusterEditContext,
     ClusterViewContext,
     Document,
@@ -51,6 +52,7 @@ const emit = defineEmits<{
     'view-cluster': [cluster: ClusterViewContext]
     'select-locked-template': [template: LockedTemplateContext]
     'attach-models': []
+    'node-added': [node: AddNodeContext]
     'activity': [activity: NodePenActivity]
 }>()
 
@@ -116,6 +118,7 @@ apply((state) => {
             save(document)
             emit('port-removed', port)
         },
+        onAddNode: (_, node) => emit('node-added', node),
         onUndo: () => emit('undo'),
         onRedo: () => emit('redo'),
         onOpenScriptEditor: (_, script) => emit('edit-script', script),

@@ -47,6 +47,7 @@ watch(showInstructions, () => {
         { id: '1', type: 'click', node: end(from, 0), port: { direction: 'output', index: 0 } },
         { id: '2', type: 'connect', from: end(from, 0), to: end(to, 2) },
         { id: '3', type: 'add', node: { id: 'new', templateId: template.guid } },
+        { id: '5', type: 'add', via: 'search', node: { id: 'other', templateId: template.guid } },
         { id: '4', type: 'connect', from: end(to, 0), to: { id: 'new', templateId: template.guid, index: 0 } },
     ]
 })

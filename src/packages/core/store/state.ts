@@ -79,6 +79,8 @@ export type NodesAppState = {
             isDocumentInfoOpen: boolean
             isAgentOpen: boolean
             isTestsOpen: boolean
+            /** How many pixels of the canvas are under a panel at its left edge. */
+            inset: number
         }
         model: {
             selection: {
@@ -289,9 +291,15 @@ export type NodesAppCallbacks = {
     // Files
     onPickFile?: (state: NodesAppState, context: FilePickContext) => Promise<FilePickResult | null>,
     // Templates
+    onAddNode?: (state: NodesAppState, context: AddNodeContext) => void,
     onSelectLockedTemplate?: (state: NodesAppState, context: LockedTemplateContext) => void,
     // Scripting
     onOpenScriptEditor?: (state: NodesAppState, context: ScriptEditorContext) => void,
+}
+
+export type AddNodeContext = {
+    nodeInstanceId: string
+    via: NodePen.AddMethod
 }
 
 export type ScriptEditorContext = {
@@ -452,7 +460,8 @@ export const initialState: NodesAppState = {
             isDocumentControlsOpen: false,
             isDocumentInfoOpen: false,
             isAgentOpen: false,
-            isTestsOpen: false
+            isTestsOpen: false,
+            inset: 0
         },
         model: {
             mode: 'default',

@@ -1,16 +1,16 @@
 import { nextTick, onScopeDispose, shallowReactive, watch } from 'vue'
 import { createInstance, findInstructionPort, store, tryGetTemplate } from '@adaptive-network/nodepen-core'
 import type { DocumentNode, Instruction, InstructionNodes, InstructionPort } from '@adaptive-network/nodepen-core'
-import { toScreen } from '../lib/canvas'
+import { getEditor, toScreen } from '../lib/canvas'
 import type { Point } from '../lib/canvas'
-import { createHand, createScene, findFreePlace } from '../lib/gestures'
-import { getComponentLibrary, getParameterLibrary } from '../lib/library'
+import { getFreePlace } from '../lib/freePlace'
+import { createHand, createScene } from '../lib/gestures'
+import { getLibraries } from '../lib/library'
+import { useNodesPopup } from './useNodesPopup'
 
 /** How long the editor has to be left alone before a gesture plays again. */
 const IDLE_MS = 2500
 const PAUSE_MS = 900
-
-const getEditor = (): HTMLElement | null => store.getState().registry.canvasRoot.current?.parentElement ?? null
 
 /** The middle of a part of the editor, in pixels from the top left corner of the editor. */
 const getMiddle = (element: Element): Point => {
@@ -22,39 +22,6 @@ const getMiddle = (element: Element): Point => {
 
 const isShown = (element: Element | null | undefined): element is HTMLElement => !!element?.getClientRects().length
 
-/** Where a component from the library would go: where the instruction says, or else the nearest place that is free. */
-const getPlace = ({ width, height }: DocumentNode['dimensions'], wanted: Point | undefined): Point => {
-    const { camera, document } = store.getState()
-    const { viewport, zoom, position } = camera
-
-    // Right of the library when there is room, and below the text of the instruction.
-    const left = viewport.width > 900 ? 350 : 20
-    const origin = toScreen({ x: 0, y: 0 }, camera)
-    const area = {
-        x: (left - origin.x) / zoom,
-        y: (110 - origin.y) / zoom,
-        width: (viewport.width - left - 20) / zoom,
-        height: (viewport.height - 130) / zoom,
-    }
-
-    const taken = Object.values(document.nodes).map(({ position, dimensions }) => ({ ...position, ...dimensions }))
-    const model = getEditor()?.querySelector('.np-model')
-
-    if (isShown(model)) {
-        const { x, y } = getMiddle(model)
-        const { width, height } = model.getBoundingClientRect()
-
-        taken.push({
-            x: (x - width / 2 - origin.x) / zoom,
-            y: (y - height / 2 - origin.y) / zoom,
-            width: width / zoom,
-            height: height / zoom,
-        })
-    }
-
-    return findFreePlace({ width, height }, wanted ?? { x: position.x - width / 2, y: -position.y - height / 2 }, area, taken)
-}
-
 // @lat: [[nuxt-layer#Instructions#Gestures]]
 /**
  * Plays an instruction with a pointer of its own, again and again, until the instruction changes. It waits while the
@@ -64,6 +31,8 @@ export function useInstructionGesture(instruction: () => Instruction | undefined
     const scene = shallowReactive(createScene())
     /** The component that an `add` drags, where it will land. */
     const ghost = shallowReactive<{ node: DocumentNode | null }>({ node: null })
+
+    const popup = useNodesPopup()
 
     // Without motion, the pointer goes straight to the end and stays there.
     const isStill = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -98,10 +67,8 @@ export function useInstructionGesture(instruction: () => Instruction | undefined
             signal.throwIfAborted()
         }
 
-        const templates = Object.values(store.getState().templates)
-        const isParameter = getParameterLibrary(templates).some(({ templates }) => templates.some(({ guid }) => guid === templateId))
-        const library = isParameter ? 'parameters' : 'components'
-        const button = find(`[data-library="${library}"]`)
+        const clear = find('[data-library-clear]')
+        const button = find('[data-library]')
 
         if (!isShown(button)) {
             return null
@@ -111,22 +78,19 @@ export function useInstructionGesture(instruction: () => Instruction | undefined
             await press(button, () => button.click())
         }
 
-        if (library === 'components') {
-            const [category, sections] = [...getComponentLibrary(templates)].find(([, sections]) =>
-                sections.some(({ templates }) => templates.some(({ guid }) => guid === templateId))
-            ) ?? []
-            const section = sections?.find(({ templates }) => templates.some(({ guid }) => guid === templateId))
+        const isListed = () => isShown(find(`[data-template-id="${CSS.escape(templateId)}"]`))
 
-            for (const tab of [
-                category && `[data-category="${CSS.escape(category)}"]`,
-                section && `[data-section="${CSS.escape(section.name)}"]`,
-            ]) {
-                const element = tab ? find(tab) : null
+        if (!isListed() && isShown(clear)) {
+            await press(clear, () => clear.click())
+        }
 
-                if (isShown(element) && element.getAttribute('aria-pressed') !== 'true') {
-                    await press(element, () => element.click())
-                }
-            }
+        const library = getLibraries(Object.values(store.getState().templates)).find(({ sections }) =>
+            sections.some(({ templates }) => templates.some(({ guid }) => guid === templateId))
+        )
+        const heading = library && find(`[data-category="${CSS.escape(library.name)}"]`)
+
+        if (!isListed() && isShown(heading)) {
+            await press(heading, () => heading.click())
         }
 
         const item = find(`[data-template-id="${CSS.escape(templateId)}"]`)
@@ -140,8 +104,34 @@ export function useInstructionGesture(instruction: () => Instruction | undefined
         return item
     }
 
+    /** Double-clicks the canvas and types the name. The box is only drawn, because the real one would take the focus. */
+    const playSearch = async (name: string, getPlace: () => Point, hand: ReturnType<typeof createHand>): Promise<void> => {
+        await hand.moveTo(getPlace, 1000)
+
+        for (const pause of [90, 250]) {
+            await hand.press(getPlace, 90)
+            hand.release()
+            await hand.stayAt(getPlace, pause)
+        }
+
+        for (let length = 0; length <= name.length; length++) {
+            scene.search = { at: getPlace(), text: name.slice(0, length) }
+            await hand.stayAt(getPlace, 70)
+        }
+
+        const getOption = (): Point => ({ x: getPlace().x - 60, y: getPlace().y + 42 })
+
+        await hand.stayAt(getPlace, 300)
+        await hand.moveTo(getOption, 500)
+        await hand.press(getOption)
+        scene.search = null
+        scene.drag = 'dropped'
+        hand.release()
+        await hand.stayAt(getOption, wait)
+    }
+
     const playAdd = async (
-        { node: { templateId }, position }: Extract<Instruction, { type: 'add' }>,
+        { node: { templateId }, position, via }: Extract<Instruction, { type: 'add' }>,
         hand: ReturnType<typeof createHand>,
         signal: AbortSignal
     ): Promise<void> => {
@@ -154,11 +144,16 @@ export function useInstructionGesture(instruction: () => Instruction | undefined
         if (!ghost.node) {
             const node = createInstance(template, store.getState().ui.preferences)
 
-            ghost.node = { ...node, position: getPlace(node.dimensions, position) }
+            ghost.node = { ...node, position: getFreePlace(node.dimensions, position) }
         }
 
         const { position: { x, y }, dimensions: { width, height } } = ghost.node
         const getEnd = (): Point => toScreen({ x: x + width / 2, y: y + height / 2 }, store.getState().camera)
+
+        if (via === 'search') {
+            await playSearch(template.name, getEnd, hand)
+            return
+        }
 
         const item = await openLibrary(templateId, hand, signal)
         // Without the library, such as on a phone, it comes in from below.
@@ -218,7 +213,8 @@ export function useInstructionGesture(instruction: () => Instruction | undefined
 
         const current = instruction()
 
-        if (!current) {
+        // What the user opened comes first, such as the search box.
+        if (!current || popup.value) {
             return
         }
 
@@ -245,6 +241,13 @@ export function useInstructionGesture(instruction: () => Instruction | undefined
         }
     }, { immediate: true })
 
+    const startLater = (): void => {
+        clearTimeout(timer)
+        timer = setTimeout(start, IDLE_MS)
+    }
+
+    watch(popup, (open) => (open ? stop() : startLater()))
+
     // The user's own hand comes first. Clicks that this makes itself have no pointer event.
     const abort = new AbortController()
     const options = { signal: abort.signal, capture: true }
@@ -259,8 +262,7 @@ export function useInstructionGesture(instruction: () => Instruction | undefined
     const resume = (): void => {
         if (isUserPressing) {
             isUserPressing = false
-            clearTimeout(timer)
-            timer = setTimeout(start, IDLE_MS)
+            startLater()
         }
     }
 
