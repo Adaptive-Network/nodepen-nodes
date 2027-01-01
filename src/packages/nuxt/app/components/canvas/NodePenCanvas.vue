@@ -52,6 +52,8 @@ const emit = defineEmits<{
     'activity': [activity: NodePenActivity]
 }>()
 
+defineSlots<{ overlay?: () => unknown }>()
+
 /** Copies out of any proxies, which the store should not hold. */
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value))
 
@@ -134,6 +136,7 @@ onScopeDispose(() => store.setState(initialState))
 
 const ui = useNodePenUi('editor')
 const regionUi = useNodePenUi('region')
+const overlayUi = useNodePenUi('overlay')
 
 const root = useTemplateRef<HTMLDivElement>('root')
 const { svgProps, svgStyle, listeners } = useNodesCamera(root)
@@ -181,4 +184,6 @@ const regionBox = computed(() => (region.value.isActive ? getRegionBox(region.va
             <NodePenPresence layer="above" />
         </svg>
     </div>
+    <!-- Beside the canvas and not in it, so that the canvas doesn't pan or select when you use what is here. -->
+    <div v-if="$slots.overlay" :class="overlayUi()"><slot name="overlay" /></div>
 </template>

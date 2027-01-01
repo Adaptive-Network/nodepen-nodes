@@ -76,6 +76,11 @@ defineEmits<{
 defineSlots<{
     /** Your own panels, below the ones on the left. Use `<NodePenSidePanel>` to make them look the same. */
     panels?: () => unknown
+    /**
+     * Your own components over the canvas, as many as you like. Only they react to the pointer, and not the space
+     * between them. Use `<NodePenNodeAnchor>` to keep something at a node.
+     */
+    overlay?: () => unknown
 }>()
 
 provideNodesPopup()
@@ -109,7 +114,9 @@ const ui = useNodePenUi('editor')
                 @select-locked-template="$emit('select-locked-template', $event)"
                 @attach-models="$emit('attach-models')"
                 @activity="$emit('activity', $event)"
-            />
+            >
+                <template v-if="$slots.overlay" #overlay><slot name="overlay" /></template>
+            </NodePenCanvas>
             <NodePenModelView v-if="modelView" />
             <NodePenPanels :panels :runnable="isRunnable" @run="$emit('run')"><slot name="panels" /></NodePenPanels>
         </div>
