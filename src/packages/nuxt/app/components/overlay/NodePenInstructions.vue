@@ -1,0 +1,220 @@
+<script setup lang="ts">
+import { computed, onMounted, onScopeDispose, ref, watch } from 'vue'
+import {
+    findInstructionNodes,
+    findInstructionPort,
+    findInstructionWire,
+    getInstructionNames,
+    getInstructionNodes,
+    getInstructionText,
+    getNextInstruction,
+    getWirePath,
+    isInstructionDone,
+    revealNodes,
+    store,
+} from '@adaptive-network/nodepen-core'
+import type { DocumentNode, Instruction, NodePortReference } from '@adaptive-network/nodepen-core'
+import { useInstructionGesture } from '../../composables/useInstructionGesture'
+import { useNodePenUi } from '../../composables/useNodePenUi'
+import { useNodesStore } from '../../composables/useNodesStore'
+import { toScreen, toWorld } from '../../lib/canvas'
+import type { Point } from '../../lib/canvas'
+import { ICONS } from '../../lib/icons'
+
+// @lat: [[nuxt-layer#Instructions]]
+/**
+ * Shows someone what to do, one instruction at a time, for the `overlay` slot of the editor. A pointer demonstrates it
+ * until they have done it themselves, and then the next one comes.
+ */
+const props = withDefaults(
+    defineProps<{
+        instructions: readonly Instruction[]
+        /** The nodes that the script started with. What someone adds is told apart by these. */
+        initialNodeIds?: readonly string[]
+    }>(),
+    { initialNodeIds: () => [] }
+)
+
+const emit = defineEmits<{
+    /** The last instruction was done or skipped. */
+    finish: []
+    /** The user wants them out of the way. */
+    close: []
+}>()
+
+const nodes = useNodesStore((state) => state.document.nodes)
+const templates = useNodesStore((state) => state.templates)
+const camera = useNodesStore((state) => state.camera)
+
+const found = computed(() => findInstructionNodes(props.instructions, nodes.value, props.initialNodeIds))
+
+const index = ref(getNextInstruction(props.instructions, nodes.value, props.initialNodeIds))
+const current = computed(() => props.instructions[index.value])
+/** Without one of its nodes, such as after skipping the instruction that adds it, there is nothing to show. */
+const missing = computed(() => current.value && getInstructionNodes(current.value).find(({ id }) => !found.value.has(id)))
+
+const next = (): void => {
+    index.value++
+
+    if (!current.value) {
+        emit('finish')
+    }
+}
+
+watch([current, nodes], () => {
+    while (current.value && isInstructionDone(current.value, nodes.value, found.value)) {
+        next()
+    }
+}, { immediate: true })
+
+/** A click leaves nothing in the document, so it is done as soon as it happens. */
+const onPress = ({ target }: PointerEvent): void => {
+    if (current.value?.type !== 'click' || !(target instanceof Element)) {
+        return
+    }
+
+    const { node: { id }, port } = current.value
+    const node = found.value.get(id)
+    const isNode = target.closest('[data-node-id]')?.getAttribute('data-node-id') === node?.instanceId
+    const portId = target.closest('[data-port-id]')?.getAttribute('data-port-id')
+
+    if (node && isNode && (!port || portId === findInstructionPort(node, port))) {
+        next()
+    }
+}
+
+const abort = new AbortController()
+onMounted(() => store.getState().registry.canvasRoot.current?.addEventListener('pointerdown', onPress, { capture: true, signal: abort.signal }))
+onScopeDispose(() => abort.abort())
+
+const { apply } = store.getState().dispatch
+
+// Brings what the instruction is about into view, once.
+watch(current, (instruction) => {
+    const ids = instruction ? getInstructionNodes(instruction).flatMap(({ id }) => found.value.get(id)?.instanceId ?? []) : []
+
+    if (ids.length > 0) {
+        apply((state) => revealNodes(state, ids))
+    }
+}, { immediate: true })
+
+const { scene, ghost } = useInstructionGesture(() => (missing.value ? undefined : current.value), () => found.value)
+
+const ghostTemplate = computed(() => ghost.node && templates.value[ghost.node.templateId])
+/** The component follows the pointer until it lands. */
+const ghostPosition = computed((): Point | null => {
+    const { node } = ghost
+
+    if (!node || !scene.cursor || scene.drag === 'none') {
+        return null
+    }
+
+    if (scene.drag === 'dropped') {
+        return node.position
+    }
+
+    const { x, y } = fromEditor(scene.cursor)
+
+    return { x: x - node.dimensions.width / 2, y: y - node.dimensions.height / 2 }
+})
+
+/** From pixels in the editor to a position in the document. */
+const fromEditor = ({ x, y }: Point): Point => {
+    const { width, height } = camera.value.viewport
+
+    return toWorld({ x: x - width / 2, y: y - height / 2 })
+}
+
+const getAnchor = ({ nodeInstanceId, portInstanceId }: NodePortReference): Point | null => {
+    const node = nodes.value[nodeInstanceId]
+    const anchor = node?.anchors[portInstanceId]
+
+    return node && anchor ? { x: node.position.x + anchor.dx, y: node.position.y + anchor.dy } : null
+}
+
+const ends = computed(() => {
+    const wire = current.value?.type === 'connect' ? findInstructionWire(current.value, found.value) : null
+
+    return wire && { from: getAnchor(wire.from), to: getAnchor(wire.to) }
+})
+
+const wirePath = computed(() => {
+    const from = ends.value?.from
+    const to = scene.drag === 'dropped' ? ends.value?.to : scene.cursor && fromEditor(scene.cursor)
+
+    return scene.drag !== 'none' && from && to ? getWirePath(from, to) : null
+})
+
+/** The ports or the node that the instruction is about. They stay marked while the pointer waits. */
+const marks = computed((): { ports: Point[]; node: DocumentNode | null } => {
+    if (current.value?.type === 'click') {
+        const { node: { id }, port } = current.value
+        const node = found.value.get(id)
+        const portId = node && port && findInstructionPort(node, port)
+        const point = portId && getAnchor({ nodeInstanceId: node.instanceId, portInstanceId: portId })
+
+        return { ports: point ? [point] : [], node: port ? null : (node ?? null) }
+    }
+
+    return { ports: [ends.value?.from, ends.value?.to].filter((point) => !!point), node: null }
+})
+
+const transform = computed(() => {
+    const { x, y } = toScreen({ x: 0, y: 0 }, camera.value)
+
+    return `translate(${x} ${y}) scale(${camera.value.zoom})`
+})
+
+const text = computed(() => (current.value ? getInstructionText(current.value, found.value, templates.value) : ''))
+const missingName = computed(() => missing.value && getInstructionNames(missing.value, undefined, found.value, templates.value).node)
+
+const POINTER = 'M1.954 1.303 14.783 5.356Q15.736 5.658 14.812 6.039L9.37 8.285C8.878 8.488 8.487 8.879 8.284 9.371L6.039 14.812Q5.657 15.737 5.356 14.783L1.302 1.955Q1.001 1.001 1.954 1.303Z'
+
+const ui = useNodePenUi('instructions')
+const wireUi = useNodePenUi('wire')
+</script>
+
+<template>
+    <div :class="ui()">
+        <svg :class="ui('scene')" aria-hidden="true">
+            <g :transform>
+                <path v-if="wirePath" :class="wireUi('line')" :d="wirePath" />
+                <circle v-for="({ x, y }, i) in marks.ports" :key="i" :class="ui('mark')" :cx="x" :cy="y" r="14" />
+                <rect
+                    v-if="marks.node"
+                    :class="ui('mark')"
+                    :x="marks.node.position.x - 6"
+                    :y="marks.node.position.y - 6"
+                    :width="marks.node.dimensions.width + 12"
+                    :height="marks.node.dimensions.height + 12"
+                    rx="12"
+                />
+                <g
+                    v-if="ghost.node && ghostTemplate && ghostPosition"
+                    :class="ui('ghost')"
+                    :transform="`translate(${ghostPosition.x} ${ghostPosition.y})`"
+                >
+                    <NodePenNodeContent :node="ghost.node" :template="ghostTemplate" />
+                </g>
+            </g>
+            <g v-if="scene.cursor" :transform="`translate(${scene.cursor.x} ${scene.cursor.y})`">
+                <circle v-if="scene.isPressed" :class="ui('press')" r="16" />
+                <path :class="ui('cursor')" :d="POINTER" transform="scale(1.7)" vector-effect="non-scaling-stroke" />
+            </g>
+        </svg>
+        <div :class="ui('card')" role="group" aria-label="Instructions">
+            <div :class="ui('text')" role="status">
+                <template v-if="current">
+                    <span :class="ui('count')">{{ index + 1 }} of {{ instructions.length }}</span>
+                    <p>{{ text }}</p>
+                    <p v-if="missing" :class="ui('note')">{{ missingName }} isn't on the canvas. Add it, or skip this one.</p>
+                </template>
+                <p v-else>You followed all the instructions.</p>
+            </div>
+            <button v-if="current" :class="ui('skip')" type="button" @click="next">Skip</button>
+            <button :class="ui('close')" type="button" aria-label="Close instructions" title="Close" @click="$emit('close')">
+                <NodePenIcon :path="ICONS.close" :size="16" />
+            </button>
+        </div>
+    </div>
+</template>

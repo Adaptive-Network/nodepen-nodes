@@ -58,6 +58,7 @@ const sidebarUi = useNodePenUi('sidebar')
                     :key="name"
                     :class="ui('tab')"
                     type="button"
+                    :data-category="name"
                     :aria-pressed="name === category"
                     @click="chosenCategory = name"
                 >
@@ -70,6 +71,7 @@ const sidebarUi = useNodePenUi('sidebar')
                     :key="name"
                     :class="ui('tab')"
                     type="button"
+                    :data-section="name"
                     :aria-pressed="name === section?.name"
                     @click="chosenSection = name"
                 >
@@ -95,6 +97,7 @@ const sidebarUi = useNodePenUi('sidebar')
         <button
             :class="sidebarUi('button')"
             type="button"
+            data-library="components"
             aria-label="Components"
             title="Components"
             :aria-expanded="open === 'components'"
@@ -105,6 +108,7 @@ const sidebarUi = useNodePenUi('sidebar')
         <button
             :class="sidebarUi('button')"
             type="button"
+            data-library="parameters"
             aria-label="Parameters"
             title="Parameters"
             :aria-expanded="open === 'parameters'"

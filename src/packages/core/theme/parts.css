@@ -10,7 +10,7 @@
     position: relative;
     width: 100%;
     height: 100%;
-    overflow: hidden;
+    overflow: clip; /* Not `hidden`, which still scrolls to what gets the focus. */
     isolation: isolate;
     background: var(--np-canvas-fill, var(--np-canvas));
 }
@@ -19,7 +19,7 @@
     position: relative;
     width: 100%;
     height: 100%;
-    overflow: hidden;
+    overflow: clip;
     touch-action: none;
     user-select: none;
 }
@@ -41,6 +41,122 @@
     top: 0;
     left: 0;
     pointer-events: none;
+}
+
+/* Over the panels, because instructions also show what to press in the library. */
+.np-overlay > .np-instructions {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+}
+
+.np-instructions-scene {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+}
+
+.np-instructions-scene * {
+    pointer-events: none;
+}
+
+.np-instructions-scene .np-wire-line {
+    stroke: var(--np-instructions-stroke, var(--np-accent-strong));
+}
+
+.np-instructions-ghost {
+    --np-node-current-fill: var(--np-instructions-ghost-fill, var(--np-accent));
+
+    opacity: 0.85;
+}
+
+.np-instructions-mark,
+.np-instructions-press {
+    fill: var(--np-instructions-stroke, var(--np-accent-strong));
+    fill-opacity: 0.2;
+    stroke: var(--np-instructions-stroke, var(--np-accent-strong));
+    stroke-width: 3;
+}
+
+.np-instructions-cursor {
+    fill: var(--np-instructions-cursor-fill, var(--np-ink));
+    stroke: var(--np-instructions-cursor-stroke, var(--np-surface));
+    stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .np-instructions-mark {
+        animation: np-instructions-pulse 1.4s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes np-instructions-pulse {
+    to {
+        fill-opacity: 0;
+        stroke-opacity: 0.4;
+    }
+}
+
+.np-instructions-card {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(480px, calc(100% - 32px));
+    padding: 10px 10px 10px 14px;
+    border: 2px solid var(--np-instructions-card-stroke, var(--np-ink));
+    border-radius: var(--np-instructions-radius, 6px);
+    background: var(--np-instructions-fill, var(--np-surface));
+    box-shadow: 0 4px 0 0 var(--np-shadow-color);
+    color: var(--np-instructions-text, var(--np-ink));
+    font: 500 14px / 20px var(--np-font-sans);
+    pointer-events: auto;
+    transform: translateX(-50%);
+}
+
+.np-instructions-card p {
+    margin: 0;
+}
+
+.np-instructions-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.np-instructions-count,
+.np-instructions-note {
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+.np-instructions-skip,
+.np-instructions-close {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: 28px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.np-instructions-close {
+    padding: 0 6px;
+}
+
+.np-instructions-skip:hover,
+.np-instructions-close:hover {
+    background: var(--np-surface-muted);
 }
 
 .np-editor-canvas {
