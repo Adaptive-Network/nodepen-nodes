@@ -30,7 +30,9 @@ Arranging places nodes in columns that follow their wires from left to right, an
 
 [[src/packages/core/utils/layout/getArrangedPositions.ts#getArrangedPositions]] gives the graph to dagre. Groups become dagre's nested boxes. NodePen's groups can also overlap, so a node that is in several counts for the smallest one.
 
-Dagre doesn't know where ports are. It only hears about wires from the top port down, so wires into one node can still cross. The middle of the nodes stays where it was, so the graph doesn't leave the screen.
+Dagre doesn't know where ports are. So afterwards [[src/packages/core/utils/layout/untanglePorts.ts#untanglePorts]] swaps neighbours in a column when that makes their wires straighter.
+
+The middle of the nodes stays where it was, so the graph doesn't leave the screen.
 
 The store's `arrangeNodes` action applies the result as one save, and so as one undo step. Only the Nuxt layer has a menu item for it, when you right-click the canvas.
 

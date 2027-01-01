@@ -50,6 +50,10 @@ The automatic layout of nodes, which is done by dagre.
 
 Every node is to the right of the nodes that feed it, and no two nodes overlap.
 
+### Sources follow the order of the ports
+
+Nodes that feed one node are in the order of its ports, so that their wires don't cross.
+
 ### Groups stay apart
 
 No other node ends up inside the box of a group, also when a group is inside another.

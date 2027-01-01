@@ -50,6 +50,16 @@ describe('getArrangedPositions', () => {
         }
     })
 
+    // @lat: [[tests#Arranging#Sources follow the order of the ports]]
+    test('puts sources in the order of the ports that they feed', () => {
+        const sources = ['a', 'b', 'c', 'd']
+        const node = createNode('z', ['d', 'b', 'a', 'c'])
+        node.anchors = { ...node.anchors, ...Object.fromEntries([0, 1, 2, 3].map((i) => [`in-${i}`, { dx: 0, dy: 10 + i * 10 }])) }
+        const positions = getArrangedPositions(createDocument([...sources.map((id) => createNode(id)), node], { g: sources }))
+
+        expect(sources.sort((a, b) => positions[a].y - positions[b].y)).toEqual(['d', 'b', 'a', 'c'])
+    })
+
     // @lat: [[tests#Arranging#Groups stay apart]]
     test('keeps other nodes out of a group, also with nested and overlapping groups', () => {
         const nodes = [

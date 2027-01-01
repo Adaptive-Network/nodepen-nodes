@@ -1,6 +1,7 @@
 import { Graph, layout } from '@dagrejs/dagre'
 import type * as NodePen from '@core/types'
 import { DIMENSIONS } from '@core/constants'
+import { untanglePorts } from './untanglePorts'
 
 const { GROUP_LABEL_GAP, GROUP_LABEL_HEIGHT, GROUP_PADDING } = DIMENSIONS
 
@@ -107,6 +108,8 @@ export const getArrangedPositions = (
         arranged[instanceId] = { x: Math.round(x - dimensions.width / 2), y: Math.round(y - dimensions.height / 2) }
         current[instanceId] = position
     }
+
+    untanglePorts(included, arranged, parents, ROW_GAP)
 
     const from = getCenter(included, arranged)
     const to = getCenter(included, current)
