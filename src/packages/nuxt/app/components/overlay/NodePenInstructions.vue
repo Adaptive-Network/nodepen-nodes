@@ -86,7 +86,8 @@ const onPress = ({ target }: PointerEvent): void => {
 
     const { node: { id }, port } = current.value
     const node = found.value.get(id)
-    const isNode = target.closest('[data-node-id]')?.getAttribute('data-node-id') === node?.instanceId
+    const isCanvas = !!store.getState().registry.canvasRoot.current?.contains(target)
+    const isNode = isCanvas && target.closest('[data-node-id]')?.getAttribute('data-node-id') === node?.instanceId
     const portId = target.closest('[data-port-id]')?.getAttribute('data-port-id')
 
     if (node && isNode && (!port || portId === findInstructionPort(node, port))) {
@@ -94,22 +95,37 @@ const onPress = ({ target }: PointerEvent): void => {
     }
 }
 
+/** This can be there before the canvas around it, which only knows its size after the first frame. */
+const isReady = ref(false)
 const abort = new AbortController()
-onMounted(() => store.getState().registry.canvasRoot.current?.addEventListener('pointerdown', onPress, { capture: true, signal: abort.signal }))
+
+onMounted(() => {
+    // On the window, because the canvas is mounted after what is in it.
+    window.addEventListener('pointerdown', onPress, { capture: true, signal: abort.signal })
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        isReady.value = !abort.signal.aborted
+    }))
+})
 onScopeDispose(() => abort.abort())
 
 const { apply } = store.getState().dispatch
 
+/** How much of the canvas the card covers, in pixels. */
+const CARD_HEIGHT = 90
+
 // Brings what the instruction is about into view, once.
-watch(current, (instruction) => {
+watch([current, isReady], ([instruction]) => {
     const ids = instruction ? getInstructionNodes(instruction).flatMap(({ id }) => found.value.get(id)?.instanceId ?? []) : []
 
-    if (ids.length > 0) {
-        apply((state) => revealNodes(state, ids))
+    if (isReady.value && ids.length > 0) {
+        apply((state) => revealNodes(state, ids, CARD_HEIGHT))
     }
-}, { immediate: true })
+})
 
-const { scene, ghost } = useInstructionGesture(() => (missing.value ? undefined : current.value), () => found.value)
+const { scene, ghost } = useInstructionGesture(
+    () => (isReady.value && !missing.value ? current.value : undefined),
+    () => found.value
+)
 
 const ghostTemplate = computed(() => ghost.node && templates.value[ghost.node.templateId])
 /** The component follows the pointer until it lands. */

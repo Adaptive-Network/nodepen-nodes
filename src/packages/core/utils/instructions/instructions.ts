@@ -282,7 +282,7 @@ export const getInstructionText = (
             const { node, port } = instruction
 
             return port
-                ? `Click the ${port.direction} ${getEnd(node, port)}`
+                ? `Click the ${port.direction} ${getInstructionNames(node, port, found, templates).port ? '' : 'of '}${getEnd(node, port)}`
                 : `Click ${getInstructionNames(node, undefined, found, templates).node}`
         }
         case 'connect': {
