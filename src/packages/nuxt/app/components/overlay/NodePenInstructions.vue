@@ -31,11 +31,15 @@ const props = withDefaults(
         instructions: readonly Instruction[]
         /** The nodes that the script started with. What someone adds is told apart by these. */
         initialNodeIds?: readonly string[]
+        /** Which instruction to begin with, such as the last one of `progress`. Without it, the first one to do. */
+        startAt?: number
     }>(),
-    { initialNodeIds: () => [] }
+    { initialNodeIds: () => [], startAt: undefined }
 )
 
 const emit = defineEmits<{
+    /** Another instruction is up. Keep it for `startAt` if you take this component away and bring it back. */
+    progress: [index: number]
     /** The last instruction was done or skipped. */
     finish: []
     /** The user wants them out of the way. */
@@ -48,13 +52,20 @@ const camera = useNodesStore((state) => state.camera)
 
 const found = computed(() => findInstructionNodes(props.instructions, nodes.value, props.initialNodeIds))
 
-const index = ref(getNextInstruction(props.instructions, nodes.value, props.initialNodeIds))
+const index = ref(props.startAt ?? getNextInstruction(props.instructions, nodes.value, props.initialNodeIds))
+
+// Someone who comes back after doing them all doesn't need to hear that again.
+if (props.startAt === undefined && index.value >= props.instructions.length) {
+    emit('close')
+}
+
 const current = computed(() => props.instructions[index.value])
 /** Without one of its nodes, such as after skipping the instruction that adds it, there is nothing to show. */
 const missing = computed(() => current.value && getInstructionNodes(current.value).find(({ id }) => !found.value.has(id)))
 
 const next = (): void => {
     index.value++
+    emit('progress', index.value)
 
     if (!current.value) {
         emit('finish')
