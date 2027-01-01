@@ -147,13 +147,13 @@
 .np-instructions-card {
     position: absolute;
     top: 16px;
-    left: 50%;
+    left: calc(50% + var(--np-library-inset, 0px) / 2);
     display: flex;
     align-items: center;
     gap: 8px;
     box-sizing: border-box;
     width: max-content;
-    max-width: min(480px, calc(100% - 32px));
+    max-width: min(480px, calc(100% - 32px - var(--np-library-inset, 0px)));
     padding: 10px 10px 10px 14px;
     border: 2px solid var(--np-instructions-card-stroke, var(--np-ink));
     border-radius: var(--np-instructions-radius, 6px);
@@ -1067,6 +1067,10 @@ rect:is(.np-control-target, .np-panel-target, .np-control-box[rx]) {
     pointer-events: none;
 }
 
+.np-model-area:not(:has(> [data-expanded])) {
+    padding-left: var(--np-library-inset, 0px);
+}
+
 .np-model-area:has(> [data-expanded]) {
     justify-content: flex-end;
 }
@@ -1640,6 +1644,7 @@ rect:is(.np-control-target, .np-panel-target, .np-control-box[rx]) {
 }
 
 .np-editor:has(.np-library) {
+    --np-library-inset: var(--np-library-width, 232px);
     --np-panels-gutter: calc(var(--np-library-width, 232px) + 28px);
 }
 
@@ -1706,6 +1711,7 @@ rect:is(.np-control-target, .np-panel-target, .np-control-box[rx]) {
     }
 
     .np-editor {
+        --np-library-inset: 0px !important;
         --np-panels-gutter: 0px !important;
     }
 }
