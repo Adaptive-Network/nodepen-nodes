@@ -102,10 +102,13 @@ If a coding agent does this for you, give it the [skills](../../../README.md#ski
 | Ctrl+A, C, V, Z, Y | Select all, copy, paste, undo, redo |
 | Ctrl+G, Ctrl+Shift+G | Group, ungroup |
 | Ctrl+Q | Hide or show |
+| Right-click the canvas, Arrange all | Lay the nodes out from left to right along their wires. With two or more selected, only those |
 | Delete, Escape | Delete, clear the selection |
 | Right button drag, scroll | Pan, zoom |
 | Click the small 3D view | Open it. Drag its left edge to resize it |
 | Right-click a geometry parameter, Pick geometry | Choose objects from the attached Rhino files |
+
+**Your own button.** To arrange from a button in your app, call `store.getState().dispatch.arrangeNodes()` from `@adaptive-network/nodepen-core`. The result arrives as `update:document`, like any other edit.
 
 ## Theme it
 

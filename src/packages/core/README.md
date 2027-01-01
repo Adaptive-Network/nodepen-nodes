@@ -31,6 +31,8 @@ const addNode = (document: Document, template: NodeTemplate, x: number, y: numbe
 }
 ```
 
+`getArrangedPositions(document)` lays the nodes out from left to right along their wires, and returns a position for each.
+
 The types are in [`types`](types), starting from [`Document.ts`](types/Document.ts).
 
 ## Work on this package

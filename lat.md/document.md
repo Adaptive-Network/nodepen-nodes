@@ -24,6 +24,16 @@ There is no list of wires. Each node keeps the sources of its own inputs, so a w
 
 [[src/packages/core/utils/wires/getWirePath.ts#getWirePath]] works out the curve between two ports.
 
+## Arranging
+
+Arranging places nodes in columns that follow their wires from left to right, and keeps groups apart. It only runs when the user asks, and moves the selection, or everything when fewer than two nodes are selected.
+
+[[src/packages/core/utils/layout/getArrangedPositions.ts#getArrangedPositions]] gives the graph to dagre. Groups become dagre's nested boxes. NodePen's groups can also overlap, so a node that is in several counts for the smallest one.
+
+Dagre doesn't know where ports are. It only hears about wires from the top port down, so wires into one node can still cross. The middle of the nodes stays where it was, so the graph doesn't leave the screen.
+
+The store's `arrangeNodes` action applies the result as one save, and so as one undo step. Only the Nuxt layer has a menu item for it, when you right-click the canvas.
+
 ## Node types
 
 How a node looks and behaves depends on its template. [[src/packages/core/utils/templates/getNodeTypeForTemplate.ts#getNodeTypeForTemplate]] turns a template into a type, and each version has one component per type.

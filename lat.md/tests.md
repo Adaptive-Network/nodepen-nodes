@@ -42,6 +42,30 @@ Only the last update for each key applies, once per frame, so that fast pointer 
 
 With editing off, only shortcuts that leave the document alone work.
 
+## Arranging
+
+The automatic layout of nodes, which is done by dagre.
+
+### Wires run from left to right
+
+Every node is to the right of the nodes that feed it, and no two nodes overlap.
+
+### Groups stay apart
+
+No other node ends up inside the box of a group, also when a group is inside another.
+
+### Arranging twice changes nothing
+
+The second result equals the first, around the same middle, so that the graph doesn't creep across the canvas.
+
+### Arranging saves once
+
+It is one save without a new solution, and no save at all when every node is already in place.
+
+### Only the selection moves
+
+With two or more nodes selected, the others stay where they are.
+
 ## Theme
 
 That the copies of the theme stay equal.

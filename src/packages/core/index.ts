@@ -37,6 +37,7 @@ export { getSquareIntersection } from './utils/geometry/lines/getSquareIntersect
 export { getLeftRoundedRectanglePath } from './utils/geometry'
 export { deepEqual, newGuid } from './utils/common'
 export { getLanguageLabel } from './utils/documents/getLanguageLabel'
+export { getArrangedPositions } from './utils/layout/getArrangedPositions'
 export { getPortContextMenuKey } from './utils/keys/getPortContextMenuKey'
 export { distance, getRandomInteger } from './utils/numerics'
 export { getRandomFloat, pickRandomItem } from './utils/numerics/random'

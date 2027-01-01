@@ -64,6 +64,17 @@ describe('getMenuEntries', () => {
         expect(onSaveDocument).toHaveBeenCalled()
     })
 
+    it('arranges the selection, or everything when fewer than two nodes are selected', () => {
+        selectNodes(['a', 'b'], 'set')
+        choose(getMenuEntries({ type: 'canvas' }, open), 'Arrange selection')
+        expect(getDocument().nodes.a!.position).not.toEqual(getDocument().nodes.b!.position)
+        expect(getDocument().nodes.c!.position).toEqual({ x: 0, y: 0 })
+
+        selectNodes(['a'], 'set')
+        choose(getMenuEntries({ type: 'canvas' }, open), 'Arrange all')
+        expect(getDocument().nodes.c!.position).not.toEqual({ x: 0, y: 0 })
+    })
+
     it('adds the selection to a group, without repeats', () => {
         selectNodes(['b', 'c'], 'set')
         choose(getGroup(), 'Add to group')

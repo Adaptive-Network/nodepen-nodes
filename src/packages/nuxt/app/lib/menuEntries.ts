@@ -2,6 +2,7 @@ import {
     COMPONENTS,
     getClusterByNodeInstanceId,
     getGenericParameterPortTemplate,
+    getNodesToArrange,
     getNodeTypeForTemplate,
     getPortConnections,
     getPortTemplate,
@@ -75,7 +76,12 @@ const getCanvasEntries = (): MenuEntry[] => {
         })
     }
 
+    const { dispatch, document } = getState()
+    const isPart = getNodesToArrange(getState()).length < Object.keys(document.nodes).length
+
     return [
+        { type: 'item', label: isPart ? 'Arrange selection' : 'Arrange all', icon: 'arrange', onSelect: dispatch.arrangeNodes },
+        DIVIDER,
         { type: 'item', label: 'Show selection', icon: 'show', onSelect: setVisible(true) },
         { type: 'item', label: 'Hide selection', icon: 'hide', onSelect: setVisible(false) },
     ]
