@@ -17,6 +17,7 @@ import { tryGetControl } from '@core/utils/controls'
 import { getValidGeometryForType } from '@core/utils/geometry-types'
 import { saveDocument } from './utils/saveDocument'
 import { getNodesToArrange } from './utils/getNodesToArrange'
+import { revealNodes } from './utils/revealNodes'
 import { getArrangedPositions } from '@core/utils/layout/getArrangedPositions'
 import { newGuid } from '@core/utils/common'
 import { getNextSelection, type SelectionMode } from '@core/utils/selection'
@@ -509,7 +510,8 @@ export const createDispatch = (set: BaseSetter, get: BaseGetter) => {
             set(
                 (state) => {
                     const { nodes, groups } = current(state.document)
-                    const moved = Object.entries(getArrangedPositions({ nodes, groups }, getNodesToArrange(state))).filter(
+                    const nodeIds = getNodesToArrange(state)
+                    const moved = Object.entries(getArrangedPositions({ nodes, groups }, nodeIds)).filter(
                         ([id, { x, y }]) => nodes[id].position.x !== x || nodes[id].position.y !== y
                     )
 
@@ -522,6 +524,8 @@ export const createDispatch = (set: BaseSetter, get: BaseGetter) => {
                         state.document.nodes[id].position = position
                     }
 
+                    // The result can be wider than before.
+                    revealNodes(state, nodeIds)
                     saveDocument(state)
                 },
                 false,
