@@ -16,6 +16,9 @@ import { createEmptyTree } from '@core/utils/data-trees/createEmptyTree'
 import { tryGetControl } from '@core/utils/controls'
 import { getValidGeometryForType } from '@core/utils/geometry-types'
 import { saveDocument } from './utils/saveDocument'
+import { getNodesToArrange } from './utils/getNodesToArrange'
+import { revealNodes } from './utils/revealNodes'
+import { getArrangedPositions } from '@core/utils/layout/getArrangedPositions'
 import { newGuid } from '@core/utils/common'
 import { getNextSelection, type SelectionMode } from '@core/utils/selection'
 
@@ -501,6 +504,32 @@ export const createDispatch = (set: BaseSetter, get: BaseGetter) => {
                 },
                 false,
                 'node/endDrag'
+            ),
+        /** Lays out the selected nodes, or all of them when fewer than two are selected. */
+        arrangeNodes: () =>
+            set(
+                (state) => {
+                    const { nodes, groups } = current(state.document)
+                    const nodeIds = getNodesToArrange(state)
+                    const moved = Object.entries(getArrangedPositions({ nodes, groups }, nodeIds)).filter(
+                        ([id, { x, y }]) => nodes[id].position.x !== x || nodes[id].position.y !== y
+                    )
+
+                    if (moved.length === 0) {
+                        // Saving would add a step to the undo history that does nothing.
+                        return
+                    }
+
+                    for (const [id, position] of moved) {
+                        state.document.nodes[id].position = position
+                    }
+
+                    // The result can be wider than before.
+                    revealNodes(state, nodeIds)
+                    saveDocument(state)
+                },
+                false,
+                'node/arrange'
             ),
         toggleFlag: (nodeInstanceId: string, portInstanceId: string, flag: NodePen.PortFlag) => set((state) => {
             const currentFlags = state.document.nodes[nodeInstanceId]?.portConfigurations[portInstanceId]?.flags

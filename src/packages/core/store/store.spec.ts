@@ -246,3 +246,61 @@ describe('rafBatcher', () => {
         expect(state().camera.zoom).toBe(2)
     })
 })
+
+describe('arrangeNodes', () => {
+    const wire = { in: [{ nodeInstanceId: 'a', portInstanceId: 'out' }] }
+    const onSaveDocument = jest.fn()
+
+    beforeEach(() => {
+        onSaveDocument.mockClear()
+        dispatch.loadDocument(createDocument(createNode('a'), createNode('b', { sources: wire }), createNode('c', { position: { x: 900, y: 900 } })))
+        dispatch.apply((draft) => {
+            draft.callbacks = { onSaveDocument }
+        })
+    })
+
+    // @lat: [[tests#Arranging#Arranging saves once]]
+    test('saves once, keeps the solution, and does nothing the second time', () => {
+        const { isExpired } = state().solution.flags
+        dispatch.arrangeNodes()
+
+        expect(state().document.nodes['b'].position.x).toBeGreaterThan(state().document.nodes['a'].position.x + 100)
+        expect(state().solution.flags.isExpired).toBe(isExpired)
+
+        dispatch.arrangeNodes()
+        expect(onSaveDocument).toHaveBeenCalledTimes(1)
+    })
+
+    // @lat: [[tests#Arranging#Only the selection moves]]
+    test('moves only the selection when two or more nodes are selected', () => {
+        dispatch.selectNodes(['a', 'b'], 'set')
+        dispatch.arrangeNodes()
+        expect(state().document.nodes['c'].position).toEqual({ x: 900, y: 900 })
+
+        dispatch.selectNodes(['a'], 'set')
+        dispatch.arrangeNodes()
+        expect(state().document.nodes['c'].position).not.toEqual({ x: 900, y: 900 })
+    })
+
+    test('moves the camera only when the result is out of view', () => {
+        const camera = () => state().camera
+        dispatch.loadDocument(createDocument(createNode('a'), createNode('b', { sources: wire })))
+        dispatch.arrangeNodes()
+        expect(camera().position).toEqual({ x: 0, y: 0 })
+
+        dispatch.loadDocument(createDocument(createNode('a', { position: { x: 5000, y: 3000 } }), createNode('b', { sources: wire, position: { x: 5000, y: 3000 } })))
+        dispatch.arrangeNodes()
+        expect(Math.abs(camera().position.x - 5050)).toBeLessThanOrEqual(1)
+        expect(Math.abs(camera().position.y + 3025)).toBeLessThanOrEqual(1)
+        expect(camera().anchor).toEqual(camera().position)
+        expect(camera().zoom).toBe(1)
+    })
+
+    test('leaves a node alone that is still being placed', () => {
+        const status = { isEnabled: true, isVisible: true, isProvisional: true }
+        dispatch.loadDocument(createDocument(createNode('a'), createNode('b', { sources: wire }), createNode('c', { status })))
+        dispatch.arrangeNodes()
+
+        expect(state().document.nodes['c'].position).toEqual({ x: 0, y: 0 })
+    })
+})
