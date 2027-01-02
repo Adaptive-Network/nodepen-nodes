@@ -155,6 +155,11 @@ export function useNodesCamera(element: Readonly<Ref<HTMLDivElement | null>>) {
 
         let isFirst = true
 
+        // Before the panels are mounted, because they depend on how much room there is.
+        apply((state) => {
+            state.camera.viewport = { width, height }
+        })
+
         observer = new ResizeObserver(([entry]) => {
             const { width, height } = entry!.contentRect
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onScopeDispose, reactive, ref, useTemplateRef, watch } from 'vue'
+import { computed, onMounted, onScopeDispose, reactive, ref, useTemplateRef, watch } from 'vue'
 import { areNodesInView, commitCameraAnchor, revealNodes, store } from '@adaptive-network/nodepen-core'
 import { useIsEditable } from '../../composables/useIsEditable'
 import { useNodePenUi } from '../../composables/useNodePenUi'
@@ -26,7 +26,12 @@ watch(isEditable, (is) => {
 const width = useNodesStore((state) => state.camera.viewport.width)
 /** What the user chose, or else whether there is room. */
 const chosen = ref<boolean | null>(null)
-const isOpen = computed(() => wasEditable.value && (chosen.value ?? width.value >= MIN_WIDTH))
+/** The canvas knows its width once it is mounted, which is before this is. */
+const isMounted = ref(false)
+onMounted(() => {
+    isMounted.value = true
+})
+const isOpen = computed(() => isMounted.value && wasEditable.value && (chosen.value ?? width.value >= MIN_WIDTH))
 
 const query = ref('')
 const templates = useNodesStore((state) => state.templates)

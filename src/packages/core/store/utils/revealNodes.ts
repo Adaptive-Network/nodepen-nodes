@@ -3,8 +3,10 @@ import { getNodeExtents } from '@core/utils/node-dimensions'
 import type { NodesAppState } from '../state'
 import { commitCameraAnchor } from './camera'
 
-/** Screen pixels to keep free on each side, which is where the panels float. */
+/** Screen pixels to keep free on each side, which is where the panels float. Less where there is little room. */
 const MARGIN = 100
+
+const getRoom = (size: number): number => Math.max(size - Math.min(MARGIN, size / 6) * 2, 1)
 
 type Box = { left: number; upper: number; right: number; lower: number }
 
@@ -54,8 +56,8 @@ export const revealNodes = (state: NodesAppState, nodeIds: string[], top = 0): v
     const { inset } = state.ui.sidebar
 
     const fit = Math.min(
-        Math.max(viewport.width - inset - MARGIN * 2, 1) / Math.max(right - left, 1),
-        Math.max(viewport.height - MARGIN * 2, 1) / Math.max(lower - upper, 1)
+        getRoom(viewport.width - inset) / Math.max(right - left, 1),
+        getRoom(viewport.height) / Math.max(lower - upper, 1)
     )
 
     camera.zoom = Math.max(Math.min(zoom, fit), CAMERA.MINIMUM_ZOOM)
