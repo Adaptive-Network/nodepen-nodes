@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, ref, shallowRef, watch } from 'vue'
+import type { DocumentNode, Instruction, NodeHighlight } from '@adaptive-network/nodepen-core'
 import { modelUrl } from './model'
 import { createNodeTypes, createSolution, templates } from './nodeTypes'
 import { usePeople } from './people'
@@ -27,7 +28,44 @@ const solution = computed(() =>
 )
 
 const runs = ref(0)
+const notes = ref(0)
 const showPeople = ref(false)
+const showNotes = ref(false)
+const noteIds = computed(() => Object.keys(document.value.nodes).slice(0, 3))
+// Follows one wire of the sample, and then adds another component to it.
+const showInstructions = ref(false)
+const initialNodeIds = shallowRef<string[]>([])
+const instructions = shallowRef<Instruction[]>([])
+watch(showInstructions, () => {
+    const all = Object.values(document.value.nodes)
+    const [from, to] = [all[0]!, all[4]!]
+    const template = templates.find(({ name }) => name === 'Series')!
+    const end = ({ instanceId: id, templateId }: DocumentNode, index: number) => ({ id, templateId, index })
+
+    initialNodeIds.value = Object.keys(document.value.nodes)
+    instructions.value = [
+        { id: '1', type: 'click', node: end(from, 0), port: { direction: 'output', index: 0 } },
+        { id: '2', type: 'connect', from: end(from, 0), to: end(to, 2) },
+        { id: '3', type: 'add', node: { id: 'new', templateId: template.guid } },
+        { id: '5', type: 'add', via: 'search', node: { id: 'other', templateId: template.guid } },
+        { id: '4', type: 'connect', from: end(to, 0), to: { id: 'new', templateId: template.guid, index: 0 } },
+    ]
+})
+const showHighlights = ref(false)
+const highlights = computed((): NodeHighlight[] => {
+    const nodes = Object.values(document.value.nodes)
+    const wired = nodes.find(({ sources }) => Object.values(sources).some(({ length }) => length > 0))
+    const [portId, [source]] = Object.entries(wired?.sources ?? {}).find(([, { length }]) => length > 0) ?? ['', []]
+
+    return [
+        { nodeId: nodes[0]!.instanceId, tone: 'success' },
+        { nodeId: nodes[2]!.instanceId, tone: 'error' },
+        { nodeId: nodes[1]!.instanceId, portId: Object.keys(nodes[1]!.inputs)[0], tone: 'warning' },
+        ...(wired && source
+            ? [{ nodeId: wired.instanceId, portId, source: { nodeId: source.nodeInstanceId, portId: source.portInstanceId } }]
+            : []),
+    ]
+})
 const people = usePeople(() => document.value)
 
 useHead({ htmlAttrs: { class: () => (theme.value === 'dark' ? 'np-theme-dark' : '') } })
@@ -41,13 +79,23 @@ useHead({ htmlAttrs: { class: () => (theme.value === 'dark' ? 'np-theme-dark' : 
             :templates
             :solution
             :editable
+            :highlights="showHighlights ? highlights : undefined"
             :presence="showPeople ? people : undefined"
             :preferences="{ componentLabels: icons ? 'icons' : 'names' }"
             @update:document="save"
             @undo="undo"
             @redo="redo"
             @run="runs++"
-        />
+        >
+            <template #overlay>
+                <template v-if="showNotes">
+                    <NodePenNodeAnchor v-for="(id, i) in noteIds" :key="id" :node-id="id">
+                        <button class="note" type="button" @click="notes++">{{ i + 1 }}</button>
+                    </NodePenNodeAnchor>
+                </template>
+                <NodePenInstructions v-if="showInstructions" :instructions :initial-node-ids @close="showInstructions = false" />
+            </template>
+        </NodePenEditor>
         <form>
             <label>
                 Theme
@@ -68,6 +116,10 @@ useHead({ htmlAttrs: { class: () => (theme.value === 'dark' ? 'np-theme-dark' : 
             <label><input v-model="icons" type="checkbox"> Icons</label>
             <label><input v-model="editable" type="checkbox" name="editable"> Editable</label>
             <label><input v-model="showPeople" type="checkbox" name="people"> Other people</label>
+            <label><input v-model="showNotes" type="checkbox" name="notes"> Notes</label>
+            <label><input v-model="showHighlights" type="checkbox" name="highlights"> Highlights</label>
+            <label><input v-model="showInstructions" type="checkbox" name="instructions"> Instructions</label>
+            <span v-if="notes > 0">Pressed {{ notes }} notes</span>
             <span v-if="runs > 0">Launched {{ runs }} times</span>
             <span>Drag with the right button to pan, scroll to zoom</span>
         </form>
@@ -97,6 +149,15 @@ form {
     background: var(--np-surface);
     color: var(--np-ink);
     font-family: var(--np-font-sans);
+}
+
+.note {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--np-ink);
+    border-radius: 12px;
+    background: var(--np-warn);
+    color: var(--np-ink);
 }
 
 /* All a custom theme takes: change the base colours, then single out a part if you want to. */

@@ -1,116 +1,146 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { store } from '@adaptive-network/nodepen-core'
+import { computed, onMounted, onScopeDispose, reactive, ref, useTemplateRef, watch } from 'vue'
+import { areNodesInView, commitCameraAnchor, revealNodes, store } from '@adaptive-network/nodepen-core'
+import { useIsEditable } from '../../composables/useIsEditable'
 import { useNodePenUi } from '../../composables/useNodePenUi'
-import { useNodesPopup } from '../../composables/useNodesPopup'
 import { useNodesStore } from '../../composables/useNodesStore'
 import { ICONS } from '../../lib/icons'
-import { getComponentLibrary, getParameterLibrary } from '../../lib/library'
+import { getLibraries } from '../../lib/library'
 
-/** The two buttons with every component and parameter that you can add. */
-const { apply, clearInterface } = store.getState().dispatch
+// @lat: [[nuxt-layer#Side panels#Components]]
+/** The sidebar with every component that you can add, by library. It collapses to a button. */
+const { apply } = store.getState().dispatch
 
-const popup = useNodesPopup()
+/** From this width, the canvas has room for the sidebar. */
+const MIN_WIDTH = 720
+/** Up to this many components, every library starts open. */
+const FEW = 40
 
-const open = useNodesStore(({ ui: { sidebar } }) => {
-    if (sidebar.isComponentLibraryOpen) {
-        return 'components'
-    }
+// An editor that is only locked for a while keeps the sidebar, so that nothing jumps.
+const isEditable = useIsEditable()
+const wasEditable = ref(false)
+watch(isEditable, (is) => {
+    wasEditable.value ||= is
+}, { immediate: true })
 
-    return sidebar.isParameterLibraryOpen ? 'parameters' : null
+const width = useNodesStore((state) => state.camera.viewport.width)
+/** What the user chose, or else whether there is room. */
+const chosen = ref<boolean | null>(null)
+/** The canvas knows its width once it is mounted, which is before this is. */
+const isMounted = ref(false)
+onMounted(() => {
+    isMounted.value = true
 })
+const isOpen = computed(() => isMounted.value && wasEditable.value && (chosen.value ?? width.value >= MIN_WIDTH))
 
-const toggle = (library: 'components' | 'parameters'): void => {
-    const isOpen = open.value === library
+const query = ref('')
+const templates = useNodesStore((state) => state.templates)
+const libraries = computed(() => getLibraries(Object.values(templates.value), query.value))
 
-    popup.value = null
-    clearInterface()
-    apply(({ ui: { sidebar } }) => {
-        sidebar.isComponentLibraryOpen = !isOpen && library === 'components'
-        sidebar.isParameterLibraryOpen = !isOpen && library === 'parameters'
-    })
+const toggled = reactive(new Map<string, boolean>())
+const isExpanded = (name: string): boolean =>
+    query.value.trim() !== '' || (toggled.get(name) ?? Object.keys(templates.value).length <= FEW)
+
+/** Someone drags a component, which is under the sidebar at first. */
+const isPlacing = useNodesStore((state) => state.layout.nodePlacement.isActive)
+
+const root = useTemplateRef<HTMLElement>('root')
+
+const setInset = (inset: number): void => {
+    const moved = inset - store.getState().ui.sidebar.inset
+
+    if (moved !== 0) {
+        apply((state) => {
+            const nodeIds = Object.keys(state.document.nodes)
+            const wasInView = areNodesInView(state, nodeIds)
+
+            state.ui.sidebar.inset = inset
+            // The nodes move along with the edge of the sidebar, so that it never opens over them.
+            state.camera.position.x -= moved / state.camera.zoom
+            commitCameraAnchor(state)
+
+            // On a narrow canvas, that pushes them out at the other side.
+            if (wasInView) {
+                revealNodes(state, nodeIds)
+            }
+        })
+    }
 }
 
-const templates = useNodesStore((state) => state.templates)
-const components = computed(() => getComponentLibrary(Object.values(templates.value)))
-const parameters = computed(() => getParameterLibrary(Object.values(templates.value)))
-
-// What you chose, or else the first one. The templates can change, or arrive later.
-const chosenCategory = ref('')
-const category = computed(() =>
-    components.value.has(chosenCategory.value) ? chosenCategory.value : components.value.keys().next().value
-)
-const sections = computed(() => components.value.get(category.value ?? '') ?? [])
-
-const chosenSection = ref('')
-const section = computed(() => sections.value.find(({ name }) => name === chosenSection.value) ?? sections.value[0])
+// Measured, because a theme can set the width, and a phone has no room for it at all.
+watch([isOpen, root], () => setInset(root.value?.offsetWidth ?? 0), { flush: 'post', immediate: true })
+onScopeDispose(() => setInset(0))
 
 const ui = useNodePenUi('library')
 const sidebarUi = useNodePenUi('sidebar')
 </script>
 
 <template>
-    <div v-if="open" :class="[sidebarUi(), ui()]" role="group" :aria-label="open === 'components' ? 'Components' : 'Parameters'">
-        <template v-if="open === 'components'">
-            <div :class="ui('tabs')">
-                <button
-                    v-for="name in components.keys()"
-                    :key="name"
-                    :class="ui('tab')"
-                    type="button"
-                    :aria-pressed="name === category"
-                    @click="chosenCategory = name"
-                >
-                    {{ name }}
-                </button>
-            </div>
-            <div :class="ui('tabs')">
-                <button
-                    v-for="{ name } in sections"
-                    :key="name"
-                    :class="ui('tab')"
-                    type="button"
-                    :aria-pressed="name === section?.name"
-                    @click="chosenSection = name"
-                >
-                    {{ name }}
-                </button>
-            </div>
-            <div :class="ui('items')">
-                <NodePenLibraryItem v-for="template in section?.templates" :key="template.guid" :template />
-            </div>
-            <p v-if="!section" :class="sidebarUi('empty')">No components.</p>
-        </template>
-        <template v-else>
-            <template v-for="{ name, templates: items } in parameters" :key="name">
-                <h3 :class="ui('heading')">{{ name }}</h3>
-                <div :class="ui('items')">
-                    <NodePenLibraryItem v-for="template in items" :key="template.guid" :template />
-                </div>
-            </template>
-            <p v-if="parameters.length === 0" :class="sidebarUi('empty')">No parameters.</p>
-        </template>
-    </div>
-    <div :class="ui('buttons')">
-        <button
-            :class="sidebarUi('button')"
-            type="button"
-            aria-label="Components"
-            title="Components"
-            :aria-expanded="open === 'components'"
-            @click="toggle('components')"
-        >
-            <NodePenIcon :path="ICONS.components" :size="22" />
-        </button>
-        <button
-            :class="sidebarUi('button')"
-            type="button"
-            aria-label="Parameters"
-            title="Parameters"
-            :aria-expanded="open === 'parameters'"
-            @click="toggle('parameters')"
-        >
-            <NodePenIcon :path="ICONS.parameters" :size="20" />
-        </button>
-    </div>
+    <section
+        v-if="isOpen"
+        ref="root"
+        :class="[sidebarUi(), ui()]"
+        aria-label="Components"
+        :inert="!isEditable"
+        :data-placing="isPlacing || undefined"
+    >
+        <header :class="sidebarUi('header')">
+            <h2 :class="sidebarUi('title')">Components</h2>
+            <button
+                :class="sidebarUi('close')"
+                type="button"
+                data-library
+                aria-label="Hide components"
+                title="Hide components"
+                aria-expanded="true"
+                @click="chosen = false"
+            >
+                <NodePenIcon :path="ICONS.back" :size="16" />
+            </button>
+        </header>
+        <div :class="ui('search')">
+            <NodePenIcon :path="ICONS.search" :size="14" />
+            <input v-model="query" :class="sidebarUi('field')" placeholder="Find a component" aria-label="Find a component" @keydown.esc="query = ''">
+            <button v-if="query" :class="sidebarUi('tool')" type="button" data-library-clear aria-label="Clear" title="Clear" @click="query = ''">
+                <NodePenIcon :path="ICONS.close" :size="12" />
+            </button>
+        </div>
+        <div :class="ui('list')">
+            <section v-for="library in libraries" :key="library.name">
+                <h3 :class="ui('heading')">
+                    <button
+                        :class="ui('toggle')"
+                        type="button"
+                        :data-category="library.name"
+                        :aria-expanded="isExpanded(library.name)"
+                        @click="toggled.set(library.name, !isExpanded(library.name))"
+                    >
+                        <NodePenIcon :class="ui('chevron')" :path="ICONS.down" :size="12" />
+                        <span :class="ui('name')">{{ library.name }}</span>
+                        <span :class="ui('count')">{{ library.count }}</span>
+                    </button>
+                </h3>
+                <template v-if="isExpanded(library.name)">
+                    <div v-for="{ name, templates: items } in library.sections" :key="name" role="group" :aria-label="name">
+                        <p :class="ui('section')" aria-hidden="true">{{ name }}</p>
+                        <NodePenLibraryItem v-for="template in items" :key="template.guid" :template />
+                    </div>
+                </template>
+            </section>
+            <p v-if="libraries.length === 0" :class="sidebarUi('empty')">{{ query ? 'Nothing found.' : 'No components.' }}</p>
+        </div>
+    </section>
+    <button
+        v-else-if="wasEditable"
+        :class="[sidebarUi('button'), ui('button')]"
+        type="button"
+        data-library
+        aria-label="Components"
+        title="Components"
+        aria-expanded="false"
+        :disabled="!isEditable"
+        @click="chosen = true"
+    >
+        <NodePenIcon :path="ICONS.components" :size="22" />
+    </button>
 </template>

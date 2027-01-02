@@ -10,7 +10,8 @@
     position: relative;
     width: 100%;
     height: 100%;
-    overflow: hidden;
+    overflow: clip; /* Not `hidden`, which still scrolls to what gets the focus. */
+    isolation: isolate;
     background: var(--np-canvas-fill, var(--np-canvas));
 }
 
@@ -18,9 +19,190 @@
     position: relative;
     width: 100%;
     height: 100%;
-    overflow: hidden;
+    overflow: clip;
     touch-action: none;
     user-select: none;
+}
+
+/* Without a z-index, so that an app can lift something in the overlay over the panels. */
+.np-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.np-overlay > *,
+.np-overlay-anchor > * {
+    pointer-events: auto;
+}
+
+.np-overlay > .np-overlay-anchor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+/* Highlights */
+[data-tone] {
+    --np-highlight-color: var(--np-highlight-info, var(--np-info));
+}
+
+[data-tone='success'] {
+    --np-highlight-color: var(--np-highlight-success, var(--np-accent-strong));
+}
+
+[data-tone='warning'] {
+    --np-highlight-color: var(--np-highlight-warning, var(--np-warn));
+}
+
+[data-tone='error'] {
+    --np-highlight-color: var(--np-highlight-error, var(--np-error));
+}
+
+.np-highlight-node,
+.np-highlight-port {
+    fill: var(--np-highlight-color);
+    fill-opacity: 0.25;
+    stroke: var(--np-highlight-color);
+    stroke-width: 4;
+}
+
+.np-highlight-wire {
+    fill: none;
+    stroke: var(--np-highlight-color);
+    stroke-opacity: 0.5;
+    stroke-width: 12;
+    stroke-linecap: round;
+}
+
+/* Over the panels, because instructions also show what to press in the library. */
+.np-overlay > .np-instructions {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+}
+
+.np-instructions-scene {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+}
+
+.np-instructions-scene * {
+    pointer-events: none;
+}
+
+/* A drawing of the search box, which the demonstration types in. */
+.np-instructions-search {
+    position: absolute;
+    top: -22px;
+    left: -150px;
+    overflow: visible;
+}
+
+.np-instructions-search > .np-search-input {
+    line-height: 36px;
+}
+
+.np-instructions-scene .np-wire-line {
+    stroke: var(--np-instructions-stroke, var(--np-accent-strong));
+}
+
+.np-instructions-ghost {
+    --np-node-current-fill: var(--np-instructions-ghost-fill, var(--np-accent));
+
+    opacity: 0.85;
+}
+
+.np-instructions-mark,
+.np-instructions-press {
+    fill: var(--np-instructions-stroke, var(--np-accent-strong));
+    fill-opacity: 0.2;
+    stroke: var(--np-instructions-stroke, var(--np-accent-strong));
+    stroke-width: 3;
+}
+
+.np-instructions-cursor {
+    fill: var(--np-instructions-cursor-fill, var(--np-ink));
+    stroke: var(--np-instructions-cursor-stroke, var(--np-surface));
+    stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .np-instructions-mark {
+        animation: np-instructions-pulse 1.4s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes np-instructions-pulse {
+    to {
+        fill-opacity: 0;
+        stroke-opacity: 0.4;
+    }
+}
+
+.np-instructions-card {
+    position: absolute;
+    top: 16px;
+    /* Beside the sidebar, or over its edge where the canvas is too narrow to read it there. */
+    left: min(calc(50% + var(--np-library-inset, 0px) / 2), max(50%, calc(100% - 146px)));
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(480px, calc(100% - 32px), max(260px, calc(100% - 32px - var(--np-library-inset, 0px))));
+    padding: 10px 10px 10px 14px;
+    border: 2px solid var(--np-instructions-card-stroke, var(--np-ink));
+    border-radius: var(--np-instructions-radius, 6px);
+    background: var(--np-instructions-fill, var(--np-surface));
+    box-shadow: 0 4px 0 0 var(--np-shadow-color);
+    color: var(--np-instructions-text, var(--np-ink));
+    font: 500 14px / 20px var(--np-font-sans);
+    pointer-events: auto;
+    transform: translateX(-50%);
+}
+
+.np-instructions-card p {
+    margin: 0;
+}
+
+.np-instructions-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.np-instructions-count,
+.np-instructions-note {
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+.np-instructions-skip,
+.np-instructions-close {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: 28px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.np-instructions-close {
+    padding: 0 6px;
+}
+
+.np-instructions-skip:hover,
+.np-instructions-close:hover {
+    background: var(--np-surface-muted);
 }
 
 .np-editor-canvas {
@@ -886,6 +1068,10 @@ rect:is(.np-control-target, .np-panel-target, .np-control-box[rx]) {
     pointer-events: none;
 }
 
+.np-model-area:not(:has(> [data-expanded])) {
+    padding-left: var(--np-library-inset, 0px);
+}
+
 .np-model-area:has(> [data-expanded]) {
     justify-content: flex-end;
 }
@@ -1333,95 +1519,138 @@ rect:is(.np-control-target, .np-panel-target, .np-control-box[rx]) {
 /* Component and parameter libraries */
 .np-library {
     position: absolute;
-    bottom: 38px;
-    left: 36px;
-    min-height: 220px;
-    max-height: 320px;
-    padding: 2px;
-    overflow-y: auto;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--np-library-width, 232px);
+    border-right: 2px solid var(--np-sidebar-stroke, var(--np-ink));
+    border-radius: 0;
+    box-shadow: none;
+    isolation: isolate;
 }
 
-.np-library-buttons {
+/* What you drag is behind it until the pointer is over the canvas. */
+.np-library[data-placing] {
+    opacity: 0.6;
+}
+
+.np-library[inert] > * {
+    opacity: 0.5;
+}
+
+.np-library-button {
     position: absolute;
     bottom: 42px;
     left: 44px;
-    display: flex;
-    gap: 4px;
 }
 
-.np-library + .np-library-buttons {
-    left: calc(44px + var(--np-sidebar-width, 272px));
-}
-
-.np-library-tabs {
+.np-library-search {
     display: flex;
     flex: none;
+    align-items: center;
     gap: 2px;
-    padding: 2px;
-    overflow-x: auto;
-    scrollbar-width: none;
+    margin: 0 8px 8px;
+    padding: 2px 6px;
+    border: 2px solid var(--np-sidebar-stroke, var(--np-ink));
+    border-radius: 6px;
 }
 
-.np-library-tab {
-    flex: none;
-    height: 24px;
-    padding: 2px 8px 0;
-    border: 2px solid transparent;
-    border-radius: 9999px;
+.np-library-search > .np-sidebar-field:is(:hover, :focus) {
+    outline: 0;
     background: none;
 }
 
-.np-library-tab[aria-pressed='true'] {
-    border-color: var(--np-sidebar-stroke, var(--np-ink));
+.np-library-search:focus-within {
+    outline: 2px solid var(--np-accent-strong);
+}
+
+.np-library-list {
+    flex: 1;
+    min-height: 0;
+    padding: 0 8px 8px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .np-library-heading {
-    margin: 4px 8px 2px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0;
+    background: var(--np-sidebar-fill, var(--np-surface));
     font: inherit;
 }
 
-.np-library-items {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
-    gap: 4px;
-    padding: 2px 4px;
+.np-library-toggle,
+.np-library-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 28px;
+    padding: 2px 6px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    text-align: left;
+}
+
+.np-library-chevron {
+    flex: none;
+}
+
+.np-library-toggle[aria-expanded='false'] > .np-library-chevron {
+    transform: rotate(-90deg);
+}
+
+.np-library-name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.np-library-count,
+.np-library-section {
+    color: var(--np-sidebar-muted-text, var(--np-ink-muted));
+}
+
+.np-library-section {
+    margin: 4px 6px 2px;
+    font-size: 11px;
 }
 
 .np-library-item {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    aspect-ratio: 1;
-    padding: 0;
-    border: 0;
-    border-radius: 2px;
-    background: none;
+    font-family: var(--np-font-sans);
+    font-weight: 500;
 }
 
 .np-library-item > img {
+    flex: none;
     width: 22px;
     height: 22px;
     pointer-events: none;
 }
 
 .np-library-lock {
-    position: absolute;
-    top: 0;
-    right: 0;
+    flex: none;
 }
 
-:is(.np-library-tab, .np-library-item):hover {
+:is(.np-library-toggle, .np-library-item):hover {
     background: var(--np-sidebar-hover-fill, var(--np-surface-muted));
 }
 
-/* The 3D view keeps its buttons to the right of this. */
-.np-editor:has(.np-library-buttons) {
-    --np-panels-gutter: 128px;
+/* Keeps the other panels and the toolbar of the 3D view beside it. */
+.np-editor:has(.np-library-button) {
+    --np-panels-gutter: 96px;
 }
 
 .np-editor:has(.np-library) {
-    --np-panels-gutter: 400px;
+    --np-library-inset: var(--np-library-width, 232px);
+    --np-panels-gutter: calc(var(--np-library-width, 232px) + 28px);
+}
+
+.np-editor:has(.np-library) .np-panels-side {
+    left: calc(var(--np-library-width, 232px) + 28px);
 }
 
 /* Who is here */
@@ -1478,11 +1707,12 @@ rect:is(.np-control-target, .np-panel-target, .np-control-box[rx]) {
 @media (max-width: 767px) {
     .np-panels-side,
     .np-library,
-    .np-library-buttons {
+    .np-library-button {
         display: none !important;
     }
 
     .np-editor {
+        --np-library-inset: 0px !important;
         --np-panels-gutter: 0px !important;
     }
 }

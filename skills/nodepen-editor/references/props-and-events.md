@@ -16,6 +16,7 @@ The source of truth is `src/packages/nuxt/app/components/NodePenEditor.vue` in t
 | `attachments` | `DocumentAttachments` | Rhino files to show: `{ reference_model: { 'name': url } }` |
 | `presence` | `Partial<DocumentPresence>` | What other people are doing |
 | `preferences` | `Partial<DocumentPreferences>` | `componentLabels: 'icons' \| 'names'`, `parameterLabels: 'nickname' \| 'fullname'`, `parameterTypeIcons: boolean` |
+| `highlights` | `NodeHighlight[]` | Outlines `{ nodeId, portId?, source?, tone? }`. `portId` marks one port, and `source: { nodeId, portId }` the wire into that input. `tone` is `info`, `success`, `warning` or `error`. Changes neither the document nor the selection |
 | `pickFile` | `(parameter) => Promise<{ fileId, name } \| null>` | Lets people choose a file for a File Path parameter. Without it, the menu doesn't offer that |
 
 Boolean props that default to `true` must be turned off with a binding: `:model-view="false"`.
@@ -27,6 +28,7 @@ Boolean props that default to `true` must be turned off with a binding: `:model-
 | `update:document` | `Document` | Keeps it |
 | `undo`, `redo` | none | Changes `document` |
 | `port-added`, `port-removed` | `{ nodeInstanceId, portDirection, portIndex }` | Asks the compute server for the name of the new port, and updates the document: set `label`, `description` and `typeName` in the port's configuration, and keep the rest, such as `templateIndex`. The document with the new port arrives through `update:document` |
+| `node-added` | `{ nodeInstanceId, via }` | Optional. `via` is `library` or `search`. Comes before its `update:document` |
 | `edit-script` | `{ nodeInstanceId }` | Opens a code editor. The code is in the node's `nodeConfiguration.source` |
 | `edit-cluster`, `view-cluster` | `{ clusterInstanceId }` | Opens the document in `document.clusters[id].ref` |
 | `select-locked-template` | `{ templateId }` | Explains why the component is locked |
@@ -91,6 +93,17 @@ popup.value = { type: 'form', form: 'number-slider', id: nodeId }
 ```
 
 The forms are `color`, `expression`, `gradient`, `graph-mapper`, `md-slider`, `number-slider` and `value-list`.
+
+## Over the canvas
+
+The `overlay` slot draws your components over the canvas. These work in it:
+
+- `<NodePenNodeAnchor :node-id :port-id placement="top-right">` keeps its content at a node or port. `placement="cover"` makes it as large as the node.
+- `<NodePenInstructions :instructions :initial-node-ids :start-at @progress @finish @close>` demonstrates each `Instruction` with a pointer until the user has done it. Its "Next" button does it for them, and that is a normal edit of the document. The type is in `src/packages/core/types/Instruction.ts`. An `add` with `via: 'search'` shows a double click on the canvas instead of a drag from the sidebar. Make instructions from two documents with `getInstructionsBetween(before, after)`.
+
+`useNodeReference(() => ({ nodeId, portId }))` is null without such a node. Otherwise it has `world` (in the document), `screen` (pixels from the editor's corner) and `getElement()`. Use it instead of `querySelector` and `getBoundingClientRect`.
+
+To bring nodes into view, call `store.getState().dispatch.revealNodes([nodeId])`.
 
 ## The 3D view
 

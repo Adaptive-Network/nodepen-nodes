@@ -1,51 +1,46 @@
-import { COMPONENTS, isTemplateVisible } from '@adaptive-network/nodepen-core'
+import { isTemplateVisible } from '@adaptive-network/nodepen-core'
 import type { NodeTemplate } from '@adaptive-network/nodepen-core'
 
 export type LibrarySection = { name: string; templates: NodeTemplate[] }
+/** One of Grasshopper's tabs, or that of a plugin. */
+export type Library = { name: string; count: number; sections: LibrarySection[] }
 
-const isParameter = ({ category }: NodeTemplate): boolean => category.toLowerCase() === 'params'
+/** Grasshopper's own tabs, in its own order. Those of plugins come after them. */
+const TABS = ['params', 'maths', 'sets', 'vector', 'curve', 'surface', 'mesh', 'intersect', 'transform', 'display']
+const OTHER = 'Other'
 
-const SPECIAL: string[] = [
-    COMPONENTS.GH.BOOLEAN_TOGGLE,
-    COMPONENTS.GH.NUMBER_SLIDER,
-    COMPONENTS.GH.PANEL,
-    COMPONENTS.GH.VALUE_LIST,
-    COMPONENTS.GHZ.BOOLEAN_TOGGLE,
-    COMPONENTS.GHZ.NUMBER_SLIDER,
-    COMPONENTS.GHZ.TEXT_INPUT,
-    COMPONENTS.GHZ.VALUE_LIST,
-]
+const getRank = (name: string): number => {
+    const index = TABS.indexOf(name.toLowerCase())
 
-/** The components by category and then by subcategory. Parameters have a library of their own. */
-export const getComponentLibrary = (templates: NodeTemplate[]): Map<string, LibrarySection[]> => {
-    const library = new Map<string, LibrarySection[]>()
-
-    for (const template of templates) {
-        if (isParameter(template) || !isTemplateVisible(template)) {
-            continue
-        }
-
-        const sections = library.get(template.category) ?? []
-        const section = sections.find(({ name }) => name === template.subcategory)
-
-        if (section) {
-            section.templates.push(template)
-        } else {
-            sections.push({ name: template.subcategory, templates: [template] })
-        }
-
-        library.set(template.category, sections)
-    }
-
-    return library
+    return index < 0 ? TABS.length : index
 }
 
-export const getParameterLibrary = (templates: NodeTemplate[]): LibrarySection[] => {
-    const parameters = templates.filter((template) => isParameter(template) && isTemplateVisible(template))
+const groupBy = (templates: NodeTemplate[], getName: (template: NodeTemplate) => string): [string, NodeTemplate[]][] => {
+    const groups = new Map<string, NodeTemplate[]>()
 
-    return [
-        { name: 'Geometry', templates: parameters.filter(({ subcategory }) => subcategory === 'Geometry') },
-        { name: 'Primitives', templates: parameters.filter(({ subcategory }) => subcategory === 'Primitive') },
-        { name: 'Special', templates: parameters.filter(({ guid }) => SPECIAL.includes(guid)) },
-    ].filter(({ templates }) => templates.length > 0)
+    for (const template of templates) {
+        const name = getName(template) || OTHER
+
+        groups.set(name, [...(groups.get(name) ?? []), template])
+    }
+
+    return [...groups]
+}
+
+// @lat: [[nuxt-layer#Side panels#Components]]
+/** The components by library and section, and only those with `query` in their name or keywords. */
+export const getLibraries = (templates: NodeTemplate[], query = ''): Library[] => {
+    const text = query.trim().toLowerCase()
+    const shown = templates.filter((template) =>
+        isTemplateVisible(template)
+        && [template.name, template.nickName, ...template.keywords].some((word) => word.toLowerCase().includes(text))
+    )
+
+    return groupBy(shown, ({ category }) => category)
+        .map(([name, templates]) => ({
+            name,
+            count: templates.length,
+            sections: groupBy(templates, ({ subcategory }) => subcategory).map(([name, templates]) => ({ name, templates })),
+        }))
+        .sort((a, b) => getRank(a.name) - getRank(b.name) || a.name.localeCompare(b.name))
 }

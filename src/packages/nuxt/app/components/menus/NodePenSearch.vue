@@ -87,6 +87,7 @@ const add = (id: string): void => {
         addDocumentNode(state, node)
         expireSolution(state)
     })
+    state.callbacks.onAddNode?.(store.getState(), { nodeInstanceId: node.instanceId, via: 'search' })
 }
 
 const isOpen = useOpenOnMount()

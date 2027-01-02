@@ -36,6 +36,19 @@ export { getLine } from './utils/geometry/lines/getLine'
 export { getSquareIntersection } from './utils/geometry/lines/getSquareIntersection'
 export { getLeftRoundedRectanglePath } from './utils/geometry'
 export { deepEqual, newGuid } from './utils/common'
+export {
+    applyInstructions,
+    findInstructionNodes,
+    findInstructionPort,
+    findInstructionWire,
+    getInstructionNames,
+    getInstructionNodes,
+    getInstructionsBetween,
+    getInstructionText,
+    getNextInstruction,
+    isInstructionDone,
+} from './utils/instructions/instructions'
+export type { InstructionNames, InstructionNodes } from './utils/instructions/instructions'
 export { getLanguageLabel } from './utils/documents/getLanguageLabel'
 export { getArrangedPositions } from './utils/layout/getArrangedPositions'
 export { getPortContextMenuKey } from './utils/keys/getPortContextMenuKey'

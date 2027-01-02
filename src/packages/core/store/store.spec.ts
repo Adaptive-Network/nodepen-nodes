@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals'
 import type * as NodePen from '@core/types'
-import { rafBatcher, store } from '@core'
+import { areNodesInView, findInstructionNodes, followInstruction, rafBatcher, store } from '@core'
 import { initialState } from './state'
 
 // These go through `@/core`, not `./store`, so they describe the store both frameworks see.
@@ -245,6 +245,99 @@ describe('rafBatcher', () => {
         expect(state().ui.cursor.x).toBe(3)
         expect(state().camera.zoom).toBe(2)
     })
+})
+
+// @lat: [[tests#Store#Showing a node changes nothing else]]
+describe('revealNodes', () => {
+    test('moves only the camera, and ignores nodes that are gone', () => {
+        const onSaveDocument = jest.fn()
+        dispatch.loadDocument(createDocument(createNode('a'), createNode('b', { position: { x: 5000, y: 3000 } })))
+        dispatch.apply((draft) => {
+            draft.callbacks = { onSaveDocument }
+        })
+        dispatch.selectNodes(['a'], 'set')
+        const { document } = state()
+
+        dispatch.revealNodes(['gone'])
+        expect(state().camera.position).toEqual({ x: 0, y: 0 })
+
+        dispatch.revealNodes(['b', 'gone'])
+        expect(state().camera.position.x).toBeGreaterThan(4900)
+        expect(state().registry.selection.nodes).toEqual(['a'])
+        expect(state().document).toBe(document)
+        expect(onSaveDocument).not.toHaveBeenCalled()
+    })
+})
+
+// @lat: [[tests#Store#Nodes under a panel are out of view]]
+test('revealNodes moves a node out from under a panel at the left', () => {
+    dispatch.apply((draft) => {
+        draft.camera.viewport = { width: 1000, height: 600 }
+    })
+    dispatch.loadDocument(createDocument(createNode('a', { position: { x: -450, y: 0 } })))
+    dispatch.revealNodes(['a'])
+    expect(state().camera.position.x).toBe(0)
+
+    dispatch.apply((draft) => {
+        draft.ui.sidebar.inset = 200
+    })
+    dispatch.revealNodes(['a'])
+    // In the middle of the 800 pixels that are free: 600 from the left, which is 100 right of the centre.
+    expect(state().camera.position.x).toBe(-400 - 100)
+})
+
+// @lat: [[tests#Store#Nodes fit beside the sidebar of a narrow canvas]]
+test('revealNodes zooms out until the nodes fit beside a panel', () => {
+    dispatch.loadDocument(createDocument(createNode('a'), createNode('b', { position: { x: 500, y: 0 } })))
+    dispatch.apply((draft) => {
+        draft.camera.viewport = { width: 640, height: 600 }
+        draft.camera.position = { x: 300, y: 0 }
+    })
+    expect(areNodesInView(state(), ['a', 'b'])).toBe(true)
+
+    dispatch.apply((draft) => {
+        draft.ui.sidebar.inset = 232
+        draft.camera.position.x -= 232
+    })
+    expect(areNodesInView(state(), ['a', 'b'])).toBe(false)
+
+    dispatch.revealNodes(['a', 'b'])
+    expect(state().camera.zoom).toBeLessThan(1)
+    expect(areNodesInView(state(), ['a', 'b'])).toBe(true)
+})
+
+// @lat: [[tests#Instructions#Results stay for the next instruction]]
+test('followInstruction adds the component, and the next one can connect it', () => {
+    const onSaveDocument = jest.fn()
+    const port = { name: 'A', nickName: 'A', description: '', typeName: 'number', keywords: [], isOptional: false, access: 'item' as const }
+    const template: NodePen.NodeTemplate = {
+        guid: 'add', name: 'Addition', nickName: 'Add', description: '', keywords: [], libraryName: '', category: 'Maths', subcategory: 'Operators', isObsolete: false, isHidden: false,
+        inputs: [{ ...port, __order: 0, __direction: 'input' }], outputs: [{ ...port, __order: 0, __direction: 'output' }], toggles: [],
+    }
+    const list: NodePen.Instruction[] = [
+        { id: '1', type: 'add', node: { id: 'new', templateId: 'add' } },
+        { id: '2', type: 'connect', from: { id: 'a', templateId: 'test-template', index: 0 }, to: { id: 'new', templateId: 'add', index: 0 } },
+    ]
+    const follow = (item: NodePen.Instruction) => dispatch.apply((draft) => {
+        followInstruction(draft, item, findInstructionNodes(list, draft.document.nodes, ['a']), { x: 300, y: 40 })
+    })
+
+    dispatch.loadTemplates([template])
+    dispatch.loadDocument(createDocument(createNode('a')))
+    dispatch.apply((draft) => {
+        draft.callbacks = { onSaveDocument }
+    })
+
+    follow(list[0])
+    expect(state().document.nodes['new'].position).toEqual({ x: 300, y: 40 })
+
+    follow(list[1])
+    expect(Object.values(state().document.nodes['new'].sources)).toEqual([[{ nodeInstanceId: 'a', portInstanceId: 'out' }]])
+    expect(onSaveDocument).toHaveBeenCalledTimes(2)
+
+    // Done already.
+    follow(list[1])
+    expect(onSaveDocument).toHaveBeenCalledTimes(2)
 })
 
 describe('arrangeNodes', () => {

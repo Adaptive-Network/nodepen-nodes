@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, getCurrentInstance } from 'vue'
 import type {
+    AddNodeContext,
     ClusterEditContext,
     ClusterViewContext,
     Document,
@@ -11,6 +12,7 @@ import type {
     FilePickContext,
     FilePickResult,
     LockedTemplateContext,
+    NodeHighlight,
     NodeTemplate,
     PortMutationContext,
     ScriptEditorContext,
@@ -33,6 +35,8 @@ const props = withDefaults(
         /** What other people are doing. Send them your own user's `activity`. */
         presence?: Partial<DocumentPresence>
         preferences?: Partial<DocumentPreferences>
+        /** Nodes, ports and wires to point out. This changes neither the document nor the selection. */
+        highlights?: readonly NodeHighlight[]
         /** Turn off to only select, pan and zoom. */
         editable?: boolean
         /** Whether people can change the values in the script controls. Without it, this follows `editable`. */
@@ -61,6 +65,8 @@ defineEmits<{
     /** The user added or removed a port. A new port has no name yet: your compute server knows what to call it. */
     'port-added': [port: PortMutationContext]
     'port-removed': [port: PortMutationContext]
+    /** The user added a component out of the library or the search box. This comes before its `update:document`. */
+    'node-added': [node: AddNodeContext]
     /** The user asked for something that only your app can show. */
     'edit-script': [script: ScriptEditorContext]
     'edit-cluster': [cluster: ClusterEditContext]
@@ -76,6 +82,11 @@ defineEmits<{
 defineSlots<{
     /** Your own panels, below the ones on the left. Use `<NodePenSidePanel>` to make them look the same. */
     panels?: () => unknown
+    /**
+     * Your own components over the canvas, as many as you like. Only they react to the pointer, and not the space
+     * between them. Use `<NodePenNodeAnchor>` to keep something at a node.
+     */
+    overlay?: () => unknown
 }>()
 
 provideNodesPopup()
@@ -103,13 +114,16 @@ const ui = useNodePenUi('editor')
                 @redo="$emit('redo')"
                 @port-added="$emit('port-added', $event)"
                 @port-removed="$emit('port-removed', $event)"
+                @node-added="$emit('node-added', $event)"
                 @edit-script="$emit('edit-script', $event)"
                 @edit-cluster="$emit('edit-cluster', $event)"
                 @view-cluster="$emit('view-cluster', $event)"
                 @select-locked-template="$emit('select-locked-template', $event)"
                 @attach-models="$emit('attach-models')"
                 @activity="$emit('activity', $event)"
-            />
+            >
+                <template v-if="$slots.overlay" #overlay><slot name="overlay" /></template>
+            </NodePenCanvas>
             <NodePenModelView v-if="modelView" />
             <NodePenPanels :panels :runnable="isRunnable" @run="$emit('run')"><slot name="panels" /></NodePenPanels>
         </div>

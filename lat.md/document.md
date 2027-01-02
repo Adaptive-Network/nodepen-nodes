@@ -36,6 +36,32 @@ The middle of the nodes stays where it was. When the result doesn't fit in the v
 
 The store's `arrangeNodes` action applies the result as one save, and so as one undo step. Only the Nuxt layer has a menu item for it, when you right-click the canvas.
 
+## Instructions
+
+Instructions tell someone what to do in the editor, in order: add a component, click a node or a port, or connect two ports. They are data beside the document, and the app keeps them.
+
+An [[src/packages/core/types/Instruction.ts#Instruction]] names a node by its id and template, and a port by its place among the inputs or outputs, because port ids differ between copies of a component. It can have a text of its own. Without one, [[src/packages/core/utils/instructions/instructions.ts#getInstructionText]] describes the action.
+
+Adding a component has two forms, in `via`: dragging it out of the library, or double-clicking the canvas and searching for it. This only changes the text and the demonstration. Adding it the other way counts as well, because the document is the same.
+
+Whether one is done follows from the document, so nobody has to store progress. A click leaves no trace, so it only counts at the moment it happens.
+
+### Finding the nodes
+
+Everyone follows instructions in their own copy of the script. Nodes that were in it from the start have the same id there, but a node that someone adds gets a new one.
+
+So [[src/packages/core/utils/instructions/instructions.ts#findInstructionNodes]] finds added nodes by their component, in the order of the instructions. It needs the ids of the nodes that were there from the start, to tell which ones were added.
+
+### Following one
+
+[[src/packages/core/store/utils/followInstruction.ts#followInstruction]] does an instruction for the user. Its result goes in the document, where the next instruction needs it, and can be undone like any edit.
+
+### Recording
+
+Instructions can be made by comparing two documents, so an app can record what someone does. New components come from left to right, and each wire as soon as both of its ends are there.
+
+[[src/packages/core/utils/instructions/instructions.ts#getInstructionsBetween]] gives the instructions, and [[src/packages/core/utils/instructions/instructions.ts#applyInstructions]] follows them in a copy of the document. Changed values, removals and moves are not recorded. A document doesn't tell how a component was added, so an app that wants `via` listens to the editor's `node-added` event.
+
 ## Node types
 
 How a node looks and behaves depends on its template. [[src/packages/core/utils/templates/getNodeTypeForTemplate.ts#getNodeTypeForTemplate]] turns a template into a type, and each version has one component per type.

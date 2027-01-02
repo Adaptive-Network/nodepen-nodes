@@ -58,10 +58,49 @@ If a coding agent does this for you, give it the [skills](../../../README.md#ski
 
 - `info` has the name and description of the document, or of the group you select.
 - `controls` lists the ports that people added to the inputs or outputs of the script. "Launch script" is only there if you listen to `run`. Set `:controls-editable="true"` beside `:editable="false"` to let people change these values and nothing else.
-- `library` has the components and parameters to add.
+- `library` is the sidebar with all components, by Grasshopper tab and plugin. It collapses to a button, and starts that way when the editor is narrower than 720px. `--np-library-width` sets its width.
 - `people` shows who else is in `presence.sessions`.
 
 `icon` is the `d` of an SVG path that fits a 24 by 24 box.
+
+**Point things out.** `highlights` outlines nodes, ports and wires. It changes neither the document nor the selection, and also works with `:editable="false"`:
+
+```ts
+const highlights: NodeHighlight[] = [
+    { nodeId, tone: 'success' }, // info, success, warning or error
+    { nodeId, portId, tone: 'warning' }, // one input or output
+    { nodeId, portId, source: { nodeId: from, portId: output } }, // the wire into that input
+]
+```
+
+To bring nodes into view, call `store.getState().dispatch.revealNodes([nodeId])` from `@adaptive-network/nodepen-core`.
+
+**Your own components over the canvas.** Put them in the `overlay` slot. `NodePenNodeAnchor` keeps one at a node, or at a port with `port-id`:
+
+```vue
+<NodePenEditor v-model:document="document" :templates :highlights>
+    <template #overlay>
+        <NodePenNodeAnchor :node-id placement="top-right"><button>3 comments</button></NodePenNodeAnchor>
+        <NodePenInstructions :instructions :initial-node-ids @close="isOpen = false" />
+    </template>
+</NodePenEditor>
+```
+
+In a component inside the editor, `useNodeReference(() => ({ nodeId, portId }))` gives you the position of a node or port in the document (`world`), its position in pixels from the corner of the editor (`screen`), and `getElement()`.
+
+**Instructions instead of videos.** `NodePenInstructions` shows a pointer that demonstrates each instruction on the user's own canvas, without changing the script. The next one comes once the user has done it, or presses **Next**, which does it for them and saves it in the document:
+
+```ts
+const instructions: Instruction[] = [
+    { id: '1', type: 'add', node: { id: 'new', templateId } },
+    { id: '2', type: 'click', node: { id: sliderId, templateId: sliderTemplateId }, port: { direction: 'output', index: 0 } },
+    { id: '3', type: 'connect', from: { id: sliderId, templateId: sliderTemplateId, index: 0 }, to: { id: 'new', templateId, index: 1 } },
+]
+```
+
+An `add` shows how to drag the component out of the sidebar. With `via: 'search'`, it shows how to double-click the canvas and search for it. Either way counts as done. The editor's `node-added` event tells which one someone used.
+
+Ports go by their place, from 0. `initialNodeIds` are the nodes that the script started with. Add `text` to use your own words. `getInstructionsBetween(before, after)` from the core package makes instructions out of two documents, so you can record them while someone edits.
 
 **The 3D view.** It draws `solution.solutionModelUrl` and the Rhino files in `attachments.reference_model`, which is an object with a url per name. People can pick geometry from those files for a parameter. The upload button emits `attach-models`: let people choose a file there, then add it to `attachments`. Three.js loads after the canvas, and `:model-view="false"` leaves it out. To read Rhino files, the browser downloads `rhino3dm` from `cdn.jsdelivr.net`, so allow that host if your app has a content security policy.
 
@@ -91,7 +130,7 @@ If a coding agent does this for you, give it the [skills](../../../README.md#ski
 | Right-click a node, a port, a group or the canvas | Open its menu |
 | Double-click the canvas | Search for a component to add. `0<5<10` adds a slider and `"text` adds a panel |
 | Double-click a slider, graph, expression or colour | Change its settings |
-| Drag a component out of a library, or click it | Add it where you let go, or in the middle. Escape cancels |
+| Drag a component out of the sidebar, or click it | Add it where you let go, or at a free place. Escape cancels, and so does letting go over the sidebar |
 | Right-click a port, Add to inputs or outputs | Put it in the script controls |
 | Click a value list | Choose an option |
 | Double-click a wire | Add a relay to it |
@@ -163,8 +202,10 @@ export default defineAppConfig({
 | `node`, `wire` | Nodes and wires | `--np-node-fill`, `--np-node-radius`, `--np-node-label-radius`, `--np-wire-stroke` |
 | `control`, `group` | The boxes inside nodes, such as a slider's value, and groups | `--np-control-radius`, `--np-group-radius` |
 | `panels`, `sidebar` | The side panels: where they are, and what is in them | `--np-sidebar-fill` |
-| `library`, `people` | The libraries and the list of people. They take the colours of `sidebar` | `--np-people-text` |
+| `library`, `people` | The components and the list of people. They take the colours of `sidebar` | `--np-library-width`, `--np-people-text` |
 | `presence` | Other people's cursors and selections | `--np-presence-cursor-stroke`, `--np-presence-strength` |
+| `highlight` | The outlines of `highlights` | `--np-highlight-info`, `--np-highlight-success`, `--np-highlight-warning`, `--np-highlight-error` |
+| `overlay`, `instructions` | Your own components over the canvas, and the demonstrations | `--np-instructions-fill`, `--np-instructions-stroke`, `--np-instructions-radius` |
 | `model` | The 3D view | `--np-model-stroke`, `--np-model-radius`, `--np-model-inset` |
 
 Each person's colour comes from `presence.sessions`. The 3D view takes its line colour from `--np-ink` and follows it when the class, style or `data-theme` of `<html>` changes.

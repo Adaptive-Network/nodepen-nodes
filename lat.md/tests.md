@@ -38,6 +38,18 @@ Removing or adding a port leaves the names and types of the later ones as they w
 
 Only the last update for each key applies, once per frame, so that fast pointer moves do not queue up.
 
+### Showing a node changes nothing else
+
+Bringing nodes into view moves the camera. It keeps the selection, saves nothing, and ignores nodes that are gone.
+
+### Nodes under a panel are out of view
+
+A node that the components sidebar covers counts as hidden, and comes to the middle of the part that is free.
+
+### Nodes fit beside the sidebar of a narrow canvas
+
+When the components sidebar opens on a narrow canvas, the camera zooms out until every node that was in view is again.
+
 ### Read-only shortcuts
 
 With editing off, only shortcuts that leave the document alone work.
@@ -69,6 +81,30 @@ It is one save without a new solution, and no save at all when every node is alr
 ### Only the selection moves
 
 With two or more nodes selected, the others stay where they are.
+
+## Instructions
+
+Making instructions from two documents, and following them in another copy of the script.
+
+### Wires come after both of their nodes
+
+Recorded instructions add components from left to right, and connect each wire once both ends are there.
+
+### Added nodes are found by their component
+
+A node that someone adds has another id than in the instructions, and is still recognised. Nodes that were there from the start don't count as added.
+
+### Only the right wire counts
+
+Connecting to another input than the instruction asks for does not complete it.
+
+### Coming back goes on where you were
+
+Someone who reloads continues after the last instruction that the document has the result of, also when a click came before it.
+
+### Results stay for the next instruction
+
+An instruction that the editor does for someone is saved in the document once, so that the next one can connect to what it added.
 
 ## Theme
 
@@ -105,6 +141,10 @@ When the browser cancels the pointer, the selection goes back to where it was.
 ### Remote drags hold their place
 
 After someone else drops a node, it stays there until the document has the result, instead of jumping back.
+
+### Libraries follow Grasshopper
+
+The sidebar has Grasshopper's tabs in its own order and then those of plugins. It finds components by a part of their name or keywords.
 
 ### Menus act on the current selection
 

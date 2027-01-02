@@ -2,6 +2,7 @@
 import { computed, onScopeDispose, toRaw, useTemplateRef, watch } from 'vue'
 import { getLanguageDocumentPreferences, initialState, store, syncPresence } from '@adaptive-network/nodepen-core'
 import type {
+    AddNodeContext,
     ClusterEditContext,
     ClusterViewContext,
     Document,
@@ -12,6 +13,7 @@ import type {
     FilePickContext,
     FilePickResult,
     LockedTemplateContext,
+    NodeHighlight,
     NodeTemplate,
     PortMutationContext,
     ScriptEditorContext,
@@ -33,6 +35,7 @@ const props = defineProps<{
     attachments?: DocumentAttachments
     presence?: Partial<DocumentPresence>
     preferences?: Partial<DocumentPreferences>
+    highlights?: readonly NodeHighlight[]
     editable: boolean
     controlsEditable?: boolean
     pickFile?: (parameter: FilePickContext) => Promise<FilePickResult | null>
@@ -49,8 +52,11 @@ const emit = defineEmits<{
     'view-cluster': [cluster: ClusterViewContext]
     'select-locked-template': [template: LockedTemplateContext]
     'attach-models': []
+    'node-added': [node: AddNodeContext]
     'activity': [activity: NodePenActivity]
 }>()
+
+defineSlots<{ overlay?: () => unknown }>()
 
 /** Copies out of any proxies, which the store should not hold. */
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value))
@@ -112,6 +118,7 @@ apply((state) => {
             save(document)
             emit('port-removed', port)
         },
+        onAddNode: (_, node) => emit('node-added', node),
         onUndo: () => emit('undo'),
         onRedo: () => emit('redo'),
         onOpenScriptEditor: (_, script) => emit('edit-script', script),
@@ -134,6 +141,7 @@ onScopeDispose(() => store.setState(initialState))
 
 const ui = useNodePenUi('editor')
 const regionUi = useNodePenUi('region')
+const overlayUi = useNodePenUi('overlay')
 
 const root = useTemplateRef<HTMLDivElement>('root')
 const { svgProps, svgStyle, listeners } = useNodesCamera(root)
@@ -173,6 +181,9 @@ const regionBox = computed(() => (region.value.isActive ? getRegionBox(region.va
             <g>
                 <NodePenNodeWires v-for="id in nodeIds" :id :key="id" />
             </g>
+            <g v-if="highlights?.length">
+                <NodePenHighlight v-for="(highlight, i) in highlights" :key="i" :highlight />
+            </g>
             <g>
                 <NodePenNode v-for="id in nodeIds" :id :key="id" />
             </g>
@@ -181,4 +192,6 @@ const regionBox = computed(() => (region.value.isActive ? getRegionBox(region.va
             <NodePenPresence layer="above" />
         </svg>
     </div>
+    <!-- Beside the canvas and not in it, so that the canvas doesn't pan or select when you use what is here. -->
+    <div v-if="$slots.overlay" :class="overlayUi()"><slot name="overlay" /></div>
 </template>
