@@ -99,7 +99,7 @@ The forms are `color`, `expression`, `gradient`, `graph-mapper`, `md-slider`, `n
 The `overlay` slot draws your components over the canvas. These work in it:
 
 - `<NodePenNodeAnchor :node-id :port-id placement="top-right">` keeps its content at a node or port. `placement="cover"` makes it as large as the node.
-- `<NodePenInstructions :instructions :initial-node-ids :start-at @progress @finish @close>` demonstrates each `Instruction` with a pointer until the user has done it. The type is in `src/packages/core/types/Instruction.ts`. An `add` with `via: 'search'` shows a double click on the canvas instead of a drag from the sidebar. Make instructions from two documents with `getInstructionsBetween(before, after)`.
+- `<NodePenInstructions :instructions :initial-node-ids :start-at @progress @finish @close>` demonstrates each `Instruction` with a pointer until the user has done it. Its "Next" button does it for them, and that is a normal edit of the document. The type is in `src/packages/core/types/Instruction.ts`. An `add` with `via: 'search'` shows a double click on the canvas instead of a drag from the sidebar. Make instructions from two documents with `getInstructionsBetween(before, after)`.
 
 `useNodeReference(() => ({ nodeId, portId }))` is null without such a node. Otherwise it has `world` (in the document), `screen` (pixels from the editor's corner) and `getElement()`. Use it instead of `querySelector` and `getBoundingClientRect`.
 

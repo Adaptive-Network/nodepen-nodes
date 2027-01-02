@@ -88,7 +88,7 @@ To bring nodes into view, call `store.getState().dispatch.revealNodes([nodeId])`
 
 In a component inside the editor, `useNodeReference(() => ({ nodeId, portId }))` gives you the position of a node or port in the document (`world`), its position in pixels from the corner of the editor (`screen`), and `getElement()`.
 
-**Instructions instead of videos.** `NodePenInstructions` shows a pointer that demonstrates each instruction on the user's own canvas, without changing the script. The next one comes once the user has done it:
+**Instructions instead of videos.** `NodePenInstructions` shows a pointer that demonstrates each instruction on the user's own canvas, without changing the script. The next one comes once the user has done it, or presses **Next**, which does it for them and saves it in the document:
 
 ```ts
 const instructions: Instruction[] = [
