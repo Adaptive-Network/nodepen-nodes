@@ -147,13 +147,14 @@
 .np-instructions-card {
     position: absolute;
     top: 16px;
-    left: calc(50% + var(--np-library-inset, 0px) / 2);
+    /* Beside the sidebar, or over its edge where the canvas is too narrow to read it there. */
+    left: min(calc(50% + var(--np-library-inset, 0px) / 2), max(50%, calc(100% - 146px)));
     display: flex;
     align-items: center;
     gap: 8px;
     box-sizing: border-box;
     width: max-content;
-    max-width: min(480px, calc(100% - 32px - var(--np-library-inset, 0px)));
+    max-width: min(480px, calc(100% - 32px), max(260px, calc(100% - 32px - var(--np-library-inset, 0px))));
     padding: 10px 10px 10px 14px;
     border: 2px solid var(--np-instructions-card-stroke, var(--np-ink));
     border-radius: var(--np-instructions-radius, 6px);

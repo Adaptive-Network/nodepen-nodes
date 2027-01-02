@@ -6,35 +6,52 @@ import { commitCameraAnchor } from './camera'
 /** Screen pixels to keep free on each side, which is where the panels float. */
 const MARGIN = 100
 
+type Box = { left: number; upper: number; right: number; lower: number }
+
+const getBox = (state: NodesAppState, nodeIds: string[]): Box => {
+    const extents = nodeIds.map((id) => getNodeExtents(state.document.nodes[id]))
+
+    return {
+        left: Math.min(...extents.map(({ from }) => from.x)),
+        upper: Math.min(...extents.map(({ from }) => from.y)),
+        right: Math.max(...extents.map(({ to }) => to.x)),
+        lower: Math.max(...extents.map(({ to }) => to.y)),
+    }
+}
+
+const isInView = ({ camera, ui }: NodesAppState, { left, upper, right, lower }: Box, top: number): boolean => {
+    const { viewport, position, zoom } = camera
+
+    // The camera's y points up.
+    return (position.x - left) * zoom <= viewport.width / 2 - ui.sidebar.inset
+        && (right - position.x) * zoom <= viewport.width / 2
+        && (-position.y - upper) * zoom <= viewport.height / 2 - top
+        && (lower + position.y) * zoom <= viewport.height / 2
+}
+
+/** Whether you can see all of these nodes. What is under a panel at the left isn't in view. */
+export const areNodesInView = (state: NodesAppState, nodeIds: string[]): boolean =>
+    isInView(state, getBox(state, nodeIds), 0)
+
 /**
  * Centres the nodes, and zooms out if needed, but only when some of them are outside the view. `top` is how many screen
  * pixels at the top are covered by something else. What is under a panel at the left isn't in view either.
  */
 export const revealNodes = (state: NodesAppState, nodeIds: string[], top = 0): void => {
-    const extents = nodeIds.map((id) => getNodeExtents(state.document.nodes[id]))
-
-    if (extents.length === 0) {
+    if (nodeIds.length === 0) {
         return
     }
 
+    const box = getBox(state, nodeIds)
+
+    if (isInView(state, box, top)) {
+        return
+    }
+
+    const { left, upper, right, lower } = box
     const { camera } = state
-    const { viewport, position, zoom } = camera
+    const { viewport, zoom } = camera
     const { inset } = state.ui.sidebar
-
-    const left = Math.min(...extents.map(({ from }) => from.x))
-    const upper = Math.min(...extents.map(({ from }) => from.y))
-    const right = Math.max(...extents.map(({ to }) => to.x))
-    const lower = Math.max(...extents.map(({ to }) => to.y))
-
-    // The camera's y points up.
-    const isInWidth =
-        (position.x - left) * zoom <= viewport.width / 2 - inset && (right - position.x) * zoom <= viewport.width / 2
-    const isBelowTop = (-position.y - upper) * zoom <= viewport.height / 2 - top
-    const isAboveBottom = (lower + position.y) * zoom <= viewport.height / 2
-
-    if (isInWidth && isBelowTop && isAboveBottom) {
-        return
-    }
 
     const fit = Math.min(
         Math.max(viewport.width - inset - MARGIN * 2, 1) / Math.max(right - left, 1),

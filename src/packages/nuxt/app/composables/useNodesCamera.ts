@@ -8,6 +8,7 @@ import {
     getCameraTranslation,
     handleOverdrawLimit,
     rafBatcher,
+    revealNodes,
     store,
     targetIsScrollable,
 } from '@adaptive-network/nodepen-core'
@@ -152,13 +153,22 @@ export function useNodesCamera(element: Readonly<Ref<HTMLDivElement | null>>) {
             setCameraPosition(width / 2 + 25, height / -2 - 25)
         }
 
+        let isFirst = true
+
         observer = new ResizeObserver(([entry]) => {
             const { width, height } = entry!.contentRect
 
             apply((state) => {
                 state.camera.viewport = { width, height }
                 commitCameraAnchor(state)
+
+                // A script can be anywhere, such as where the canvas was when it was made.
+                if (isFirst && width > 0) {
+                    revealNodes(state, Object.keys(state.document.nodes))
+                }
             })
+
+            isFirst &&= width === 0
         })
         observer.observe(element.value!)
     })

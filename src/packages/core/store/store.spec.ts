@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals'
 import type * as NodePen from '@core/types'
-import { rafBatcher, store } from '@core'
+import { areNodesInView, rafBatcher, store } from '@core'
 import { initialState } from './state'
 
 // These go through `@/core`, not `./store`, so they describe the store both frameworks see.
@@ -284,6 +284,26 @@ test('revealNodes moves a node out from under a panel at the left', () => {
     dispatch.revealNodes(['a'])
     // In the middle of the 800 pixels that are free: 600 from the left, which is 100 right of the centre.
     expect(state().camera.position.x).toBe(-400 - 100)
+})
+
+// @lat: [[tests#Store#Nodes fit beside the sidebar of a narrow canvas]]
+test('revealNodes zooms out until the nodes fit beside a panel', () => {
+    dispatch.loadDocument(createDocument(createNode('a'), createNode('b', { position: { x: 500, y: 0 } })))
+    dispatch.apply((draft) => {
+        draft.camera.viewport = { width: 640, height: 600 }
+        draft.camera.position = { x: 300, y: 0 }
+    })
+    expect(areNodesInView(state(), ['a', 'b'])).toBe(true)
+
+    dispatch.apply((draft) => {
+        draft.ui.sidebar.inset = 232
+        draft.camera.position.x -= 232
+    })
+    expect(areNodesInView(state(), ['a', 'b'])).toBe(false)
+
+    dispatch.revealNodes(['a', 'b'])
+    expect(state().camera.zoom).toBeLessThan(1)
+    expect(areNodesInView(state(), ['a', 'b'])).toBe(true)
 })
 
 describe('arrangeNodes', () => {

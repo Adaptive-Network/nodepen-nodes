@@ -46,6 +46,10 @@ Bringing nodes into view moves the camera. It keeps the selection, saves nothing
 
 A node that the components sidebar covers counts as hidden, and comes to the middle of the part that is free.
 
+### Nodes fit beside the sidebar of a narrow canvas
+
+When the components sidebar opens on a narrow canvas, the camera zooms out until every node that was in view is again.
+
 ### Read-only shortcuts
 
 With editing off, only shortcuts that leave the document alone work.

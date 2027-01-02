@@ -11,6 +11,8 @@ import { useNodesPopup } from './useNodesPopup'
 /** How long the editor has to be left alone before a gesture plays again. */
 const IDLE_MS = 2500
 const PAUSE_MS = 900
+/** From this width, the canvas has room for what is dragged beside an open sidebar. */
+const MIN_WIDTH = 600
 
 /** The middle of a part of the editor, in pixels from the top left corner of the editor. */
 const getMiddle = (element: Element): Point => {
@@ -75,6 +77,10 @@ export function useInstructionGesture(instruction: () => Instruction | undefined
         }
 
         if (button.getAttribute('aria-expanded') !== 'true') {
+            if (store.getState().camera.viewport.width < MIN_WIDTH) {
+                return null
+            }
+
             await press(button, () => button.click())
         }
 
@@ -141,6 +147,9 @@ export function useInstructionGesture(instruction: () => Instruction | undefined
             return
         }
 
+        // First, because opening the library can move the canvas.
+        const item = via === 'search' ? null : await openLibrary(templateId, hand, signal)
+
         if (!ghost.node) {
             const node = createInstance(template, store.getState().ui.preferences)
 
@@ -155,7 +164,6 @@ export function useInstructionGesture(instruction: () => Instruction | undefined
             return
         }
 
-        const item = await openLibrary(templateId, hand, signal)
         // Without the library, such as on a phone, it comes in from below.
         const getStart = (): Point =>
             item?.isConnected ? getMiddle(item) : { x: getEnd().x, y: getEditor()!.clientHeight - 20 }

@@ -52,7 +52,7 @@ The sidebar lists every component by library: Grasshopper's own tabs, and then o
 
 [[src/packages/nuxt/app/lib/library.ts#getLibraries]] sorts the templates that the app passed in, so leaving out a template also leaves it out here. With few templates, every library starts unfolded.
 
-The sidebar is over the canvas and not beside it, so that an instruction's pointer can go into it. The store keeps its width as `inset`, and nodes shift along with its edge, so that it never opens over them. It starts collapsed when the editor is narrow, and phones have none. An editor that is locked for a while keeps it, switched off.
+The sidebar is over the canvas and not beside it, so that an instruction's pointer can go into it. The store keeps its width as `inset`, and nodes shift along with its edge, so that it never opens over them. Nodes that this would push out at the other side stay in view. It starts collapsed when the editor is narrow, and phones have none. An editor that is locked for a while keeps it, switched off.
 
 [[src/packages/nuxt/app/composables/useNodePlacement.ts#useNodePlacement]] adds a component: by dragging, or at a free place with a click. A double click adds only one. Letting go over the sidebar cancels.
 
@@ -86,7 +86,7 @@ The `highlights` prop points out nodes, ports and wires in one of four tones. Th
 
 [[src/packages/nuxt/app/components/annotations/NodePenHighlight.vue]] draws one in the canvas, under the nodes and wires, so that it never covers what it is about. Something that is gone has no highlight.
 
-To bring nodes into view, an app calls the store's `revealNodes` action. It leaves the camera alone when they are all visible.
+To bring nodes into view, an app calls the store's `revealNodes` action. It leaves the camera alone when they are all visible. The canvas does the same once when it opens, because a script can be anywhere.
 
 ## Instructions
 
@@ -100,6 +100,6 @@ Clicks are heard on the window before the canvas handles them, because the overl
 
 A demonstration is only drawn: the wire and the component that the pointer drags are not in the document.
 
-It does unfold the real sidebar, because the pointer needs the real button to go to. The search box after a double click is drawn too, because the real one would take the focus.
+It does unfold the real sidebar, because the pointer needs the real button to go to. On a canvas too narrow for both, it leaves the sidebar alone and the component comes in from below. The search box after a double click is drawn too, because the real one would take the focus.
 
 [[src/packages/nuxt/app/composables/useInstructionGesture.ts#useInstructionGesture]] plays the gesture, and [[src/packages/nuxt/app/lib/gestures.ts]] works out the steps. The pointer waits while the user is busy or has a menu open. With reduced motion it goes straight to where the gesture ends and stays there.

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onScopeDispose, reactive, ref, useTemplateRef, watch } from 'vue'
-import { commitCameraAnchor, store } from '@adaptive-network/nodepen-core'
+import { areNodesInView, commitCameraAnchor, revealNodes, store } from '@adaptive-network/nodepen-core'
 import { useIsEditable } from '../../composables/useIsEditable'
 import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodesStore } from '../../composables/useNodesStore'
@@ -46,10 +46,18 @@ const setInset = (inset: number): void => {
 
     if (moved !== 0) {
         apply((state) => {
+            const nodeIds = Object.keys(state.document.nodes)
+            const wasInView = areNodesInView(state, nodeIds)
+
             state.ui.sidebar.inset = inset
             // The nodes move along with the edge of the sidebar, so that it never opens over them.
             state.camera.position.x -= moved / state.camera.zoom
             commitCameraAnchor(state)
+
+            // On a narrow canvas, that pushes them out at the other side.
+            if (wasInView) {
+                revealNodes(state, nodeIds)
+            }
         })
     }
 }
