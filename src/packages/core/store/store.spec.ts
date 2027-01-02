@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals'
 import type * as NodePen from '@core/types'
-import { areNodesInView, rafBatcher, store } from '@core'
+import { areNodesInView, findInstructionNodes, followInstruction, rafBatcher, store } from '@core'
 import { initialState } from './state'
 
 // These go through `@/core`, not `./store`, so they describe the store both frameworks see.
@@ -304,6 +304,40 @@ test('revealNodes zooms out until the nodes fit beside a panel', () => {
     dispatch.revealNodes(['a', 'b'])
     expect(state().camera.zoom).toBeLessThan(1)
     expect(areNodesInView(state(), ['a', 'b'])).toBe(true)
+})
+
+// @lat: [[tests#Instructions#Results stay for the next instruction]]
+test('followInstruction adds the component, and the next one can connect it', () => {
+    const onSaveDocument = jest.fn()
+    const port = { name: 'A', nickName: 'A', description: '', typeName: 'number', keywords: [], isOptional: false, access: 'item' as const }
+    const template: NodePen.NodeTemplate = {
+        guid: 'add', name: 'Addition', nickName: 'Add', description: '', keywords: [], libraryName: '', category: 'Maths', subcategory: 'Operators', isObsolete: false, isHidden: false,
+        inputs: [{ ...port, __order: 0, __direction: 'input' }], outputs: [{ ...port, __order: 0, __direction: 'output' }], toggles: [],
+    }
+    const list: NodePen.Instruction[] = [
+        { id: '1', type: 'add', node: { id: 'new', templateId: 'add' } },
+        { id: '2', type: 'connect', from: { id: 'a', templateId: 'test-template', index: 0 }, to: { id: 'new', templateId: 'add', index: 0 } },
+    ]
+    const follow = (item: NodePen.Instruction) => dispatch.apply((draft) => {
+        followInstruction(draft, item, findInstructionNodes(list, draft.document.nodes, ['a']), { x: 300, y: 40 })
+    })
+
+    dispatch.loadTemplates([template])
+    dispatch.loadDocument(createDocument(createNode('a')))
+    dispatch.apply((draft) => {
+        draft.callbacks = { onSaveDocument }
+    })
+
+    follow(list[0])
+    expect(state().document.nodes['new'].position).toEqual({ x: 300, y: 40 })
+
+    follow(list[1])
+    expect(Object.values(state().document.nodes['new'].sources)).toEqual([[{ nodeInstanceId: 'a', portInstanceId: 'out' }]])
+    expect(onSaveDocument).toHaveBeenCalledTimes(2)
+
+    // Done already.
+    follow(list[1])
+    expect(onSaveDocument).toHaveBeenCalledTimes(2)
 })
 
 describe('arrangeNodes', () => {

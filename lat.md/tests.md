@@ -102,6 +102,10 @@ Connecting to another input than the instruction asks for does not complete it.
 
 Someone who reloads continues after the last instruction that the document has the result of, also when a click came before it.
 
+### Results stay for the next instruction
+
+An instruction that the editor does for someone is saved in the document once, so that the next one can connect to what it added.
+
 ## Theme
 
 That the copies of the theme stay equal.

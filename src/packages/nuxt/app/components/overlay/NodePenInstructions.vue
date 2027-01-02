@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { computed, onMounted, onScopeDispose, ref, watch } from 'vue'
 import {
+    areNodesInView,
+    createInstance,
     findInstructionNodes,
     findInstructionPort,
     findInstructionWire,
+    followInstruction,
     getInstructionNames,
     getInstructionNodes,
     getInstructionText,
@@ -19,12 +22,14 @@ import { useNodePenUi } from '../../composables/useNodePenUi'
 import { useNodesStore } from '../../composables/useNodesStore'
 import { toScreen, toWorld } from '../../lib/canvas'
 import type { Point } from '../../lib/canvas'
+import { getFreePlace } from '../../lib/freePlace'
 import { ICONS } from '../../lib/icons'
 
 // @lat: [[nuxt-layer#Instructions]]
 /**
  * Shows someone what to do, one instruction at a time, for the `overlay` slot of the editor. A pointer demonstrates it
- * until they have done it themselves, and then the next one comes.
+ * until they have done it themselves, and then the next one comes. "Next" does it for them, so that its result is there
+ * for the instructions after it.
  */
 const props = withDefaults(
     defineProps<{
@@ -40,7 +45,7 @@ const props = withDefaults(
 const emit = defineEmits<{
     /** Another instruction is up. Keep it for `startAt` if you take this component away and bring it back. */
     progress: [index: number]
-    /** The last instruction was done or skipped. */
+    /** The last instruction was done, by the user or with "Next". */
     finish: []
     /** The user wants them out of the way. */
     close: []
@@ -60,7 +65,7 @@ if (props.startAt === undefined && index.value >= props.instructions.length) {
 }
 
 const current = computed(() => props.instructions[index.value])
-/** Without one of its nodes, such as after skipping the instruction that adds it, there is nothing to show. */
+/** Without one of its nodes, such as after undoing the instruction that added it, there is nothing to show. */
 const missing = computed(() => current.value && getInstructionNodes(current.value).find(({ id }) => !found.value.has(id)))
 
 const next = (): void => {
@@ -113,11 +118,30 @@ const { apply } = store.getState().dispatch
 /** How much of the canvas the card covers, in pixels. */
 const CARD_HEIGHT = 90
 
-// Brings what the instruction is about into view, once.
-watch([current, isReady], ([instruction]) => {
-    const ids = instruction ? getInstructionNodes(instruction).flatMap(({ id }) => found.value.get(id)?.instanceId ?? []) : []
+const getSize = ({ node: { templateId } }: Extract<Instruction, { type: 'add' }>): DocumentNode['dimensions'] | null => {
+    const template = templates.value[templateId]
 
-    if (isReady.value && ids.length > 0) {
+    return template ? createInstance(template, store.getState().ui.preferences).dimensions : null
+}
+
+// Brings what the instruction is about into view, once. Before the gesture starts, which depends on where that is.
+watch([current, isReady], ([instruction]) => {
+    if (!isReady.value || !instruction) {
+        return
+    }
+
+    if (instruction.type === 'add') {
+        const size = getSize(instruction)
+
+        if (size && instruction.position) {
+            const place = { ...instruction.position, ...size }
+            // When the whole script is in view, that stays so.
+            const all = Object.keys(nodes.value)
+            const ids = areNodesInView(store.getState(), all) ? all : [...found.value.values()].map(({ instanceId }) => instanceId)
+            apply((state) => revealNodes(state, ids, CARD_HEIGHT, place))
+        }
+    } else {
+        const ids = getInstructionNodes(instruction).flatMap(({ id }) => found.value.get(id)?.instanceId ?? [])
         apply((state) => revealNodes(state, ids, CARD_HEIGHT))
     }
 })
@@ -126,6 +150,26 @@ const { scene, ghost } = useInstructionGesture(
     () => (isReady.value && !missing.value ? current.value : undefined),
     () => found.value
 )
+
+/** Does the instruction for the user, where the pointer showed it. Then it counts as done, and the next one comes. */
+const follow = (): void => {
+    const instruction = current.value
+
+    if (!instruction) {
+        return
+    }
+
+    const size = instruction.type === 'add' ? getSize(instruction) : null
+    const position = ghost.node?.position
+        ?? (instruction.type === 'add' && size ? getFreePlace(size, instruction.position) : { x: 0, y: 0 })
+
+    apply((state) => followInstruction(state, instruction, found.value, position))
+
+    // What can't be done for them, such as a click, is passed over.
+    if (!isInstructionDone(instruction, nodes.value, found.value)) {
+        next()
+    }
+}
 
 const ghostTemplate = computed(() => ghost.node && templates.value[ghost.node.templateId])
 /** The component follows the pointer until it lands. */
@@ -247,11 +291,11 @@ const wireUi = useNodePenUi('wire')
                 <template v-if="current">
                     <span :class="ui('count')">{{ index + 1 }} of {{ instructions.length }}</span>
                     <p>{{ text }}</p>
-                    <p v-if="missing" :class="ui('note')">{{ missingName }} isn't on the canvas. Add it, or skip this one.</p>
+                    <p v-if="missing" :class="ui('note')">{{ missingName }} isn't on the canvas. Add it, or go on to the next one.</p>
                 </template>
                 <p v-else>You followed all the instructions.</p>
             </div>
-            <button v-if="current" :class="ui('skip')" type="button" @click="next">Skip</button>
+            <button v-if="current" :class="ui('skip')" type="button" title="Do this one for me" @click="follow">{{ index + 1 < instructions.length ? 'Next' : 'Finish' }}</button>
             <button :class="ui('close')" type="button" aria-label="Close instructions" title="Close" @click="$emit('close')">
                 <NodePenIcon :path="ICONS.close" :size="16" />
             </button>

@@ -92,7 +92,7 @@ To bring nodes into view, an app calls the store's `revealNodes` action. It leav
 
 [[src/packages/nuxt/app/components/overlay/NodePenInstructions.vue]] goes in the overlay and shows one of the [[document#Instructions]] at a time. A pointer demonstrates it over and over until the user has done it, and then the next one comes.
 
-The user can skip one or close them all. Someone who comes back goes on after the last one that the document has the result of.
+"Next" does an instruction for the user, so the results add up: what one adds stays for the one after it. It passes over a click. The user can also close them all. Someone who comes back goes on after the last one that the document has the result of.
 
 Clicks are heard on the window before the canvas handles them, because the overlay is mounted before the canvas is.
 

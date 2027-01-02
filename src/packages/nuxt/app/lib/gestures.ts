@@ -89,7 +89,7 @@ const overlaps = (a: Box, b: Box, margin: number): boolean =>
  */
 export const findFreePlace = (size: { width: number; height: number }, wanted: Point, area: Box, taken: Box[]): Point => {
     const STEP = 40
-    const MARGIN = 20
+    const MARGIN = 10
 
     const isFree = ({ x, y }: Point): boolean =>
         x >= area.x

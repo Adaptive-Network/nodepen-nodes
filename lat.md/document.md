@@ -52,6 +52,10 @@ Everyone follows instructions in their own copy of the script. Nodes that were i
 
 So [[src/packages/core/utils/instructions/instructions.ts#findInstructionNodes]] finds added nodes by their component, in the order of the instructions. It needs the ids of the nodes that were there from the start, to tell which ones were added.
 
+### Following one
+
+[[src/packages/core/store/utils/followInstruction.ts#followInstruction]] does an instruction for the user. Its result goes in the document, where the next instruction needs it, and can be undone like any edit.
+
 ### Recording
 
 Instructions can be made by comparing two documents, so an app can record what someone does. New components come from left to right, and each wire as soon as both of its ends are there.

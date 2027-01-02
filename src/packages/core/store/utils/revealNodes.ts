@@ -8,10 +8,18 @@ const MARGIN = 100
 
 const getRoom = (size: number): number => Math.max(size - Math.min(MARGIN, size / 6) * 2, 1)
 
+/** Where something is going to be, from its top left corner. */
+type Place = { x: number; y: number; width: number; height: number }
+
 type Box = { left: number; upper: number; right: number; lower: number }
 
-const getBox = (state: NodesAppState, nodeIds: string[]): Box => {
+const getBox = (state: NodesAppState, nodeIds: string[], place?: Place): Box => {
     const extents = nodeIds.map((id) => getNodeExtents(state.document.nodes[id]))
+
+    if (place) {
+        const { x, y, width, height } = place
+        extents.push({ from: { x, y }, to: { x: x + width, y: y + height } })
+    }
 
     return {
         left: Math.min(...extents.map(({ from }) => from.x)),
@@ -37,14 +45,15 @@ export const areNodesInView = (state: NodesAppState, nodeIds: string[]): boolean
 
 /**
  * Centres the nodes, and zooms out if needed, but only when some of them are outside the view. `top` is how many screen
- * pixels at the top are covered by something else. What is under a panel at the left isn't in view either.
+ * pixels at the top are covered by something else. What is under a panel at the left isn't in view either. `place` has to
+ * be in view too.
  */
-export const revealNodes = (state: NodesAppState, nodeIds: string[], top = 0): void => {
-    if (nodeIds.length === 0) {
+export const revealNodes = (state: NodesAppState, nodeIds: string[], top = 0, place?: Place): void => {
+    if (nodeIds.length === 0 && !place) {
         return
     }
 
-    const box = getBox(state, nodeIds)
+    const box = getBox(state, nodeIds, place)
 
     if (isInView(state, box, top)) {
         return
